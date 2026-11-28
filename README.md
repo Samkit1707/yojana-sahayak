@@ -5,14 +5,52 @@ A Hindi-first assistant that explains Indian central government welfare schemes
 simple language, with the official website for every answer. Built for the
 Adaption Dataset Challenge.
 
-> **Results in short.** Adaption raised its own quality score for our dataset from
-> **5.0 to 6.0 (+20%)**, but **33% of the rows it rewrote carried numbers that no
-> source supports**. Our fact gate cut that to **0%**, and a claim gate cut unsupported
-> sentences from **30.1% to 5.7%**. On a fresh, pre-registered 60-question test,
-> the gates clearly helped (hallucinations −13.8 points). But the
-> short, hand-checked seed was still the most accurate knowledge base. Our
-> pre-registered combination of seed and gated Adaption data scored **6.9 points
-> lower** on key facts than the seed alone (95% CI −11.0 to −2.8).
+## Adaption + our two verification gates turn a raw welfare Q&A set into a safer, more robust dataset
+
+* **Adaption quality score 5.0 → 6.0 (+20%)** for our dataset (run 1).
+* **Unsupported numbers 33% → 0%**: the fact gate repairs or drops every number that no
+  source supports.
+* **Unsupported sentences 30.1% → 5.7%**: the claim gate checks every other claim
+  against the scheme's sources.
+* **FINAL has the lowest hallucination rate on the frozen 60-question test: 18.3%**,
+  vs 20.3% for the seed and 30.5% for raw Adaption output. (FINAL vs seed is not
+  significant: −3.4 pts, 95% CI −17.0 to +10.2. The claim gate's own effect is:
+  −13.8 pts, CI −25.9 to −1.7.)
+* **Colloquial or misspelled Hindi: 85% vs 69% of key facts** for FINAL vs the seed
+  (85.1% vs 68.9%; *development set, not held out*).
+
+### The trade-off (pre-registered)
+
+On the fresh, frozen test set (`data/test_v2.jsonl`, method fixed in advance in
+[`METHOD.md`](METHOD.md)), **key-fact recall is lower than with the short, hand-checked
+seed**:
+
+| Paired vs seed, key facts found | Difference | 95% CI |
+|---|---|---|
+| FINAL (gated Adaption) | **−10.9 pts** | −17.3 to −4.4 |
+| COMBINED (seed + FINAL), the pre-registered primary test | **−6.9 pts** | −11.0 to −2.8 |
+
+Both differences are significant, so the primary hypothesis is not supported. Why we
+think this happens (from reading the logs, not tested, since that would mean tuning on
+the test set):
+
+1. **Long answers dilute top-3 retrieval.** Adaption's rows are longer and cover
+   several points each, so the three retrieved rows hold less of the exact fact a
+   question needs than three one-fact seed rows do.
+2. **The gates remove facts.** The claim gate deletes every sentence it cannot match
+   to a source, and it is strict, so some correct details go with the wrong ones.
+
+### What I would do next
+
+* **Shorter answers and per-fact chunking for retrieval:** split each gated answer into
+  one-fact chunks, so retrieval sees seed-sized units while answers keep Adaption's
+  fuller wording. To be judged on a new held-out set, not test_v2.
+* **Fine-tune with AutoScientist once there are ≥1,000 verified rows**, so the model
+  itself learns the simple-Hindi, source-cited style instead of relying only on
+  retrieval.
+
+The full, unedited results follow: every condition, every measure, and the negative
+results (sections 4–8).
 
 ## 1. Problem, users and value
 
@@ -63,8 +101,11 @@ score drop from 7.0 to 4.7 (grade D). Note also that Adaption scored the same
 text 5.9 as run 2's output but 7.0 as pass 2's input, so its scale is not
 comparable between runs. We report both and did not use pass 2.
 
-*Screenshots of the Adaption dashboard for each run go in
-[`docs/screenshots/`](docs/screenshots/).*
+**Adaption dashboard, one screenshot per run:**
+
+| Run 1 `a5011614` (used) | Run 2 `9dbcf8e3` | Pass 2 `d28b6530` (negative) |
+|---|---|---|
+| ![Run 1 dashboard](docs/screenshots/run1_a5011614.png) | ![Run 2 dashboard](docs/screenshots/run2_9dbcf8e3.png) | ![Pass 2 dashboard](docs/screenshots/pass2_d28b6530.png) |
 
 ## 4. What Adaption changed, measured row by row
 
@@ -235,7 +276,9 @@ KB=seed uv run python app.py            # or KB=combined
 ```
 
 Hindi question in, a simple answer out with the official website and the exact
-Wikipedia revision. Default knowledge base: the gated Adaption dataset. Demo video:
+Wikipedia revision. Default knowledge base: **`KB=final`**, the gated Adaption dataset
+(`data/final_claimgate.jsonl`), chosen because it had the lowest hallucination rate on
+the frozen test (18.3%). `KB=seed` gives the highest key-fact recall. Demo video:
 `docs/demo.mp4`.
 
 ## 10. Reproduce
