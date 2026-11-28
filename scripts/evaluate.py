@@ -216,7 +216,7 @@ def paired_bootstrap(a: list[dict], b: list[dict], key, n: int = 5000) -> dict:
             "better": sum(x > 0 for x in d), "worse": sum(x < 0 for x in d)}
 
 
-def chart(summary: dict, path: Path, title: str = "Held-out test") -> None:
+def chart(summary: dict, path: Path, title: str = "Held-out test", final_label: str | None = None) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -225,14 +225,14 @@ def chart(summary: dict, path: Path, title: str = "Held-out test") -> None:
     labels = {"none": "No retrieval", "seed": "Seed", "run1": "Adaption run 1 (raw)",
               "final_numgate": "FINAL, number gate only", "combined": "COMBINED (seed + FINAL)",
               "run2": "Adaption run 2 (raw)",
-              "pass2": "Adaption pass 2 (raw)", "final": "FINAL (Adaption + fact gate)"}
+              "pass2": "Adaption pass 2 (raw)", "final": final_label or "FINAL (Adaption + fact gate)"}
     metrics = [("fact_match", "Key facts found"), ("all_facts_found", "All facts found"),
                ("overall_0_1", "Judge score"),
                ("has_source_link", "Source link given"), ("hallucination_rate", "Hallucination rate")]
     colors = {"none": "#9aa0a6", "seed": "#5b8def", "run1": "#e69138", "final_numgate": "#93c47d",
               "combined": "#674ea7", "run2": "#f6b26b", "pass2": "#b45f06",
               "final": "#2e7d32"}
-    fig, ax = plt.subplots(figsize=(10, 4.4), dpi=150)
+    fig, ax = plt.subplots(figsize=(10, 5.2), dpi=150)
     w = 0.8 / len(conds)
     for i, cnd in enumerate(conds):
         vals = [summary[cnd][m] or 0 for m, _ in metrics]
@@ -245,7 +245,8 @@ def chart(summary: dict, path: Path, title: str = "Held-out test") -> None:
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_title(f"{title}, {summary[conds[0]]['n']} questions (higher is better, except hallucination)",
                  fontsize=9)
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.1),
+              ncol=min(len(conds), 3))
     fig.tight_layout()
     fig.savefig(path)
 
@@ -307,8 +308,9 @@ def main() -> None:
     (res / f"eval_before_after{suffix}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     (res / f"eval_items{suffix}.jsonl").write_text("".join(
         json.dumps(r, ensure_ascii=False) + "\n" for cnd in conds for r in rows[cnd]))
-    chart(summary, res / f"eval_chart{suffix}.png",
-          "Fresh test set (test_v2)" if "test_v2" in args.test else "Development set")
+    v2 = "test_v2" in args.test
+    chart(summary, res / f"eval_chart{suffix}.png", "Fresh test set (test_v2)" if v2 else "Development set",
+          "FINAL (number + claim gate)" if v2 else "FINAL (number gate)")
     print(json.dumps(comparisons, indent=2))
 
 

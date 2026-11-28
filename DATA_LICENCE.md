@@ -12,8 +12,10 @@
 
 ## Attribution
 
-The instruction/response rows were written by Samkit Jain from the text of the
-Wikipedia articles listed below (contributors: see each article's history).
+The instruction/response rows were drafted with AI assistance (Claude Code) under
+Samkit Jain's direction, from the text of the Wikipedia articles listed below
+(contributors: see each article's history). Every number in every row is checked
+automatically against the cited article revision by `scripts/build_seed.py`.
 Each row in `data/seed.jsonl` carries `source.url`, a permanent link to the exact
 article revision the fact was taken from. Changes made: facts were restated
 in short, simple Hindi or English question-and-answer form, one fact per row.

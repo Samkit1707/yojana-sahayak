@@ -2,12 +2,14 @@
 
   uv run python app.py            # http://127.0.0.1:7860
 
-Uses the same retriever, prompt and model as scripts/evaluate.py. The knowledge
-base is data/final.jsonl (Adaption output after the fact gate) when it exists, else the seed.
+Uses the same retriever, prompt and model as scripts/evaluate.py. Choose the knowledge
+base with KB=final (default: Adaption run 1 after the number, language and claim gates),
+KB=seed (hand-checked seed; the most accurate on the test set) or KB=combined.
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -16,13 +18,18 @@ import gradio as gr
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from evaluate import ANSWER_MODEL, TOP_K, answer  # noqa: E402  (also loads .env)
-from retrieval import KnowledgeBase, load_improved, load_seed  # noqa: E402
+from retrieval import KnowledgeBase, load_combined, load_improved, load_seed  # noqa: E402
 
 from adaption import Adaption  # noqa: E402
 
-IMPROVED = ROOT / "data" / "final.jsonl"
-KB_NAME = "FINAL (Adaption + fact gate)" if IMPROVED.exists() else "seed"
-KB = KnowledgeBase(load_improved(IMPROVED) if IMPROVED.exists() else load_seed())
+FINAL = ROOT / "data" / "final_claimgate.jsonl"
+KB_CHOICE = os.environ.get("KB", "final")
+if KB_CHOICE == "seed" or not FINAL.exists():
+    KB_NAME, KB = "seed", KnowledgeBase(load_seed())
+elif KB_CHOICE == "combined":
+    KB_NAME, KB = "COMBINED (seed + FINAL)", KnowledgeBase(load_combined(FINAL), seed_anchor=True)
+else:
+    KB_NAME, KB = "FINAL (Adaption + number, language and claim gates)", KnowledgeBase(load_improved(FINAL))
 SEED = {r["id"]: r for r in map(json.loads, (ROOT / "data" / "seed.jsonl").open())}
 CLIENT = Adaption()
 
@@ -39,7 +46,7 @@ def sources(ids: list[str]) -> str:
     lines, seen = [], set()
     for i in ids:
         row = next((r for r in KB.rows if r["id"] == i), None)
-        seed = SEED.get(i)
+        seed = SEED.get(i.removeprefix("f:"))
         portal = (row or {}).get("link") or (seed or {}).get("official_portal")
         if portal and portal not in seen:
             seen.add(portal)
