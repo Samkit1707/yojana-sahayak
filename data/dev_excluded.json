@@ -1,0 +1,62 @@
+{
+  "decided": "2026-11-29",
+  "reason": "These dev questions were built by joining seed facts; each contains a seed row's question almost verbatim (leak check, METHOD.md Phase 0). They are removed from the dev set from now on; the seed rows are kept. test_v2 had 0 leaks and is unchanged.",
+  "excluded_dev_ids": [
+    "t022",
+    "t033",
+    "t037",
+    "t078",
+    "t082",
+    "t086"
+  ],
+  "pairs": [
+    {
+      "dev_id": "t078",
+      "seed_row": "pm_kisan-10",
+      "check": "fuzzy",
+      "jaccard": 0.667,
+      "dev_question": "पीएम किसान योजना कौन सा मंत्रालय चलाता है, और इसका पैसा कितना है?",
+      "seed_question": "पीएम किसान योजना कौन सा मंत्रालय चलाता है?"
+    },
+    {
+      "dev_id": "t033",
+      "seed_row": "standup-02",
+      "check": "fuzzy",
+      "jaccard": 0.615,
+      "dev_question": "मुद्रा लोन और स्टैंड-अप इंडिया लोन में कितना-कितना पैसा मिलता है और किसके लिए है?",
+      "seed_question": "स्टैंड-अप इंडिया में कितना लोन मिलता है?"
+    },
+    {
+      "dev_id": "t022",
+      "seed_row": "standup-04",
+      "check": "fuzzy",
+      "jaccard": 0.667,
+      "dev_question": "स्टैंड-अप इंडिया लोन कौन ले सकता है, कितना मिलता है, और क्या खेती के लिए मिलता है?",
+      "seed_question": "क्या खेती के लिए स्टैंड-अप इंडिया लोन मिलता है?"
+    },
+    {
+      "dev_id": "t082",
+      "seed_row": "pm_poshan-02",
+      "check": "fuzzy",
+      "jaccard": 0.615,
+      "dev_question": "मिड डे मील में क्या मिलता है, किन स्कूलों में, और कितने बच्चों को?",
+      "seed_question": "मिड डे मील किन स्कूलों में मिलता है?"
+    },
+    {
+      "dev_id": "t086",
+      "seed_row": "nps-02",
+      "check": "fact",
+      "jaccard": 0.375,
+      "dev_question": "NPS में रिटायर होने पर कितना पैसा एक साथ मिलता है, बाकी का क्या होता है, और कितनी उम्र तक जुड़ सकते हैं?",
+      "seed_question": "NPS में रिटायरमेंट पर कितना पैसा एक साथ निकाल सकते हैं?"
+    },
+    {
+      "dev_id": "t037",
+      "seed_row": "ab_hwc-01",
+      "check": "fuzzy",
+      "jaccard": 0.6,
+      "dev_question": "आयुष्मान भारत कार्ड और आयुष्मान भारत डिजिटल मिशन में क्या अंतर है?",
+      "seed_question": "आयुष्मान भारत डिजिटल मिशन क्या है?"
+    }
+  ]
+}

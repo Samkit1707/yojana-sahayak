@@ -98,3 +98,99 @@ Implementation details that the plan above did not fix, recorded before any test
    unchanged and counted as `checker_error` in the report, rather than guessed at.
 4. **ID prefix in `combined`.** FINAL rows keep the seed id they came from, so in the
    combined KB their ids get an `f:` prefix to keep seed and FINAL rows apart.
+
+---
+
+# Phase 0–1 (scaling the verified dataset), written 2026-11-29 before any of it runs
+
+## Phase 0: protecting the test sets
+
+* `scripts/leak_check.py` compares every row of a dataset (all question-like fields)
+  with every dev and test question. Three checks: **exact** (same normalised question,
+  or a test question copied into the row), **fuzzy** (word Jaccard ≥ 0.6), **fact** (same
+  scheme, an aspect in common, the row's question contains every number of the test
+  question, and Jaccard ≥ 0.3). Writes `results/leak_check.json`.
+* On the existing seed it found 6 hits, all against the **development** set and none
+  against test_v2: those dev questions had been built by joining seed facts. Decision
+  (owner, 2026-11-29): **decontaminate the dev set**. The 6 dev questions are listed with
+  their seed pairs in `data/dev_excluded.json` and skipped from now on (dev = 94). The
+  seed rows stay. After that, seed and FINAL have 0 leaks.
+* Every generated candidate that fails the leak check is dropped inside the pipeline and
+  logged. The **published verified dataset must then score 0 leaks**; if it does not, or if
+  the seed ever fails, work stops.
+* **Validation split.** 10% of the verified dataset, chosen by group: all rows derived
+  from one seed row (the seed row itself and every variant of it) share one group, so a
+  fact never appears in both train and validation. Groups are sampled with random seed 0.
+  Model selection in Phase 2 uses only this validation split.
+* **Status of test_v2.** It was used once, on 2026-11-28, for the pre-registered
+  knowledge-base comparison (results in README). It will be used once more, at the end of
+  Phase 2, for the pre-registered fine-tuning comparison, and for nothing in between. Known
+  caveat: that first run told us short seed rows retrieve better than long rows; this
+  is public in the README and is the only test_v2 information used in this plan.
+
+## Phase 1: growing to ≥ 1,200 verified rows
+
+**Sources.** Text comes from Wikipedia only (CC BY-SA 4.0), as before. Official `.gov.in`
+pages are not openly licensed (e.g. PMJDY: content "may not be reproduced partially or
+fully, without due permission"), so they are used **only to cross-check** facts and as
+the address users are sent to; no text is copied from them (owner decision, 2026-11-29).
+The 38 schemes already covered exceed the 25–30 target, so no schemes are added.
+
+**Candidates from Adaption.** Four `datasets.adapt` jobs, one per style, each on an
+upload built from the 321 seed rows (test questions are never uploaded):
+
+| Job | Question style | Answer language |
+|---|---|---|
+| `colloquial` | everyday spoken Hindi in Devanagari, with typical spelling slips | Hindi (Devanagari) |
+| `hinglish` | Hindi typed in Roman script | Hinglish (Roman script) |
+| `scenario` | "am I / is my … eligible if …", first person, in the seed row's language | same as question |
+| `english` | plain English | English |
+
+* Columns: `prompt` = seed question, `completion` = seed answer, `context` =
+  `scheme_facts` (every seed Q&A of the same scheme) and `official_portal`.
+* Recipes: deduplication and prompt rephrase on, reasoning traces off. Length
+  `detailed`. **Web grounding off**: in run 1 it came with 33% of rows carrying unsupported
+  numbers. **No Expand**: in run 1, 81 of 199 expanded rows were off-topic.
+* Blueprint per job: rewrite the question in the job's style; answer in 60–110 words,
+  in the question's language, using only facts in `scheme_facts`; end with
+  `स्रोत: <official_portal>` / `Source: <official_portal>`.
+* A 12-row probe of the `hinglish` blueprint runs first to check that Adaption follows a
+  style instruction; anything learned is recorded below as a deviation before the full jobs.
+* Credits: `estimate=True` before every job; under 15 credits runs, above 15 waits for the owner.
+
+**Also included:** the 378 rows of `data/final_claimgate.jsonl` (run 1 after the number
+and claim gates), unchanged.
+
+**Gates on every new candidate, in this order** (each removal is logged to
+`results/verified_gate_log.jsonl`):
+1. **Style and language gate.** A 3-way detector: `hi` if ≥ 30% of letters are
+   Devanagari; else `hinglish` if the text has ≥ 2 common Roman-Hindi words (a fixed list
+   in `scripts/build_verified.py`: hai, kya, mujhe, milega, kitna, kaise, ...); else `en`.
+   The question and answer must both match the job's target. No repair by translation
+   (that would add unchecked text): a mismatch is dropped.
+2. **Number gate** (`fact_gate.number_gate`, unchanged): every number must be in the
+   scheme's articles or seed rows; a sentence with an unsupported number is removed, and
+   a row left with no content is dropped.
+3. **Claim gate** (`claim_gate.py` method, unchanged: `qwen3.5-397b`, evidence = scheme's
+   seed rows + articles): unsupported sentences removed; under 8 words or no supported
+   sentence → dropped (no seed fallback, as these are variants of seed rows that are
+   already in the dataset).
+4. **Official URL line** re-attached; **leak filter** (Phase 0); **near-duplicate filter**
+   (question Jaccard ≥ 0.9 with an earlier row of the same scheme → dropped).
+
+**Reported** (`results/verified_report.json`): candidates, kept, repaired, dropped
+(by gate); % rows with an unsupported number before/after; % sentences unsupported
+before/after (the after measure is a second claim-checker pass); language match %;
+share of answers 60–110 words; rows per style, language and scheme.
+
+**Verified dataset** = seed (321) + FINAL (378) + gated candidates, written to
+`data/final_verified.jsonl` with `split` = train/validation. Target 1,200–1,500 rows.
+If fewer than 1,200 survive, this is reported as is, and further generation needs a new
+plan here first.
+
+**Adaption evaluation of the verified dataset.** `get_evaluation` is only available
+after an adapt run, so the verified dataset is uploaded and given one adapt pass
+(the same rules as above, `colloquial` blueprint switched off, length `concise`). Its
+**score_before** is the quality of the verified dataset as published, compared with the
+seed's 5.0. The pass's output is **not** used, since it has not been through the gates.
+Estimate first, as above.
