@@ -1,0 +1,138 @@
+# scheme | type | lang | src | instruction | response
+# src = en/hi Wikipedia article for that scheme, or "portal" (the official website address only)
+pm_kisan | about | hi | hi | पीएम किसान सम्मान निधि योजना क्या है? | पीएम किसान सम्मान निधि भारत सरकार की योजना है। इसमें किसानों को खेती के खर्च में मदद के लिए हर साल पैसे सीधे बैंक खाते में दिए जाते हैं।
+pm_kisan | benefit | hi | hi | पीएम किसान योजना में एक साल में कितने रुपये मिलते हैं? | पीएम किसान योजना में किसान को एक साल में ₹6,000 तक मिलते हैं।
+pm_kisan | benefit | hi | hi | पीएम किसान की एक किस्त कितने रुपये की होती है? | पीएम किसान की एक किस्त ₹2,000 की होती है। पहली किस्त भी ₹2,000 की ही थी।
+pm_kisan | about | hi | hi | पीएम किसान योजना कब शुरू हुई? | पीएम किसान योजना की घोषणा 1 फरवरी 2019 के बजट में हुई। यह दिसंबर 2018 से लागू मानी गई।
+pm_kisan | about | hi | hi | पीएम किसान योजना की शुरुआत कहाँ से हुई थी? | 24 फरवरी 2019 को उत्तर प्रदेश के गोरखपुर से पीएम किसान योजना की शुरुआत हुई। उस दिन एक करोड़ से ज़्यादा किसानों को पहली किस्त भेजी गई।
+pm_kisan | apply | hi | hi | पीएम किसान की किस्त आई या नहीं, यह कैसे पता करें? | आप अपने आधार नंबर से आधिकारिक वेबसाइट pmkisan.gov.in पर जाकर पीएम किसान की किस्त का पता कर सकते हैं।
+pm_kisan | eligibility | hi | en | पीएम किसान का पैसा किसे मिलता है? | पीएम किसान का पैसा पात्र किसानों को मिलता है। यह पैसा न्यूनतम आय सहायता के रूप में दिया जाता है।
+pm_kisan | benefit | en | en | How much money does PM-KISAN give a farmer each year? | PM-KISAN gives eligible farmers up to ₹6,000 per year as income support.
+pm_kisan | apply | en | portal | What is the official website of PM-KISAN? | The official website of PM-KISAN is https://pmkisan.gov.in.
+pm_kisan | other | hi | en | पीएम किसान योजना कौन सा मंत्रालय चलाता है? | पीएम किसान योजना कृषि एवं किसान कल्याण मंत्रालय चलाता है।
+pmjay | about | hi | hi | आयुष्मान भारत योजना क्या है? | आयुष्मान भारत (प्रधानमंत्री जन आरोग्य योजना) भारत सरकार की स्वास्थ्य बीमा योजना है। इसमें गरीब परिवारों को अस्पताल में मुफ़्त इलाज की सुविधा मिलती है।
+pmjay | benefit | hi | hi | आयुष्मान भारत में कितने रुपये तक का इलाज मुफ़्त होता है? | आयुष्मान भारत में हर परिवार को एक साल में ₹5 लाख तक का इलाज मुफ़्त (कैशलेस) मिलता है।
+pmjay | benefit | hi | hi | आयुष्मान कार्ड से किस अस्पताल में इलाज हो सकता है? | आयुष्मान भारत के लाभार्थी देश भर में किसी भी जुड़े हुए सरकारी या निजी अस्पताल में बिना पैसे दिए इलाज करवा सकते हैं।
+pmjay | eligibility | hi | hi | आयुष्मान भारत योजना का लाभ किसे मिलता है? | आयुष्मान भारत का लाभ आर्थिक रूप से कमज़ोर परिवारों को मिलता है। कौन पात्र है, यह एस.ई.सी.सी. (सामाजिक-आर्थिक जाति जनगणना) के आँकड़ों से तय होता है।
+pmjay | eligibility | hi | en | क्या 70 साल से ज़्यादा उम्र के बुज़ुर्ग आयुष्मान भारत में आते हैं? | हाँ। आयुष्मान भारत को बढ़ाकर 70 साल और उससे ज़्यादा उम्र के सभी नागरिकों को शामिल किया गया है, चाहे उनकी आमदनी कितनी भी हो।
+pmjay | benefit | hi | en | 70 साल से ऊपर के बुज़ुर्गों को आयुष्मान भारत में अलग से कितना कवर मिलता है? | 70 साल से ऊपर के बुज़ुर्गों को ₹5 लाख का अतिरिक्त कवर मिलता है, जो सिर्फ़ उनके अपने इलाज के लिए है।
+pmjay | about | hi | hi | आयुष्मान भारत योजना कब शुरू हुई? | आयुष्मान भारत योजना 23 सितंबर 2018 को पूरे भारत में शुरू हुई। इसकी शुरुआत झारखंड के राँची से हुई थी।
+pmjay | other | hi | hi | आयुष्मान भारत से कितने लोगों को फ़ायदा होता है? | आयुष्मान भारत में लगभग 10 करोड़ गरीब परिवार, यानी करीब 50 करोड़ लोग शामिल हैं।
+pmjay | eligibility | en | en | Who is covered by Ayushman Bharat PM-JAY? | PM-JAY covers low-income families (roughly the poorest half of the country) and, after its expansion, all citizens aged 70 and above regardless of income.
+pmjay | benefit | en | hi | How much health cover does PM-JAY give a family? | PM-JAY gives each covered family cashless hospital cover of up to ₹5 lakh per year.
+pmjay | apply | en | portal | What is the official website of Ayushman Bharat PM-JAY? | The official website of Ayushman Bharat PM-JAY is https://pmjay.gov.in.
+pmay | about | hi | hi | प्रधानमंत्री आवास योजना क्या है? | प्रधानमंत्री आवास योजना (PMAY) भारत सरकार की योजना है, जिससे शहर और गाँव के गरीब लोगों को सस्ता पक्का घर मिल सके।
+pmay | about | hi | en | प्रधानमंत्री आवास योजना के कितने भाग हैं? | प्रधानमंत्री आवास योजना के दो भाग हैं: शहरी गरीबों के लिए PMAY-शहरी और गाँव के गरीबों के लिए PMAY-ग्रामीण।
+pmay | other | hi | en | PMAY ग्रामीण कौन सा मंत्रालय चलाता है? | PMAY-ग्रामीण ग्रामीण विकास मंत्रालय चलाता है। PMAY-शहरी आवास और शहरी कार्य मंत्रालय चलाता है।
+pmay | benefit | hi | hi | आवास योजना का पैसा कहाँ आता है? | आवास योजना का पैसा और सब्सिडी सीधे लाभार्थी के बैंक खाते में आती है। यह खाता आधार कार्ड से जुड़ा होना चाहिए।
+pmay | documents | hi | hi | आवास योजना का पैसा पाने के लिए बैंक खाते से क्या जुड़ा होना चाहिए? | आवास योजना का पैसा पाने के लिए बैंक खाता आधार कार्ड से जुड़ा (लिंक) होना चाहिए।
+pmay | benefit | hi | hi | आवास योजना के घर के साथ और कौन सी सुविधाएँ जुड़ी हैं? | आवास योजना को दूसरी योजनाओं से जोड़ा गया है, ताकि घर में शौचालय, पीने का पानी, बिजली और खाना बनाने के लिए धुआँ-रहित ईंधन (गैस) मिल सके।
+pmay | benefit | hi | en | PMAY में होम लोन के ब्याज पर कितनी सब्सिडी मिलती है? | PMAY की क्रेडिट लिंक सब्सिडी में कमज़ोर वर्ग (EWS) और निम्न आय वर्ग (LIG) को होम लोन के ब्याज पर 6.5% सब्सिडी मिलती है।
+pmay | other | hi | en | प्रधानमंत्री आवास योजना में कितने घर बनाने का लक्ष्य था? | प्रधानमंत्री आवास योजना में 31 मार्च 2022 तक 2 करोड़ सस्ते घर बनाने का लक्ष्य रखा गया था।
+pmay | about | en | en | What are the two parts of Pradhan Mantri Awas Yojana? | PMAY has two parts: PMAY-Urban for the urban poor and PMAY-Gramin for the rural poor.
+pmay | apply | en | portal | What is the official website of PMAY-Gramin? | The official website of PMAY-Gramin is https://pmayg.nic.in.
+ujjwala | about | hi | hi | उज्ज्वला योजना क्या है? | उज्ज्वला योजना में गरीब परिवारों की महिलाओं को मुफ़्त एलपीजी (रसोई गैस) कनेक्शन दिया जाता है, ताकि उन्हें धुएँ वाले चूल्हे से छुटकारा मिले।
+ujjwala | eligibility | hi | en | उज्ज्वला गैस कनेक्शन किसके नाम पर मिलता है? | उज्ज्वला योजना का गैस कनेक्शन गरीबी रेखा से नीचे (BPL) के परिवार की महिला के नाम पर मिलता है।
+ujjwala | about | hi | hi | उज्ज्वला योजना कब शुरू हुई? | उज्ज्वला योजना 1 मई 2016 को शुरू हुई।
+ujjwala | documents | hi | hi | उज्ज्वला योजना के लिए कौन सा कार्ड ज़रूरी है? | उज्ज्वला योजना में आवेदन के लिए बीपीएल (गरीबी रेखा) कार्ड होना ज़रूरी है।
+ujjwala | documents | hi | hi | उज्ज्वला के आवेदन फ़ॉर्म में कौन सी जानकारी भरनी होती है? | उज्ज्वला के आवेदन फ़ॉर्म में अपना नाम, पता, आधार नंबर और जन धन बैंक खाता नंबर भरना होता है।
+ujjwala | apply | hi | hi | उज्ज्वला योजना का फ़ॉर्म कहाँ जमा करें? | उज्ज्वला योजना का फ़ॉर्म भरकर अपने पास के एलपीजी गैस वितरण केंद्र (गैस एजेंसी) पर जमा करना होता है। जाँच के बाद आवेदन स्वीकार होता है।
+ujjwala | benefit | hi | hi | उज्ज्वला योजना में सिलेंडर पर कितनी सब्सिडी मिलती है? | उज्ज्वला लाभार्थियों को मई 2022 में ₹200 प्रति सिलेंडर सब्सिडी दी गई। अक्टूबर 2023 में इसे बढ़ाकर ₹300 कर दिया गया।
+ujjwala | benefit | hi | en | उज्ज्वला में साल में कितने सिलेंडर पर सब्सिडी मिलती है? | उज्ज्वला में 14.2 किलो वाले सिलेंडर पर साल में 12 रिफ़िल तक सब्सिडी मिलती है।
+ujjwala | about | hi | en | उज्ज्वला 2.0 क्या है? | उज्ज्वला 2.0 की शुरुआत 10 अगस्त 2021 को हुई, ताकि पहली योजना में छूटे 1 करोड़ परिवारों को भी गैस कनेक्शन मिल सके।
+ujjwala | eligibility | en | en | Who can get a free LPG connection under Ujjwala Yojana? | Ujjwala Yojana gives free LPG connections to women from Below Poverty Line (BPL) families.
+ujjwala | apply | en | hi | How do I apply for Ujjwala Yojana? | Fill in the Ujjwala application form with your name, address, Aadhaar number and Jan Dhan bank account number, and submit it at your nearest LPG distributor.
+ujjwala | apply | en | portal | What is the official website of Ujjwala Yojana? | The official website of Pradhan Mantri Ujjwala Yojana is https://pmuy.gov.in.
+jan_dhan | about | hi | hi | जन धन योजना क्या है? | प्रधानमंत्री जन धन योजना का मकसद है कि देश के हर परिवार का बैंक खाता खुले और सबको बैंक की सुविधा मिले।
+jan_dhan | about | hi | hi | जन धन योजना कब शुरू हुई? | जन धन योजना की घोषणा 15 अगस्त 2014 को हुई और इसकी शुरुआत 28 अगस्त 2014 को हुई।
+jan_dhan | eligibility | hi | en | क्या बच्चे भी जन धन खाता खोल सकते हैं? | हाँ। 10 साल या उससे बड़े बच्चे भी जन धन खाता खोल सकते हैं, लेकिन खाता अभिभावक की देखरेख में चलेगा।
+jan_dhan | benefit | hi | hi | जन धन खाते में ओवरड्राफ्ट की सुविधा कितनी है? | आधार से जुड़े जन धन खाते पर 6 महीने बाद ₹5,000 तक की ओवरड्राफ्ट सुविधा दी गई।
+jan_dhan | benefit | hi | hi | जन धन खाते के साथ कौन सा कार्ड मिलता है? | जन धन खाते के साथ रुपे (RuPay) डेबिट कार्ड मिलता है।
+jan_dhan | benefit | hi | hi | जन धन के रुपे कार्ड पर कितना दुर्घटना बीमा है? | जन धन के रुपे कार्ड में ₹1 लाख का दुर्घटना बीमा कवर जुड़ा होता है।
+jan_dhan | documents | hi | en | जन धन खाते को किससे लिंक करना होता है? | जन धन खाते को आधार और मोबाइल नंबर से जोड़ा जाता है (इसे JAM - जन धन, आधार, मोबाइल कहते हैं), ताकि सरकारी सब्सिडी सीधे खाते में पहुँचे।
+jan_dhan | other | hi | hi | जन धन योजना के पहले दिन कितने खाते खुले? | जन धन योजना के उद्घाटन के दिन ही 1.5 करोड़ बैंक खाते खोले गए।
+jan_dhan | eligibility | en | en | Can a 10-year-old open a Jan Dhan account? | Yes. Children aged 10 and above can open a Jan Dhan account, with a guardian managing it.
+jan_dhan | benefit | en | hi | What insurance comes with a Jan Dhan RuPay card? | The RuPay debit card given with a Jan Dhan account carries accident insurance cover of ₹1 lakh.
+jan_dhan | apply | en | portal | What is the official website of Jan Dhan Yojana? | The official website of Pradhan Mantri Jan Dhan Yojana is https://pmjdy.gov.in.
+mgnrega | about | hi | hi | मनरेगा क्या है? | मनरेगा (महात्मा गांधी राष्ट्रीय ग्रामीण रोज़गार गारंटी अधिनियम) गाँव के परिवारों को काम की गारंटी देने वाला कानून है। स्रोत लेख के अनुसार इसके तहत गाँव में मज़दूरी का काम दिया जाता है।
+mgnrega | benefit | hi | hi | मनरेगा में साल में कितने दिन काम मिलता है? | मनरेगा में हर ग्रामीण परिवार को एक वित्तीय वर्ष में कम से कम 100 दिन का मज़दूरी वाला काम मिलता है।
+mgnrega | eligibility | hi | en | मनरेगा में काम कौन कर सकता है? | मनरेगा में गाँव के परिवार के वे वयस्क सदस्य काम कर सकते हैं जो बिना हुनर वाला (अकुशल) शारीरिक काम करने को तैयार हों।
+mgnrega | benefit | hi | en | मनरेगा में काम घर से कितनी दूरी पर मिलना चाहिए? | मनरेगा में काम आवेदक के घर से 5 किलोमीटर के अंदर दिया जाना चाहिए।
+mgnrega | benefit | hi | en | मनरेगा में काम न मिले तो क्या मिलता है? | अगर आवेदन के 15 दिन के अंदर काम नहीं मिलता, तो आवेदक को बेरोज़गारी भत्ता पाने का हक है।
+mgnrega | benefit | hi | en | मनरेगा में महिलाओं के लिए कितना काम तय है? | मनरेगा में कम से कम आधा (50%) काम महिलाओं के लिए तय है।
+mgnrega | documents | hi | hi | मनरेगा में नाम लिखवाने के लिए क्या देना होता है? | मनरेगा में पंजीकरण के लिए गाँव के परिवार के वयस्क सदस्य ग्राम पंचायत में अपनी फ़ोटो के साथ नाम, उम्र और पता जमा करते हैं।
+mgnrega | apply | hi | hi | मनरेगा में काम के लिए आवेदन कहाँ करें? | पंजीकरण के बाद व्यक्ति ग्राम पंचायत या कार्यक्रम अधिकारी को लिखित आवेदन देकर काम माँग सकता है। आवेदन कम से कम 14 दिन लगातार काम के लिए होना चाहिए।
+mgnrega | about | hi | hi | मनरेगा पूरे देश में कब लागू हुआ? | मनरेगा 2 फरवरी 2006 को 200 ज़िलों में शुरू हुआ और 1 अप्रैल 2008 तक देश के सभी ज़िलों में लागू कर दिया गया।
+mgnrega | benefit | en | en | How many days of work does MGNREGA guarantee? | MGNREGA guarantees at least 100 days of paid unskilled manual work in a financial year to every rural household that asks for it.
+mgnrega | benefit | en | en | What happens if MGNREGA work is not given within 15 days? | If work is not provided within 15 days of applying, the applicant is entitled to an unemployment allowance.
+mgnrega | apply | en | portal | What is the official website of MGNREGA? | The official website of MGNREGA is https://nrega.nic.in.
+apy | about | hi | hi | अटल पेंशन योजना क्या है? | अटल पेंशन योजना भारत सरकार की पेंशन योजना है। इसका मकसद असंगठित क्षेत्र में काम करने वालों को बुढ़ापे में पेंशन देना है।
+apy | eligibility | hi | hi | अटल पेंशन योजना में कितनी उम्र में जुड़ सकते हैं? | अटल पेंशन योजना में 18 से 40 साल की उम्र के लोग जुड़ सकते हैं।
+apy | benefit | hi | hi | अटल पेंशन योजना में कितनी पेंशन मिलती है? | अटल पेंशन योजना में 60 साल की उम्र के बाद हर महीने ₹1,000, ₹2,000, ₹3,000, ₹4,000 या ₹5,000 की गारंटी वाली पेंशन मिलती है।
+apy | benefit | hi | hi | अटल पेंशन कितनी उम्र से मिलनी शुरू होती है? | अटल पेंशन योजना में पेंशन 60 साल की उम्र से मिलनी शुरू होती है।
+apy | eligibility | hi | hi | अटल पेंशन योजना में कम से कम कितने साल पैसे जमा करने होते हैं? | अटल पेंशन योजना में कम से कम 20 साल तक अंशदान (पैसे जमा) करना होता है, क्योंकि जुड़ने की सबसे ज़्यादा उम्र 40 साल और पेंशन 60 साल से है।
+apy | documents | hi | hi | अटल पेंशन योजना में कौन सा दस्तावेज़ मुख्य है? | अटल पेंशन योजना में पहचान (केवाईसी) के लिए आधार मुख्य दस्तावेज़ है। इससे लाभार्थी, पति या पत्नी और नॉमिनी की पहचान होती है।
+apy | documents | hi | en | अटल पेंशन योजना में पते के सबूत के लिए क्या दे सकते हैं? | अटल पेंशन योजना में पते के सबूत के लिए राशन कार्ड या बैंक पासबुक की कॉपी दी जा सकती है।
+apy | other | hi | hi | अटल पेंशन योजना में पेंशन की रकम कब बदल सकते हैं? | अटल पेंशन योजना में पेंशन की रकम बदलने का विकल्प साल में एक बार, अप्रैल महीने में मिलता है।
+apy | eligibility | en | en | What is the age limit to join Atal Pension Yojana? | You can join Atal Pension Yojana between the ages of 18 and 40.
+apy | benefit | en | en | How much pension does Atal Pension Yojana give? | Atal Pension Yojana gives a guaranteed monthly pension of ₹1,000 to ₹5,000 after the age of 60, depending on how much you contribute.
+apy | documents | en | en | Which documents are needed for Atal Pension Yojana? | Aadhaar is the main KYC document for Atal Pension Yojana. For proof of address, a copy of your ration card or bank passbook can be given.
+pmjjby | about | hi | hi | प्रधानमंत्री जीवन ज्योति बीमा योजना क्या है? | प्रधानमंत्री जीवन ज्योति बीमा योजना भारत सरकार की जीवन बीमा योजना है। बीमा वाले व्यक्ति की मृत्यु होने पर परिवार (नॉमिनी) को पैसा मिलता है।
+pmjjby | eligibility | hi | hi | जीवन ज्योति बीमा योजना में कितनी उम्र के लोग जुड़ सकते हैं? | जीवन ज्योति बीमा योजना में 18 से 50 साल की उम्र के लोग जुड़ सकते हैं, जिनका बैंक खाता हो।
+pmjjby | benefit | hi | en | जीवन ज्योति बीमा में मृत्यु होने पर कितना पैसा मिलता है? | जीवन ज्योति बीमा में किसी भी कारण से मृत्यु होने पर नॉमिनी को ₹2 लाख मिलते हैं।
+pmjjby | eligibility | hi | en | जीवन ज्योति बीमा का प्रीमियम कितना है? | जीवन ज्योति बीमा का सालाना प्रीमियम ₹436 है।
+pmjjby | other | hi | en | जीवन ज्योति बीमा का कवर किस तारीख से किस तारीख तक होता है? | जीवन ज्योति बीमा का कवर 12 महीने का होता है, 1 जून से 31 मई तक।
+pmjjby | documents | hi | hi | क्या जीवन ज्योति बीमा के लिए मेडिकल जाँच ज़रूरी है? | नहीं। जीवन ज्योति बीमा में जुड़ने के लिए कोई मेडिकल जाँच या स्वास्थ्य प्रमाणपत्र नहीं देना होता।
+pmjjby | documents | hi | en | जीवन ज्योति बीमा के लिए बैंक खाते से क्या जोड़ना ज़रूरी है? | जीवन ज्योति बीमा का लाभ लेने के लिए अपना आधार कार्ड बैंक खाते से जोड़ना ज़रूरी है।
+pmjjby | apply | hi | en | जीवन ज्योति बीमा में कैसे जुड़ें? | जीवन ज्योति बीमा में बैंक शाखा में फ़ॉर्म भरकर या नेट बैंकिंग से साल में कभी भी जुड़ सकते हैं। प्रीमियम अपने आप बैंक खाते से कट जाता है।
+pmjjby | apply | hi | en | जीवन ज्योति बीमा का दावा कितने दिन में करना चाहिए? | जीवन ज्योति बीमा का दावा मृत्यु के बाद जल्दी, बेहतर हो तो 30 दिन के अंदर करना चाहिए। देर से आए दावे अक्सर खारिज हो जाते हैं।
+pmjjby | documents | hi | en | जीवन ज्योति बीमा के दावे के लिए कौन से कागज़ लगते हैं? | जीवन ज्योति बीमा के दावे के लिए मृत्यु प्रमाणपत्र (या मृत्यु का सबूत), अस्पताल की डिस्चार्ज पर्ची और बैंक से प्रीमियम का विवरण जैसे कागज़ लगते हैं।
+pmjjby | eligibility | en | en | Who can join PM Jeevan Jyoti Bima Yojana? | People aged 18 to 50 who have a bank account can join PMJJBY. The annual premium is ₹436.
+pmjjby | benefit | en | en | How much does PMJJBY pay on death? | PMJJBY pays ₹2 lakh to the nominee if the insured person dies from any cause.
+pmjjby | apply | en | portal | Where can I find official information on PMJJBY and PMSBY? | Official information on PMJJBY and PMSBY is at https://jansuraksha.gov.in.
+pmsby | about | hi | hi | प्रधानमंत्री सुरक्षा बीमा योजना क्या है? | प्रधानमंत्री सुरक्षा बीमा योजना भारत सरकार की दुर्घटना बीमा योजना है।
+pmsby | eligibility | hi | en | सुरक्षा बीमा योजना में कितनी उम्र के लोग जुड़ सकते हैं? | सुरक्षा बीमा योजना में 18 से 70 साल की उम्र के लोग जुड़ सकते हैं, जिनका बैंक खाता हो।
+pmsby | eligibility | hi | en | सुरक्षा बीमा योजना का प्रीमियम कितना है? | सुरक्षा बीमा योजना का सालाना प्रीमियम ₹20 है।
+pmsby | benefit | hi | hi | सुरक्षा बीमा में दुर्घटना से मृत्यु पर कितना पैसा मिलता है? | सुरक्षा बीमा में दुर्घटना से मृत्यु या पूरी (स्थायी) विकलांगता होने पर ₹2 लाख मिलते हैं।
+pmsby | benefit | hi | hi | सुरक्षा बीमा में आंशिक विकलांगता पर कितना पैसा मिलता है? | सुरक्षा बीमा में दुर्घटना से स्थायी आंशिक विकलांगता होने पर ₹1 लाख मिलते हैं।
+pmsby | eligibility | hi | en | सुरक्षा बीमा में किस तरह की मौत कवर नहीं होती? | सुरक्षा बीमा में आत्महत्या, शराब या नशे के कारण हुई मृत्यु कवर नहीं होती।
+pmsby | eligibility | hi | en | सुरक्षा बीमा में जुड़ने के कितने दिन बाद दावा कर सकते हैं? | सुरक्षा बीमा में योजना से जुड़ने के 45 दिन बाद ही दावा किया जा सकता है।
+pmsby | other | hi | en | सुरक्षा बीमा का कवर कब से कब तक रहता है? | सुरक्षा बीमा का कवर एक साल का होता है, 1 जून से 31 मई तक। यह बैंकों के ज़रिए मिलता है।
+pmsby | eligibility | en | en | What is the age limit and premium for PMSBY? | PMSBY is open to people aged 18 to 70 with a bank account. The annual premium is ₹20.
+pmsby | benefit | en | en | What does PMSBY pay? | PMSBY pays ₹2 lakh for accidental death or full disability and ₹1 lakh for permanent partial disability.
+sukanya | about | hi | hi | सुकन्या समृद्धि योजना क्या है? | सुकन्या समृद्धि बेटी के लिए एक छोटी बचत योजना है। माता-पिता या कानूनी अभिभावक बेटी के नाम पर खाता खोलकर उसकी पढ़ाई और भविष्य के लिए पैसा जमा करते हैं।
+sukanya | eligibility | hi | hi | सुकन्या समृद्धि खाता कितनी उम्र तक की बेटी के लिए खुलता है? | सुकन्या समृद्धि खाता बेटी के जन्म से लेकर उसके 10 साल की होने तक खोला जा सकता है।
+sukanya | eligibility | hi | en | सुकन्या समृद्धि खाता कौन खोल सकता है? | सुकन्या समृद्धि खाता बेटी के माता-पिता या कानूनी अभिभावक ही खोल सकते हैं। एक अभिभावक दो बेटियों के लिए दो खाते खोल सकता है।
+sukanya | apply | hi | hi | सुकन्या समृद्धि खाता कहाँ खुलता है? | सुकन्या समृद्धि खाता किसी भी डाकघर या तय सरकारी और निजी बैंकों (जैसे भारतीय स्टेट बैंक) में खोला जा सकता है।
+sukanya | eligibility | hi | hi | सुकन्या समृद्धि में साल में कम से कम और ज़्यादा से ज़्यादा कितना जमा कर सकते हैं? | सुकन्या समृद्धि में एक साल में कम से कम ₹250 और ज़्यादा से ज़्यादा ₹1.5 लाख जमा कर सकते हैं।
+sukanya | other | hi | en | सुकन्या समृद्धि में साल में ₹250 जमा न करें तो क्या होगा? | अगर किसी साल कम से कम ₹250 जमा नहीं किए गए, तो ₹50 का जुर्माना लगता है।
+sukanya | benefit | hi | en | सुकन्या समृद्धि खाता कितने साल में पूरा (मैच्योर) होता है? | सुकन्या समृद्धि खाता खोलने की तारीख से 21 साल में पूरा (मैच्योर) होता है। पैसे सिर्फ़ पहले 15 साल तक जमा करने होते हैं।
+sukanya | benefit | hi | en | सुकन्या समृद्धि से पढ़ाई के लिए पैसा कब निकाल सकते हैं? | बेटी के 18 साल की होने पर उच्च शिक्षा के लिए खाते से 50% पैसा निकाला जा सकता है।
+sukanya | benefit | hi | en | सुकन्या समृद्धि पर कितना ब्याज मिलता है? | स्रोत लेख के अनुसार 1 जनवरी 2024 से सुकन्या समृद्धि पर 8.2% सालाना ब्याज है। सरकार हर तिमाही ब्याज दर की समीक्षा करती है।
+sukanya | benefit | hi | en | क्या सुकन्या समृद्धि पर टैक्स में छूट मिलती है? | हाँ। सुकन्या समृद्धि में जमा पैसे पर आयकर की धारा 80C के तहत छूट मिलती है, और ब्याज और पूरी होने पर निकासी भी टैक्स-मुक्त है।
+sukanya | eligibility | en | en | Up to what age can a Sukanya Samriddhi account be opened for a girl? | A Sukanya Samriddhi account can be opened any time from a girl's birth until she turns 10.
+sukanya | eligibility | en | en | What is the minimum and maximum yearly deposit in Sukanya Samriddhi? | The minimum deposit is ₹250 a year and the maximum is ₹1.5 lakh a year.
+sukanya | benefit | en | en | When does a Sukanya Samriddhi account mature? | A Sukanya Samriddhi account matures 21 years after it is opened. Deposits are made for the first 15 years.
+pmfby | about | hi | en | प्रधानमंत्री फसल बीमा योजना क्या है? | प्रधानमंत्री फसल बीमा योजना किसानों के लिए फसल बीमा है। फसल खराब होने पर किसान को बीमा का पैसा मिलता है, ताकि उसकी आमदनी बनी रहे।
+pmfby | about | hi | en | फसल बीमा योजना कब शुरू हुई? | प्रधानमंत्री फसल बीमा योजना 18 फरवरी 2016 को शुरू हुई।
+pmfby | eligibility | hi | en | क्या फसल बीमा योजना में जुड़ना ज़रूरी है? | नहीं। 2020 की खरीफ़ फसल से फसल बीमा योजना सभी किसानों के लिए पूरी तरह स्वैच्छिक (अपनी मर्ज़ी से) है। पहले फसल लोन/केसीसी वाले किसानों के लिए यह ज़रूरी थी।
+pmfby | eligibility | hi | en | फसल बीमा में कौन सी फसलें आती हैं? | फसल बीमा योजना में अनाज, तिलहन और सालाना व्यावसायिक/बागवानी फसलें आती हैं, जिनके पिछले पैदावार के आँकड़े मौजूद हों।
+pmfby | other | hi | en | फसल बीमा योजना कौन सा मंत्रालय चलाता है? | प्रधानमंत्री फसल बीमा योजना कृषि एवं किसान कल्याण मंत्रालय चलाता है। बीमा का काम चुनी हुई बीमा कंपनियाँ करती हैं।
+pmfby | about | en | en | What is PM Fasal Bima Yojana? | PM Fasal Bima Yojana is a crop insurance scheme that pays farmers when their crops fail, to keep their income stable.
+pmfby | eligibility | en | en | Is PM Fasal Bima Yojana compulsory for loanee farmers? | No. Since Kharif 2020, enrolment in PMFBY is fully voluntary for all farmers, including those with crop loans or KCC.
+pmfby | apply | en | portal | What is the official website of PM Fasal Bima Yojana? | The official website of PM Fasal Bima Yojana is https://pmfby.gov.in.
+mudra | about | hi | hi | मुद्रा योजना क्या है? | मुद्रा (माइक्रो यूनिट्स डेवलपमेंट एंड रिफ़ाइनेंस एजेंसी) छोटे कारोबारियों को अपना काम शुरू करने या बढ़ाने के लिए लोन दिलाती है।
+mudra | benefit | hi | hi | मुद्रा लोन में शिशु श्रेणी में कितना लोन मिलता है? | मुद्रा की शिशु श्रेणी में ₹50,000 तक का लोन मिलता है।
+mudra | eligibility | hi | hi | मुद्रा लोन किसके लिए है? | मुद्रा लोन छोटे और सूक्ष्म उद्यमियों के लिए है, खासकर महिलाओं, दलितों, अनुसूचित जाति और अनुसूचित जनजाति के उद्यमियों के लिए।
+mudra | about | hi | hi | मुद्रा बैंक कब शुरू हुआ? | मुद्रा बैंक 8 अप्रैल 2015 को शुरू हुआ।
+mudra | about | en | en | What does MUDRA do? | MUDRA refinances banks and micro-finance institutions so they can lend to micro and small businesses in manufacturing, trading and services.
+mudra | benefit | en | hi | How much loan can I get under the MUDRA Shishu category? | Under the MUDRA Shishu category, small entrepreneurs can get a loan of up to ₹50,000.
+mudra | apply | en | portal | What is the official website of MUDRA? | The official website of MUDRA is https://www.mudra.org.in.
+pmmvy | about | hi | en | प्रधानमंत्री मातृ वंदना योजना क्या है? | प्रधानमंत्री मातृ वंदना योजना गर्भवती और दूध पिलाने वाली माताओं के लिए नकद सहायता योजना है, ताकि उन्हें अच्छा पोषण और आराम मिल सके।
+pmmvy | eligibility | hi | en | मातृ वंदना योजना का लाभ किसे मिलता है? | मातृ वंदना योजना का लाभ 19 साल या उससे ज़्यादा उम्र की गर्भवती और दूध पिलाने वाली महिलाओं को पहले जीवित बच्चे के जन्म पर मिलता है।
+pmmvy | benefit | hi | hi | मातृ वंदना योजना में कितने रुपये मिलते हैं? | मातृत्व लाभ में कुल ₹6,000 मिलते हैं। स्रोत लेख के अनुसार यह पैसा किस्तों में बैंक या डाकघर खाते में आता है।
+pmmvy | benefit | hi | en | मातृ वंदना योजना और जननी सुरक्षा योजना का पैसा कैसे जुड़ता है? | अस्पताल में प्रसव पर जननी सुरक्षा योजना (JSY) का पैसा भी मातृत्व लाभ में गिना जाता है, ताकि औसतन एक महिला को कुल ₹6,000 मिलें।
+pmmvy | eligibility | hi | hi | क्या सरकारी कर्मचारी महिलाएँ मातृ वंदना योजना ले सकती हैं? | नहीं। केंद्र या राज्य सरकार और सरकारी उपक्रमों की कर्मचारी महिलाएँ यह लाभ नहीं ले सकतीं, क्योंकि उन्हें वेतन के साथ मातृत्व अवकाश मिलता है।
+pmmvy | other | hi | en | मातृ वंदना योजना कौन सा मंत्रालय चलाता है? | प्रधानमंत्री मातृ वंदना योजना महिला एवं बाल विकास मंत्रालय चलाता है।
+pmmvy | eligibility | en | en | Who is eligible for PM Matru Vandana Yojana? | Pregnant and breastfeeding women aged 19 or above are eligible, for their first live birth.
+pmmvy | apply | en | portal | What is the official website of PM Matru Vandana Yojana? | The official website of PM Matru Vandana Yojana is https://pmmvy.wcd.gov.in.

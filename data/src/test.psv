@@ -1,0 +1,102 @@
+# HELD-OUT TEST SET. Never upload, never add to the seed, never send to Adaption.
+# scheme | lang | aspect | question | key_facts (";" between facts, "/" between accepted spellings)
+pm_kisan | hi | benefit | मैं छोटा किसान हूँ, सरकार से साल भर में कितना पैसा मिलेगा किसान निधि में? | 6000
+pm_kisan | hi | benefit | किसान सम्मान निधि की हर किस्त में कितने रुपये आते हैं? | 2000
+pm_kisan | hi | apply | किसान निधि का पैसा आया कि नहीं, घर बैठे कैसे देखूँ? | आधार/aadhaar; pmkisan.gov.in
+pm_kisan | en | benefit | I am a farmer. How much yearly support do I get from PM Kisan? | 6000
+pmjay | hi | benefit | आयुष्मान कार्ड पर कितने लाख तक का इलाज फ्री होता है? | 5 लाख/5 lakh/500000
+pmjay | hi | eligibility | मेरी दादी 72 साल की हैं, क्या उनका आयुष्मान कार्ड बन सकता है? | 70
+pmjay | hi | benefit | क्या आयुष्मान कार्ड से प्राइवेट अस्पताल में भी इलाज होगा? | निजी/प्राइवेट/private
+pmjay | hi | eligibility | आयुष्मान योजना में किसका नाम आता है, कैसे तय होता है? | एस.ई.सी.सी/secc/सामाजिक-आर्थिक
+pmjay | en | benefit | Does Ayushman Bharat give free treatment, and up to how much? | 5 lakh/500000
+pmay | hi | about | गाँव में पक्का घर बनाने के लिए कौन सी सरकारी योजना है? | आवास/awas/pmay
+pmay | hi | documents | आवास योजना का पैसा लेने के लिए खाते के साथ क्या लिंक कराना पड़ेगा? | आधार/aadhaar
+pmay | hi | benefit | आवास योजना का पैसा हाथ में मिलता है या खाते में? | खाते/खाता/account
+pmay | en | about | Which ministry runs PMAY-Gramin? | ग्रामीण विकास/rural development
+ujjwala | hi | eligibility | मुफ़्त गैस कनेक्शन वाली योजना में कनेक्शन किसके नाम पर मिलता है? | महिला/women/woman
+ujjwala | hi | documents | उज्ज्वला गैस के लिए कौन से कागज़ लगेंगे? | बीपीएल/bpl; आधार/aadhaar
+ujjwala | hi | apply | उज्ज्वला का फॉर्म भरके कहाँ देना है? | एलपीजी/गैस एजेंसी/वितरण/distributor
+ujjwala | hi | benefit | उज्ज्वला वालों को सिलेंडर पर अभी कितनी छूट मिलती है? | 300
+ujjwala | hi | benefit | उज्ज्वला वाले कनेक्शन पर पूरे साल में कितनी बार सिलेंडर भरवाने पर छूट मिलती है? | 12
+ujjwala | en | documents | What details do I fill in the Ujjwala form? | aadhaar/आधार; jan dhan/जन धन
+jan_dhan | hi | eligibility | मेरा बेटा 12 साल का है, क्या उसका जन धन खाता खुल सकता है? | 10
+jan_dhan | hi | benefit | जन धन खाते में कितने का ओवरड्राफ्ट मिलता है? | 5000
+jan_dhan | hi | benefit | जन धन वाले रुपे कार्ड में कितना बीमा होता है? | 1 लाख/1 lakh/100000
+jan_dhan | en | benefit | Which debit card comes with a Jan Dhan account? | rupay/रुपे
+mgnrega | hi | benefit | नरेगा में एक साल में कितने दिन का काम मिलता है? | 100
+mgnrega | hi | benefit | नरेगा में अर्जी दी पर 15 दिन में काम नहीं मिला, अब क्या मिलेगा? | बेरोज़गारी भत्ता/बेरोजगारी भत्ता/unemployment allowance
+mgnrega | hi | benefit | नरेगा का काम घर से कितना दूर तक दे सकते हैं? | 5
+mgnrega | hi | documents | नरेगा जॉब के लिए नाम लिखवाना है, क्या-क्या लेकर जाऊँ? | फ़ोटो/फोटो/photo; उम्र/age; पता/address
+mgnrega | hi | apply | नरेगा में काम माँगने के लिए अर्जी किसको दें? | पंचायत/panchayat
+mgnrega | hi | benefit | नरेगा में औरतों के लिए कितना काम रखा है? | 50/आधा
+mgnrega | en | eligibility | Who can work under MGNREGA? | adult/वयस्क; unskilled/अकुशल
+apy | hi | eligibility | मेरी उम्र 45 साल है, क्या मैं अटल पेंशन में जुड़ सकता हूँ? | 40
+apy | hi | benefit | अटल पेंशन में ज़्यादा से ज़्यादा कितनी पेंशन बनती है? | 5000
+apy | hi | benefit | अटल पेंशन कितने साल की उम्र से आने लगती है? | 60
+apy | hi | documents | अटल पेंशन के लिए कौन सा पहचान पत्र चाहिए? | आधार/aadhaar
+apy | hi | documents | अटल पेंशन में एड्रेस प्रूफ़ के लिए क्या दे सकते हैं? | राशन कार्ड/ration card/पासबुक/passbook
+apy | en | eligibility | My son just finished school. From what age can he start paying into Atal Pension? | 18
+pmjjby | hi | benefit | पति ने 436 वाला बीमा लिया था, उनके गुज़रने के बाद हमें कितना पैसा मिलेगा? | 2 लाख/2 lakh/200000
+pmjjby | hi | eligibility | जीवन ज्योति बीमा के लिए साल का कितना पैसा कटता है? | 436
+pmjjby | hi | eligibility | मैं 52 साल का हूँ, जीवन ज्योति बीमा ले सकता हूँ? | 50
+pmjjby | hi | documents | जीवन ज्योति बीमा के क्लेम में कौन से कागज़ चाहिए? | मृत्यु प्रमाणपत्र/death certificate/मृत्यु का सबूत
+pmjjby | hi | apply | जीवन ज्योति बीमा का क्लेम कितने दिन के अंदर करना ठीक है? | 30
+pmjjby | en | documents | Is a health check-up required for PMJJBY? | नहीं/no/not
+pmsby | hi | eligibility | 20 रुपये वाला दुर्घटना बीमा कौन सी योजना है और किस उम्र तक मिलता है? | सुरक्षा बीमा/suraksha; 70
+pmsby | hi | benefit | सुरक्षा बीमा में एक्सीडेंट से मौत पर कितना मिलता है? | 2 लाख/2 lakh/200000
+pmsby | hi | benefit | सुरक्षा बीमा में हाथ-पैर में आंशिक विकलांगता हो जाए तो कितना मिलेगा? | 1 लाख/1 lakh/100000
+pmsby | hi | eligibility | सुरक्षा बीमा लेने के कितने दिन बाद क्लेम बनता है? | 45
+pmsby | en | eligibility | Does PMSBY cover suicide? | नहीं/no/not
+sukanya | hi | eligibility | मेरी बेटी 11 साल की है, क्या सुकन्या खाता खुलेगा? | 10
+sukanya | hi | eligibility | सुकन्या खाते में कम से कम कितना डालना पड़ता है साल में? | 250
+sukanya | hi | benefit | सुकन्या खाता कितने साल बाद पूरा पैसा देता है? | 21
+sukanya | hi | apply | सुकन्या समृद्धि खाता खुलवाने कहाँ जाएँ? | डाकघर/post office/बैंक/bank
+sukanya | hi | benefit | बेटी की कॉलेज की पढ़ाई के लिए सुकन्या से कितना पैसा निकाल सकते हैं? | 50; 18
+sukanya | en | eligibility | Maximum how much can I deposit in Sukanya Samriddhi in a year? | 1.5 lakh/1.5 लाख/150000
+pmfby | hi | eligibility | क्या फसल बीमा कराना ज़रूरी है अगर मैंने केसीसी लोन लिया है? | स्वैच्छिक/voluntary/मर्ज़ी/मर्जी
+pmfby | hi | about | फसल खराब हो जाए तो किस योजना से पैसा मिलेगा? | फसल बीमा/fasal bima/pmfby
+pmfby | en | apply | Where is the official website for crop insurance PMFBY? | pmfby.gov.in
+mudra | hi | benefit | सिलाई का छोटा काम शुरू करना है, मुद्रा के सबसे छोटे वाले लोन में कितने तक पैसे मिल जाते हैं? | 50000
+pmmvy | hi | benefit | पहले बच्चे के समय सरकार गर्भवती महिला को कितना पैसा देती है? | 6000
+pmmvy | hi | eligibility | मातृ वंदना का पैसा कितनी उम्र की महिला को मिलता है? | 19
+pmmvy | hi | eligibility | मैं सरकारी स्कूल में टीचर हूँ, क्या मुझे मातृ वंदना का पैसा मिलेगा? | नहीं/no
+nfsa | hi | benefit | राशन कार्ड पर एक आदमी को महीने में कितना गेहूँ-चावल मिलता है? | 5
+nfsa | hi | benefit | अंत्योदय कार्ड वालों को महीने का कितना राशन मिलता है? | 35
+nfsa | en | benefit | What is the NFSA price for wheat per kg? | 2
+pmgkay | hi | benefit | मुफ़्त राशन वाली योजना में हर आदमी को कितना अनाज मिलता है? | 5
+pmgkay | hi | other | मुफ़्त राशन योजना कितने साल और चलेगी? | पाँच/पांच/5
+svanidhi | hi | benefit | ठेले वालों को सरकार पहली बार कितना लोन देती है? | 10000
+svanidhi | hi | benefit | स्वनिधि का पहला लोन चुका दिया, अब अगली बार कितना मिलेगा? | 20000
+svanidhi | hi | eligibility | मैं 2021 से सब्ज़ी का ठेला लगा रहा हूँ, क्या स्वनिधि लोन मिलेगा? | 24 मार्च 2020/2020
+svanidhi | en | benefit | What interest subsidy do street vendors get on SVANidhi loans? | 7
+vishwakarma | hi | benefit | विश्वकर्मा योजना में औज़ार के लिए कितने रुपये मिलते हैं? | 15000
+vishwakarma | hi | benefit | विश्वकर्मा योजना की ट्रेनिंग में रोज़ कितना पैसा मिलता है? | 500
+vishwakarma | en | benefit | What interest rate is charged on PM Vishwakarma loans? | 5
+standup | hi | benefit | स्टैंड अप इंडिया में कम से कम और ज़्यादा से ज़्यादा कितना लोन है? | 10 लाख/10 lakh/1000000; 1 करोड़/1 crore
+standup | hi | eligibility | मैं महिला हूँ और कपड़े की फैक्ट्री लगानी है, स्टैंड अप इंडिया लोन मिल सकता है? | महिला/women/हाँ/yes
+kcc | hi | benefit | किसान क्रेडिट कार्ड के साथ कितने का एक्सीडेंट बीमा है? | 50000
+kcc | hi | eligibility | मछली पालन करता हूँ, क्या किसान क्रेडिट कार्ड बनेगा? | हाँ/yes/मछली/fisheries
+kcc | hi | other | केसीसी कार्ड कितने साल चलता है? | 5/पाँच/five
+soil_health | hi | about | खेत की मिट्टी की जाँच वाला कार्ड क्या होता है? | मृदा/soil; खाद/उर्वरक/fertiliser/fertilizer
+bbbp | hi | about | बेटी बचाओ बेटी पढ़ाओ योजना कहाँ से शुरू हुई? | पानीपत/panipat
+swachh | hi | about | घर में शौचालय बनवाने वाला अभियान कौन सा है और कब शुरू हुआ? | स्वच्छ भारत/swachh; 2014
+jal_jeevan | hi | benefit | हर घर जल में रोज़ हर आदमी को कितने लीटर पानी देने का लक्ष्य है? | 55
+saubhagya | hi | eligibility | सौभाग्य योजना में बिजली कनेक्शन मुफ़्त किसे मिलता है, बाकी से कितना लेते हैं? | एस.ई.सी.सी/secc/2011; 500
+pmsym | hi | benefit | मज़दूरों वाली मानधन पेंशन में 60 के बाद महीने की कितनी पेंशन मिलती है? | 3000
+pmsym | hi | eligibility | मेरी कमाई 18,000 महीना है, क्या श्रम योगी मानधन में जुड़ सकता हूँ? | 15000
+pmsym | hi | apply | श्रम योगी मानधन का फॉर्म कहाँ भरवाएँ? | कॉमन सर्विस/csc/सीएससी
+pmsym | hi | eligibility | 18 साल में श्रम योगी मानधन में जुड़ूँ तो महीने का कितना देना होगा? | 55
+nsap | hi | eligibility | बुढ़ापा पेंशन (NSAP) किनको मिलती है? | बीपीएल/bpl/गरीबी रेखा
+nrlm | hi | about | गाँव की औरतों के स्वयं सहायता समूह वाली योजना कौन सी है? | आजीविका/livelihood/nrlm
+ddugky | hi | eligibility | ग्रामीण कौशल्य योजना में कितनी उम्र तक के लड़के-लड़कियाँ जुड़ सकते हैं? | 35
+pmkvy | hi | benefit | कौशल विकास योजना की ट्रेनिंग पूरी करने पर औसतन कितना इनाम मिलता है? | 8000
+onorc | hi | benefit | मैं दूसरे राज्य में मज़दूरी करता हूँ, क्या वहाँ अपने राशन कार्ड से राशन मिलेगा? | एक देश एक राशन कार्ड/one nation/हाँ/yes
+onorc | hi | about | राशन कार्ड कौन बनाता है, केंद्र या राज्य? | राज्य/state
+surya_ghar | hi | benefit | छत पर सोलर लगवाने वाली योजना में कितनी यूनिट बिजली फ्री है? | 300
+surya_ghar | hi | eligibility | सूर्य घर योजना के लिए क्या घर अपना होना ज़रूरी है? | अपना/own; छत/roof
+surya_ghar | hi | benefit | सोलर पैनल लगने के बाद सब्सिडी कितने दिन में आती है? | 30
+pm_poshan | hi | eligibility | सरकारी स्कूल में दोपहर का खाना किस योजना से मिलता है? | मध्याह्न भोजन/मिड डे मील/पीएम पोषण/pm poshan/midday
+icds | hi | benefit | मेरा बच्चा 3 साल का है, उसे आंगनवाड़ी भेजूँ तो वहाँ उसे क्या सुविधा मिलेगी? | पौष्टिक/पोषण/nutrition; टीकाकरण/immunisation/immunization
+indradhanush | hi | eligibility | मिशन इंद्रधनुष में कितने साल तक के बच्चों को टीका लगता है? | 2
+pm_internship | hi | eligibility | पीएम इंटर्नशिप के लिए उम्र कितनी होनी चाहिए? | 21; 24
+nps | hi | benefit | NPS में रिटायर होने पर कितने प्रतिशत पैसा एक साथ निकाल सकते हैं? | 60

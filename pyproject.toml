@@ -1,0 +1,9 @@
+[project]
+name = "yojana-sahayak"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "adaption>=0.20.0",
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+]

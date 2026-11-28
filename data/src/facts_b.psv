@@ -1,0 +1,145 @@
+# scheme | type | lang | src | instruction | response
+nfsa | about | hi | hi | राष्ट्रीय खाद्य सुरक्षा कानून क्या है? | राष्ट्रीय खाद्य सुरक्षा अधिनियम 2013 एक कानून है। इसके तहत देश की लगभग दो-तिहाई आबादी को सस्ते दाम पर अनाज पाने का कानूनी हक मिलता है।
+nfsa | benefit | hi | en | राशन कार्ड पर हर व्यक्ति को कितना अनाज मिलता है? | खाद्य सुरक्षा कानून के तहत प्राथमिकता वाले राशन कार्ड पर हर व्यक्ति को हर महीने 5 किलो अनाज मिलता है।
+nfsa | benefit | hi | en | अंत्योदय कार्ड पर कितना अनाज मिलता है? | अंत्योदय (AAY) राशन कार्ड वाले परिवार को हर महीने 35 किलो अनाज मिलता है।
+nfsa | benefit | hi | hi | खाद्य सुरक्षा कानून में चावल, गेहूँ और मोटा अनाज किस दाम पर मिलता है? | खाद्य सुरक्षा कानून के अनुसार चावल ₹3, गेहूँ ₹2 और मोटा अनाज ₹1 प्रति किलो के दाम पर तय किया गया था।
+nfsa | eligibility | hi | en | खाद्य सुरक्षा कानून में गाँव और शहर की कितनी आबादी शामिल है? | खाद्य सुरक्षा कानून में गाँव की 75% तक और शहर की 50% तक आबादी को सस्ता राशन मिलता है।
+nfsa | benefit | hi | en | खाद्य सुरक्षा कानून में गर्भवती महिलाओं और बच्चों को क्या मिलता है? | खाद्य सुरक्षा कानून के तहत गर्भवती महिलाओं, दूध पिलाने वाली माताओं और बच्चों को आंगनवाड़ी और सरकारी स्कूलों में मुफ़्त भोजन का हक है।
+nfsa | benefit | en | en | How much grain does a person get per month under the National Food Security Act? | Under the NFSA, each person in a priority household gets 5 kg of grain per month. Antyodaya households get 35 kg per household per month.
+nfsa | apply | en | portal | What is the official website for the National Food Security Act? | The official NFSA website is https://nfsa.gov.in.
+pmgkay | about | hi | hi | प्रधानमंत्री गरीब कल्याण अन्न योजना क्या है? | प्रधानमंत्री गरीब कल्याण अन्न योजना में राशन कार्ड वाले गरीब परिवारों को राशन की दुकान से मुफ़्त अनाज मिलता है। इसकी घोषणा 26 मार्च 2020 को हुई थी।
+pmgkay | benefit | hi | hi | गरीब कल्याण अन्न योजना में कितना मुफ़्त अनाज मिलता है? | गरीब कल्याण अन्न योजना में हर व्यक्ति को हर महीने 5 किलो मुफ़्त अनाज मिलता है।
+pmgkay | benefit | hi | en | गरीब कल्याण अन्न योजना में कौन सा अनाज मिलता है? | इस योजना में इलाके की पसंद के अनुसार चावल या गेहूँ मिलता है। स्रोत लेख के अनुसार हर राशन कार्ड वाले परिवार को 1 किलो दाल भी दी गई थी।
+pmgkay | eligibility | hi | en | गरीब कल्याण अन्न योजना का लाभ किसे मिलता है? | इसका लाभ प्राथमिकता वाले राशन कार्ड धारकों और अंत्योदय अन्न योजना वाले परिवारों को मिलता है।
+pmgkay | other | hi | hi | गरीब कल्याण अन्न योजना कितने साल के लिए बढ़ाई गई? | केंद्र सरकार ने मुफ़्त अनाज वाली गरीब कल्याण अन्न योजना को अगले पाँच साल के लिए बढ़ा दिया है।
+pmgkay | other | hi | en | गरीब कल्याण अन्न योजना से कितने लोगों को फ़ायदा होता है? | गरीब कल्याण अन्न योजना से लगभग 81.35 करोड़ लोगों को फ़ायदा होता है। यह दुनिया का सबसे बड़ा खाद्य सुरक्षा कार्यक्रम है।
+pmgkay | benefit | en | en | What does PM Garib Kalyan Anna Yojana give? | PMGKAY gives 5 kg of free rice or wheat per person per month to ration card holders through the Public Distribution System.
+svanidhi | about | hi | en | पीएम स्वनिधि योजना क्या है? | पीएम स्वनिधि रेहड़ी-पटरी वालों (स्ट्रीट वेंडर) के लिए छोटा लोन देने वाली योजना है। यह 1 जून 2020 को शुरू हुई।
+svanidhi | benefit | hi | en | स्वनिधि योजना में पहली बार कितना लोन मिलता है? | स्वनिधि योजना में पहली बार ₹10,000 तक का लोन 1 साल के लिए मिलता है।
+svanidhi | benefit | hi | en | स्वनिधि का लोन चुकाने के बाद दोबारा कितना लोन मिलता है? | पहला लोन समय पर चुकाने पर दूसरी बार ₹20,000 तक और तीसरी बार ₹50,000 तक का लोन मिल सकता है।
+svanidhi | benefit | hi | en | स्वनिधि लोन पर ब्याज में कितनी छूट मिलती है? | समय पर या पहले लोन चुकाने पर स्वनिधि में 7% सालाना ब्याज सब्सिडी मिलती है, जो सीधे बैंक खाते में आती है।
+svanidhi | eligibility | hi | en | स्वनिधि लोन कौन ले सकता है? | वे रेहड़ी-पटरी वाले जो 24 मार्च 2020 से पहले से ठेला या दुकान लगा रहे थे और नगर निकाय के सर्वे में पहचाने गए, स्वनिधि लोन ले सकते हैं।
+svanidhi | benefit | hi | en | स्वनिधि योजना में डिजिटल भुगतान पर क्या मिलता है? | स्वनिधि योजना में डिजिटल तरीके से लेन-देन करने पर कैशबैक मिलता है।
+svanidhi | eligibility | en | en | Who can get a PM SVANidhi loan? | Street vendors who were vending before 24 March 2020 and are identified in the urban local body survey can get a PM SVANidhi loan.
+svanidhi | benefit | en | en | How much loan does PM SVANidhi give? | PM SVANidhi gives a first loan of up to ₹10,000 for one year. After repaying, vendors can get up to ₹20,000 and then ₹50,000.
+svanidhi | apply | en | portal | What is the official website of PM SVANidhi? | The official website of PM SVANidhi is https://pmsvanidhi.mohua.gov.in.
+vishwakarma | about | hi | en | पीएम विश्वकर्मा योजना क्या है? | पीएम विश्वकर्मा योजना हाथ और औज़ारों से काम करने वाले कारीगरों और शिल्पकारों की मदद के लिए है। यह 17 सितंबर 2023 को शुरू हुई।
+vishwakarma | benefit | hi | en | पीएम विश्वकर्मा में ट्रेनिंग के दौरान कितना पैसा मिलता है? | पीएम विश्वकर्मा की ट्रेनिंग में हर दिन ₹500 का वज़ीफ़ा (स्टाइपेंड) मिलता है।
+vishwakarma | benefit | hi | en | पीएम विश्वकर्मा में औज़ार खरीदने के लिए कितना मिलता है? | पीएम विश्वकर्मा में औज़ार (टूलकिट) खरीदने के लिए ₹15,000 तक का ई-वाउचर मिलता है।
+vishwakarma | benefit | hi | en | पीएम विश्वकर्मा में लोन पर कितना ब्याज है? | पीएम विश्वकर्मा में बिना गारंटी (कोलैटरल) के कारोबार के लिए लोन मिलता है, जिस पर 5% ब्याज है।
+vishwakarma | apply | hi | en | पीएम विश्वकर्मा में पंजीकरण कैसे होता है? | पीएम विश्वकर्मा में आवेदन करने के बाद सत्यापन (जाँच) होता है। जाँच पूरी होने पर ही पंजीकरण पक्का होता है।
+vishwakarma | other | hi | en | पीएम विश्वकर्मा योजना कौन सा मंत्रालय चलाता है? | पीएम विश्वकर्मा योजना सूक्ष्म, लघु और मध्यम उद्यम (MSME) मंत्रालय चलाता है।
+vishwakarma | benefit | en | en | What support does PM Vishwakarma give artisans? | PM Vishwakarma gives training with a ₹500 daily stipend, a toolkit e-voucher of up to ₹15,000, marketing help, and collateral-free loans at 5% interest.
+vishwakarma | apply | en | portal | What is the official website of PM Vishwakarma? | The official website of PM Vishwakarma is https://pmvishwakarma.gov.in.
+standup | about | hi | hi | स्टैंड-अप इंडिया योजना क्या है? | स्टैंड-अप इंडिया महिलाओं और अनुसूचित जाति/जनजाति के लोगों को नया कारोबार शुरू करने के लिए बैंक लोन दिलाने वाली योजना है। यह 5 अप्रैल 2016 को शुरू हुई।
+standup | benefit | hi | hi | स्टैंड-अप इंडिया में कितना लोन मिलता है? | स्टैंड-अप इंडिया में ₹10 लाख से ₹1 करोड़ तक का बैंक लोन मिलता है।
+standup | eligibility | hi | hi | स्टैंड-अप इंडिया लोन कौन ले सकता है? | स्टैंड-अप इंडिया लोन महिलाएँ और अनुसूचित जाति या अनुसूचित जनजाति के लोग ले सकते हैं।
+standup | eligibility | hi | hi | क्या खेती के लिए स्टैंड-अप इंडिया लोन मिलता है? | नहीं। स्टैंड-अप इंडिया लोन खेती से बाहर के नए उद्यम (निर्माण, व्यापार या सेवा) शुरू करने के लिए है।
+standup | benefit | en | en | How much loan does Stand-Up India give and to whom? | Stand-Up India gives bank loans of ₹10 lakh to ₹1 crore to women and SC/ST entrepreneurs setting up a new non-farm enterprise.
+standup | apply | en | portal | What is the official website of Stand-Up India? | The official website of Stand-Up India is https://www.standupmitra.in.
+kcc | about | hi | hi | किसान क्रेडिट कार्ड क्या है? | किसान क्रेडिट कार्ड (KCC) एक खास कार्ड है जिससे किसानों को फसल, खेती के सामान और खेती के दूसरे खर्चों के लिए लोन मिलता है।
+kcc | about | hi | hi | किसान क्रेडिट कार्ड योजना कब शुरू हुई? | किसान क्रेडिट कार्ड योजना अगस्त 1998 में सरकारी बैंकों ने शुरू की। इसका मॉडल नाबार्ड ने बनाया था।
+kcc | eligibility | hi | en | क्या पशुपालन और मछली पालन के लिए किसान क्रेडिट कार्ड मिलता है? | हाँ। 2019 से किसान क्रेडिट कार्ड मछली पालन और पशुपालन की ज़रूरतों के लिए भी दिया जाता है।
+kcc | benefit | hi | en | किसान क्रेडिट कार्ड के साथ कितना दुर्घटना बीमा मिलता है? | किसान क्रेडिट कार्ड वालों को मृत्यु या स्थायी विकलांगता पर ₹50,000 तक और दूसरे जोखिमों पर ₹25,000 तक का दुर्घटना बीमा मिलता है।
+kcc | other | hi | en | किसान क्रेडिट कार्ड कितने साल के लिए वैध होता है? | किसान क्रेडिट कार्ड 5 साल के लिए वैध होता है। इसे 3 साल और बढ़ाया जा सकता है।
+kcc | benefit | en | en | What loans does the Kisan Credit Card give? | The Kisan Credit Card gives farmers short-term crop loans and term loans. Since 2019 it also covers fisheries and animal husbandry.
+soil_health | about | hi | hi | मृदा स्वास्थ्य कार्ड योजना क्या है? | मृदा स्वास्थ्य कार्ड योजना में किसान के खेत की मिट्टी की जाँच की जाती है। कार्ड में लिखा होता है कि किस फसल के लिए कौन सा पोषक तत्व और खाद कितनी डालें।
+soil_health | about | hi | hi | मृदा स्वास्थ्य कार्ड योजना कब शुरू हुई? | मृदा स्वास्थ्य कार्ड योजना 19 फरवरी 2015 को शुरू हुई।
+soil_health | benefit | hi | en | मृदा स्वास्थ्य कार्ड से किसान को क्या फ़ायदा है? | मृदा स्वास्थ्य कार्ड से किसान सही मात्रा में खाद डालते हैं। इससे कम खर्च में ज़्यादा पैदावार मिलती है।
+soil_health | apply | hi | hi | मृदा स्वास्थ्य कार्ड के लिए मिट्टी की जाँच कहाँ होती है? | मिट्टी के नमूनों की जाँच देश भर की मृदा परीक्षण प्रयोगशालाओं (लैब) में होती है। जाँच का नतीजा कार्ड में लिखा जाता है।
+soil_health | about | en | en | What is a Soil Health Card? | A Soil Health Card gives a farmer crop-wise advice on the nutrients and fertilisers their field needs, based on a lab test of their soil.
+bbbp | about | hi | hi | बेटी बचाओ बेटी पढ़ाओ योजना क्या है? | बेटी बचाओ बेटी पढ़ाओ सरकार का अभियान है, जिसका मकसद बेटियों की सुरक्षा, उनकी पढ़ाई और घटते बाल लिंगानुपात को सुधारना है।
+bbbp | about | hi | en | बेटी बचाओ बेटी पढ़ाओ कब और कहाँ शुरू हुआ? | बेटी बचाओ बेटी पढ़ाओ 22 जनवरी 2015 को हरियाणा के पानीपत में शुरू हुआ।
+bbbp | other | hi | hi | बेटी बचाओ बेटी पढ़ाओ कितने ज़िलों में शुरू हुआ था? | यह अभियान पहले कम लिंगानुपात वाले 100 ज़िलों में शुरू हुआ। बाद में इसे देश के सभी ज़िलों में फैला दिया गया।
+bbbp | other | hi | en | बेटी बचाओ बेटी पढ़ाओ कौन से मंत्रालय चलाते हैं? | यह अभियान ये मंत्रालय मिलकर चलाते हैं: महिला एवं बाल विकास मंत्रालय, स्वास्थ्य एवं परिवार कल्याण मंत्रालय और शिक्षा मंत्रालय।
+bbbp | about | en | en | Is Beti Bachao Beti Padhao a cash scheme? | Beti Bachao Beti Padhao is mainly an awareness campaign to improve the child sex ratio and girls' education. Savings for girls come through the linked Sukanya Samriddhi account.
+swachh | about | hi | hi | स्वच्छ भारत अभियान क्या है? | स्वच्छ भारत अभियान देश को साफ़ रखने और खुले में शौच खत्म करने का राष्ट्रीय अभियान है। यह 2 अक्टूबर 2014 को शुरू हुआ।
+swachh | benefit | hi | hi | स्वच्छ भारत अभियान में गाँव में क्या बनाया गया? | स्वच्छ भारत अभियान में गाँवों को खुले में शौच से मुक्त (ODF) बनाने के लिए घरों में शौचालय बनाए गए।
+swachh | other | hi | en | स्वच्छ भारत का दूसरा चरण क्या है? | स्वच्छ भारत के दूसरे चरण का मकसद गाँवों को खुले में शौच से मुक्त बनाए रखना और कचरे व गंदे पानी का सही प्रबंधन करना है।
+swachh | about | en | en | What is the Swachh Bharat Mission? | The Swachh Bharat Mission, launched on 2 October 2014, aims to end open defecation through toilet construction and to improve solid waste management.
+jal_jeevan | about | hi | hi | हर घर जल योजना क्या है? | हर घर जल (जल जीवन मिशन) का मकसद हर ग्रामीण घर में नल से पीने का पानी पहुँचाना है। यह 2019 में शुरू हुई।
+jal_jeevan | benefit | hi | en | जल जीवन मिशन में हर व्यक्ति को कितना पानी देने का लक्ष्य है? | जल जीवन मिशन में गाँव में हर व्यक्ति को हर दिन 55 लीटर नल का पानी देने का लक्ष्य है।
+jal_jeevan | other | hi | en | जल जीवन मिशन कौन सा मंत्रालय चलाता है? | जल जीवन मिशन जल शक्ति मंत्रालय चलाता है।
+jal_jeevan | other | hi | en | जल जीवन मिशन 2.0 का लक्ष्य क्या है? | जल जीवन मिशन 2.0 का लक्ष्य 2028 तक हर ग्रामीण घर में नल का पानी पहुँचाना है।
+jal_jeevan | benefit | en | en | How much water does Jal Jeevan Mission aim to supply? | Jal Jeevan Mission aims to supply 55 litres of tap water per person per day to every rural household.
+saubhagya | about | hi | hi | सौभाग्य योजना क्या है? | सौभाग्य योजना (प्रधानमंत्री सहज बिजली हर घर योजना) का मकसद गरीब घरों तक बिजली कनेक्शन पहुँचाना था। इसकी घोषणा सितंबर 2017 में हुई।
+saubhagya | eligibility | hi | hi | सौभाग्य योजना में मुफ़्त बिजली कनेक्शन किसे मिलता है? | एस.ई.सी.सी. 2011 से पहचाने गए घरों को मुफ़्त बिजली कनेक्शन मिलता है। बाकी घरों से ₹500 लिए जाते हैं।
+saubhagya | benefit | hi | hi | सौभाग्य योजना में बिजली कनेक्शन के साथ क्या मिलता है? | सौभाग्य योजना में लाभार्थी परिवार को एक एलईडी बल्ब और एक डीसी पावर प्लग मिलता है।
+saubhagya | eligibility | en | hi | Who gets a free electricity connection under Saubhagya? | Households identified in the SECC 2011 get a free connection under Saubhagya. Other households pay ₹500.
+pmsym | about | hi | en | प्रधानमंत्री श्रम योगी मानधन योजना क्या है? | प्रधानमंत्री श्रम योगी मानधन असंगठित क्षेत्र के गरीब मज़दूरों के लिए पेंशन योजना है। यह 15 फरवरी 2019 को शुरू हुई।
+pmsym | eligibility | hi | en | श्रम योगी मानधन में कौन जुड़ सकता है? | श्रम योगी मानधन में 18 से 40 साल के असंगठित मज़दूर जुड़ सकते हैं, जिनकी महीने की आमदनी ₹15,000 से कम हो।
+pmsym | benefit | hi | en | श्रम योगी मानधन में कितनी पेंशन मिलती है? | श्रम योगी मानधन में 60 साल की उम्र के बाद हर महीने कम से कम ₹3,000 पेंशन मिलती है।
+pmsym | eligibility | hi | en | श्रम योगी मानधन में हर महीने कितना जमा करना होता है? | 18 साल की उम्र में जुड़ने पर हर महीने ₹55 जमा करने होते हैं। यह रकम उम्र के साथ बढ़ती है, लेकिन ₹200 महीने से ज़्यादा नहीं होती।
+pmsym | benefit | hi | en | श्रम योगी मानधन में सदस्य की मृत्यु पर क्या मिलता है? | सदस्य की मृत्यु होने पर पति या पत्नी को पेंशन का 50% परिवार पेंशन के रूप में मिलता है।
+pmsym | apply | hi | en | श्रम योगी मानधन में आवेदन कहाँ करें? | श्रम योगी मानधन में जुड़ने के लिए अपने पास के कॉमन सर्विस सेंटर (CSC) पर जाना होता है।
+pmsym | eligibility | en | en | Who can join PM Shram Yogi Maan-dhan? | Unorganised workers aged 18 to 40 with a monthly income below ₹15,000 can join PM-SYM.
+pmsym | benefit | en | en | What pension does PM-SYM give? | PM-SYM gives a minimum assured pension of ₹3,000 per month after the age of 60.
+pmsym | apply | en | portal | What is the official website of PM Shram Yogi Maan-dhan? | The official website of PM-SYM is https://maandhan.in.
+nsap | about | hi | hi | राष्ट्रीय सामाजिक सहायता कार्यक्रम क्या है? | राष्ट्रीय सामाजिक सहायता कार्यक्रम (NSAP) बुज़ुर्गों, विधवाओं और विकलांग व्यक्तियों को सामाजिक पेंशन के रूप में पैसे की मदद देता है।
+nsap | eligibility | hi | en | वृद्धावस्था पेंशन (NSAP) किसे मिलती है? | NSAP की पेंशन सिर्फ़ गरीबी रेखा से नीचे (BPL) वाले बुज़ुर्गों, गरीब विधवाओं/विधुरों और विकलांग व्यक्तियों को मिलती है।
+nsap | about | hi | en | NSAP में कौन-कौन सी योजनाएँ आती हैं? | NSAP में इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना और राष्ट्रीय परिवार लाभ योजना जैसी योजनाएँ आती हैं।
+nsap | other | hi | hi | NSAP कौन सा मंत्रालय चलाता है? | राष्ट्रीय सामाजिक सहायता कार्यक्रम ग्रामीण विकास मंत्रालय चलाता है।
+nsap | eligibility | en | en | Who gets an old age pension under NSAP? | NSAP pensions go only to Below Poverty Line elderly people, poor widows and widowers, and persons with disabilities.
+nsap | apply | en | portal | What is the official website of NSAP? | The official website of NSAP is https://nsap.nic.in.
+nrlm | about | hi | en | राष्ट्रीय ग्रामीण आजीविका मिशन क्या है? | राष्ट्रीय ग्रामीण आजीविका मिशन (NRLM) गाँव के गरीबों को स्वयं सहायता समूह (SHG) में जोड़कर अपना रोज़गार शुरू करने में मदद करता है।
+nrlm | benefit | hi | en | आजीविका मिशन में स्वयं सहायता समूह से क्या फ़ायदा है? | समूह में जुड़ने से गरीब परिवारों का खर्च कम होता है और उन्हें रोज़गार, ट्रेनिंग और सरकारी सेवाओं तक पहुँच आसानी से मिलती है।
+nrlm | other | hi | en | आजीविका मिशन कौन सा मंत्रालय चलाता है? | राष्ट्रीय ग्रामीण आजीविका मिशन ग्रामीण विकास मंत्रालय चलाता है।
+nrlm | about | en | en | What is the National Rural Livelihood Mission? | NRLM is a Ministry of Rural Development programme that organises the rural poor into Self Help Groups and helps them build livelihoods and self-employment.
+ddugky | about | hi | hi | दीन दयाल उपाध्याय ग्रामीण कौशल्य योजना क्या है? | दीन दयाल उपाध्याय ग्रामीण कौशल्य योजना (DDU-GKY) गाँव के गरीब युवाओं को हुनर की ट्रेनिंग देकर रोज़गार दिलाने की योजना है।
+ddugky | eligibility | hi | hi | ग्रामीण कौशल्य योजना में कितनी उम्र के युवा जुड़ सकते हैं? | ग्रामीण कौशल्य योजना 15 से 35 साल के युवाओं के लिए है।
+ddugky | about | hi | hi | ग्रामीण कौशल्य योजना कब शुरू हुई? | ग्रामीण कौशल्य योजना 25 सितंबर 2014 को शुरू हुई।
+ddugky | eligibility | en | en | What is the age group for DDU-GKY? | DDU-GKY is for rural poor youth aged 15 to 35.
+pmkvy | about | hi | en | प्रधानमंत्री कौशल विकास योजना क्या है? | प्रधानमंत्री कौशल विकास योजना (PMKVY) युवाओं को रोज़गार वाला हुनर सिखाने की योजना है। ट्रेनिंग पूरी करने पर इनाम राशि भी मिलती है।
+pmkvy | about | hi | hi | कौशल विकास योजना कब शुरू हुई? | प्रधानमंत्री कौशल विकास योजना जुलाई 2015 में शुरू हुई।
+pmkvy | benefit | hi | en | कौशल विकास योजना में ट्रेनिंग पर कितना इनाम मिलता है? | कौशल विकास योजना में औसतन ₹8,000 प्रति व्यक्ति इनाम राशि रखी गई। पहले से हुनर वालों को पहचान मिलने पर ₹2,000 से ₹2,500 मिलते हैं।
+pmkvy | apply | hi | hi | कौशल विकास योजना की ट्रेनिंग कहाँ होती है? | आवेदन के बाद आवेदक को उसके घर के पास वाले ट्रेनिंग सेंटर से जोड़ा जाता है।
+pmkvy | about | en | en | What is PMKVY? | PMKVY (Pradhan Mantri Kaushal Vikas Yojana) gives young people free skill training and a cash reward, averaging ₹8,000, on completing it.
+onorc | about | hi | hi | राशन कार्ड किस काम आता है? | राशन कार्ड से राशन की सरकारी दुकान से सस्ता अनाज मिलता है। यह पहचान और पते के सबूत के रूप में भी काम आता है।
+onorc | about | hi | en | राशन कार्ड कौन बनाता है? | राशन कार्ड राज्य सरकार बनाती है। राज्य सरकार ही तय करती है कि कौन सा परिवार पात्र है।
+onorc | eligibility | hi | en | राशन कार्ड कितने तरह के होते हैं? | खाद्य सुरक्षा कानून में दो तरह के राशन कार्ड हैं: प्राथमिकता परिवार (PHH) कार्ड और सबसे गरीब परिवारों के लिए अंत्योदय अन्न योजना (AAY) कार्ड।
+onorc | benefit | hi | en | एक देश एक राशन कार्ड क्या है? | एक देश एक राशन कार्ड आधार से जुड़ी व्यवस्था है। इससे प्रवासी मज़दूर समेत कोई भी लाभार्थी भारत में कहीं भी अपना सस्ता राशन ले सकता है।
+onorc | documents | hi | en | एक देश एक राशन कार्ड किससे जुड़ा है? | एक देश एक राशन कार्ड आधार से जुड़ा है। दूसरे राज्य में राशन लेने के लिए आधार से पहचान होती है।
+onorc | benefit | en | en | What is One Nation One Ration Card? | One Nation One Ration Card is an Aadhaar-based portability system that lets ration card holders, including migrant workers, buy subsidised grain anywhere in India.
+onorc | eligibility | en | en | What are the types of ration card under the NFSA? | There are two: Priority Household (PHH) cards, with 5 kg of grain per member per month, and Antyodaya Anna Yojana (AAY) cards for the poorest, with 35 kg per household per month.
+surya_ghar | about | hi | en | पीएम सूर्य घर मुफ़्त बिजली योजना क्या है? | पीएम सूर्य घर योजना में घर की छत पर सोलर पैनल लगवाने के लिए सरकार सब्सिडी देती है। लक्ष्य लगभग 1 करोड़ घरों को सौर बिजली देना है।
+surya_ghar | benefit | hi | en | सूर्य घर योजना में कितनी मुफ़्त बिजली मिलती है? | सूर्य घर योजना में हर महीने 300 यूनिट तक मुफ़्त बिजली देने का लक्ष्य है।
+surya_ghar | eligibility | hi | en | सूर्य घर योजना के लिए क्या शर्तें हैं? | आवेदक भारत का नागरिक हो, उसका अपना घर हो जिसकी छत पर सोलर पैनल की जगह हो, बिजली का वैध कनेक्शन हो, और पहले कोई सोलर सब्सिडी न ली हो।
+surya_ghar | benefit | hi | en | सूर्य घर योजना की सब्सिडी कब और कहाँ मिलती है? | पंजीकृत विक्रेता से सोलर पैनल लगने के बाद सब्सिडी 30 दिन के अंदर सीधे आवेदक के बैंक खाते में आती है।
+surya_ghar | benefit | hi | en | क्या सूर्य घर योजना में लोन मिलता है? | हाँ। सूर्य घर योजना के लाभार्थी कम ब्याज वाले बैंक लोन के लिए भी पात्र हैं।
+surya_ghar | about | hi | en | सूर्य घर योजना की घोषणा कब हुई? | पीएम सूर्य घर मुफ़्त बिजली योजना की घोषणा 13 फरवरी 2024 को हुई।
+surya_ghar | eligibility | en | en | Who can apply for PM Surya Ghar? | An Indian citizen who owns a house with roof space for solar panels, has a valid electricity connection, and has not taken any earlier solar subsidy can apply.
+surya_ghar | apply | en | portal | What is the official website of PM Surya Ghar? | The official website of PM Surya Ghar Muft Bijli Yojana is https://pmsuryaghar.gov.in.
+pm_poshan | about | hi | hi | मध्याह्न भोजन योजना क्या है? | मध्याह्न भोजन (पीएम पोषण) योजना में सरकारी प्राथमिक और उच्च प्राथमिक स्कूलों के बच्चों को दोपहर का खाना मुफ़्त मिलता है।
+pm_poshan | eligibility | hi | en | मिड डे मील किन स्कूलों में मिलता है? | मिड डे मील सरकारी प्राथमिक और उच्च प्राथमिक स्कूलों, सरकारी सहायता वाली आंगनवाड़ियों, मदरसों और मकतबों में मिलता है।
+pm_poshan | about | hi | hi | मध्याह्न भोजन योजना कब शुरू हुई? | केंद्र सरकार ने यह कार्यक्रम 15 अगस्त 1995 को शुरू किया।
+pm_poshan | other | hi | en | मिड डे मील से कितने बच्चों को खाना मिलता है? | मिड डे मील से 12 करोड़ बच्चों को खाना मिलता है। यह दुनिया की इस तरह की सबसे बड़ी योजना है।
+pm_poshan | about | en | en | What is the PM POSHAN (Midday Meal) scheme? | PM POSHAN gives free cooked lunches on school days to children in government primary and upper primary schools.
+icds | about | hi | hi | समन्वित बाल विकास योजना (आंगनवाड़ी) क्या है? | समन्वित बाल विकास योजना (ICDS) आंगनवाड़ी के ज़रिए 6 साल तक के बच्चों, गर्भवती महिलाओं और दूध पिलाने वाली माताओं को पोषण, स्वास्थ्य और पढ़ाई की सेवाएँ देती है।
+icds | benefit | hi | en | आंगनवाड़ी में बच्चों को क्या मिलता है? | आंगनवाड़ी में 6 साल से छोटे बच्चों को पौष्टिक खाना, प्री-स्कूल पढ़ाई, टीकाकरण, स्वास्थ्य जाँच और ज़रूरत पड़ने पर रेफ़रल सेवा मिलती है।
+icds | eligibility | hi | hi | क्या किशोरी लड़कियों को आंगनवाड़ी से सेवा मिलती है? | हाँ। ICDS में 11 से 18 साल की किशोरी लड़कियों के लिए भी सेवाएँ जोड़ी गई हैं।
+icds | about | hi | hi | समन्वित बाल विकास योजना कब शुरू हुई? | समन्वित बाल विकास योजना 1975 में महिला और बाल विकास मंत्रालय के तहत शुरू हुई।
+icds | benefit | en | en | What does ICDS (Anganwadi) provide? | ICDS provides nutritious meals, preschool education, immunisation, health check-ups and referrals to children under 6 and their mothers through Anganwadi centres.
+indradhanush | about | hi | hi | मिशन इंद्रधनुष क्या है? | मिशन इंद्रधनुष सरकार का टीकाकरण अभियान है, ताकि जिन बच्चों को टीके नहीं लगे या अधूरे लगे हैं, उन्हें सभी टीके लग सकें।
+indradhanush | eligibility | hi | en | मिशन इंद्रधनुष में किसे टीके लगते हैं? | मिशन इंद्रधनुष में 2 साल तक के सभी बच्चों और सभी गर्भवती महिलाओं को टीके लगाए जाते हैं।
+indradhanush | benefit | hi | hi | मिशन इंद्रधनुष किन बीमारियों से बचाता है? | मिशन इंद्रधनुष सात बीमारियों से बचाव के टीके देता है: डिप्थीरिया, काली खाँसी, टिटनेस, पोलियो, टीबी, खसरा और हेपेटाइटिस-बी।
+indradhanush | about | hi | hi | मिशन इंद्रधनुष कब शुरू हुआ? | मिशन इंद्रधनुष 25 दिसंबर 2014 को शुरू हुआ।
+indradhanush | eligibility | en | en | Who is covered by Mission Indradhanush? | Mission Indradhanush covers all children up to 2 years of age and all pregnant women who missed routine vaccination.
+pmgsy | about | hi | hi | प्रधानमंत्री ग्राम सड़क योजना क्या है? | प्रधानमंत्री ग्राम सड़क योजना का मकसद सड़क से न जुड़े गाँवों को हर मौसम में चलने लायक पक्की सड़क से जोड़ना है। यह 2000 में शुरू हुई।
+pmgsy | eligibility | hi | hi | ग्राम सड़क योजना में किन बस्तियों को सड़क मिलती है? | ग्राम सड़क योजना में मैदानी इलाकों में 500 से ज़्यादा और पहाड़ी इलाकों में 250 से ज़्यादा आबादी वाली बस्तियों को सड़क से जोड़ा जाता है।
+pmgsy | other | hi | en | ग्राम सड़क योजना का खर्च कौन उठाता है? | नवंबर 2015 से ग्राम सड़क योजना का 60% खर्च केंद्र सरकार और 40% खर्च राज्य सरकार उठाती है।
+pmgsy | apply | hi | en | ग्राम सड़क योजना की सड़क की जानकारी कहाँ देखें? | ग्राम सड़क योजना की सड़कों की जानकारी ऑनलाइन निगरानी प्रणाली OMMS (omms.nic.in) पर नागरिक सेक्शन में देखी जा सकती है।
+pmgsy | about | en | en | What is PMGSY? | PMGSY (Pradhan Mantri Gram Sadak Yojana) builds all-weather roads to connect villages that had no road.
+nps | about | hi | hi | राष्ट्रीय पेंशन प्रणाली (NPS) क्या है? | राष्ट्रीय पेंशन प्रणाली (NPS) भारत सरकार की रिटायरमेंट बचत योजना है। इसमें जमा पैसा बाज़ार में लगाया जाता है।
+nps | benefit | hi | hi | NPS में रिटायरमेंट पर कितना पैसा एक साथ निकाल सकते हैं? | NPS में रिटायरमेंट पर कुल जमा रकम का 60% एक साथ निकाल सकते हैं। बाकी 40% पेंशन योजना में जाता है।
+nps | eligibility | hi | en | NPS में ज़्यादा से ज़्यादा कितनी उम्र तक जुड़ सकते हैं? | 26 अगस्त 2021 से NPS में जुड़ने की सबसे ज़्यादा उम्र 65 से बढ़ाकर 70 साल कर दी गई।
+nps | other | hi | hi | NPS की देखरेख कौन करता है? | NPS की देखरेख पेंशन निधि विनियामक एवं विकास प्राधिकरण (PFRDA) करता है।
+nps | eligibility | en | en | What is the maximum entry age for NPS? | Since 26 August 2021, the maximum entry age for the National Pension System is 70 years.
+pm_internship | about | hi | en | पीएम इंटर्नशिप योजना क्या है? | पीएम इंटर्नशिप योजना युवाओं को देश की बड़ी कंपनियों में इंटर्नशिप (काम सीखने का मौका) देने की योजना है। इसकी घोषणा बजट 2024-25 में हुई।
+pm_internship | eligibility | hi | en | पीएम इंटर्नशिप में कितनी उम्र के युवा आवेदन कर सकते हैं? | पीएम इंटर्नशिप में 21 से 24 साल के वे युवा आवेदन कर सकते हैं जिन्होंने कम से कम माध्यमिक (10वीं) तक पढ़ाई की हो।
+pm_internship | benefit | hi | en | पीएम इंटर्नशिप कितने महीने की होती है? | पीएम इंटर्नशिप 12 महीने की होती है।
+pm_internship | other | hi | en | पीएम इंटर्नशिप योजना में कितनी इंटर्नशिप देने का लक्ष्य है? | पीएम इंटर्नशिप योजना में पाँच साल में देश की टॉप 500 कंपनियों में एक करोड़ इंटर्नशिप देने का लक्ष्य है।
+pm_internship | eligibility | en | en | Who can apply for the PM Internship Scheme? | Young people aged 21 to 24 who have completed at least secondary education can apply for the 12-month PM Internship.
+pm_internship | apply | en | portal | What is the official website of the PM Internship Scheme? | The official website of the PM Internship Scheme is https://pminternship.mca.gov.in.
+ab_hwc | about | hi | en | आयुष्मान भारत डिजिटल मिशन क्या है? | आयुष्मान भारत डिजिटल मिशन (ABDM) का मकसद देश में डिजिटल स्वास्थ्य व्यवस्था बनाना है, ताकि मरीज़ और डॉक्टर स्वास्थ्य रिकॉर्ड डिजिटल रूप से देख सकें।
+ab_hwc | other | hi | en | आयुष्मान भारत डिजिटल मिशन कौन चलाता है? | आयुष्मान भारत डिजिटल मिशन राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) चलाता है।
+ab_hwc | about | en | en | What is the Ayushman Bharat Digital Mission? | ABDM, run by the National Health Authority, builds India's digital health infrastructure so that patients and doctors can access health records digitally.

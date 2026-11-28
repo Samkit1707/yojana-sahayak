@@ -1,0 +1,43 @@
+# scheme | type | lang | src | instruction | response
+# Batch C: documents / how-to-apply rows, and English versions of Hindi-sourced facts.
+pm_kisan | documents | hi | hi | पीएम किसान का स्टेटस देखने के लिए कौन सा नंबर चाहिए? | पीएम किसान का स्टेटस देखने के लिए आधार नंबर चाहिए। इसे pmkisan.gov.in पर डालकर किस्त की जानकारी मिलती है।
+pm_kisan | apply | en | hi | How can I check my PM-KISAN instalment? | You can check your PM-KISAN instalment with your Aadhaar number on the official website https://pmkisan.gov.in.
+pm_kisan | benefit | en | en | How much was the first PM-KISAN instalment? | The first PM-KISAN instalment was ₹2,000 per farmer, sent on 24 February 2019.
+pmjay | eligibility | hi | hi | आयुष्मान भारत में कौन पात्र है, यह कैसे तय होता है? | आयुष्मान भारत में पात्रता एस.ई.सी.सी. (सामाजिक-आर्थिक जाति जनगणना) के आँकड़ों के आधार पर तय होती है।
+pmjay | benefit | hi | en | क्या आयुष्मान भारत में दूसरा बीमा होने पर भी 70 साल से ऊपर के लोग शामिल हैं? | हाँ। 70 साल से ऊपर के वे बुज़ुर्ग भी शामिल हैं जिनके पास दूसरी सरकारी योजना या निजी कंपनी का बीमा है।
+pmjay | benefit | en | hi | Can I use Ayushman Bharat in another state? | Yes. PM-JAY benefits work anywhere in India, at any empanelled public or private hospital, without paying cash.
+pmay | documents | en | hi | What should my bank account be linked to for PMAY money? | Your bank account must be linked to your Aadhaar card, because PMAY money and subsidy are paid directly into it.
+pmay | benefit | en | hi | What other facilities come with a PMAY house? | PMAY is linked with other schemes so the house can get a toilet, drinking water, electricity and clean cooking gas.
+ujjwala | documents | en | hi | Which card do I need for Ujjwala Yojana? | You need a BPL (Below Poverty Line) card to apply for Ujjwala Yojana.
+ujjwala | benefit | en | hi | How much subsidy per cylinder does Ujjwala give? | Ujjwala beneficiaries got a subsidy of ₹200 per cylinder from May 2022, raised to ₹300 in October 2023.
+ujjwala | benefit | en | en | On how many refills a year is the Ujjwala subsidy given? | The Ujjwala subsidy is given on up to 12 refills of the 14.2 kg cylinder per year.
+jan_dhan | benefit | en | hi | How much overdraft does a Jan Dhan account give? | An Aadhaar-linked Jan Dhan account gets an overdraft facility of up to ₹5,000 after 6 months.
+jan_dhan | documents | en | en | What is JAM in Jan Dhan Yojana? | JAM means Jan Dhan, Aadhaar and Mobile. Linking the three lets government subsidies reach your bank account directly.
+mgnrega | documents | en | hi | How do I register for MGNREGA work? | Adult members of a rural household give their name, age and address with a photograph to the Gram Panchayat.
+mgnrega | benefit | en | en | What share of MGNREGA work is reserved for women? | At least half (50%) of the work under MGNREGA is meant for women.
+mgnrega | benefit | en | en | How far from home must MGNREGA work be? | MGNREGA work should be provided within 5 km of the applicant's home.
+mgnrega | apply | en | hi | How do I ask for work under MGNREGA? | After registering, give a written application to the Gram Panchayat or Programme Officer asking for at least 14 days of continuous work.
+apy | benefit | en | en | When does the Atal Pension start? | The Atal Pension starts at the age of 60.
+apy | other | en | hi | When can I change my Atal Pension amount? | You can change your Atal Pension amount once a year, in April.
+pmjjby | documents | en | en | Do I need a medical test to join PMJJBY? | No. You do not need to submit any health report or medical certificate to join PMJJBY.
+pmjjby | apply | en | en | How do I join PMJJBY? | Fill in a form at your bank branch or use net banking, at any time of the year. The premium is deducted automatically from your account.
+pmjjby | documents | en | en | Which documents are needed to claim PMJJBY? | A PMJJBY claim needs papers such as the death certificate or proof of death, the hospital discharge slip and the bank's premium statement.
+pmjjby | apply | en | en | Within how many days should a PMJJBY claim be made? | Make the PMJJBY claim quickly after the death, preferably within 30 days. Late claims are often rejected.
+pmsby | eligibility | en | en | When can I claim PMSBY after joining? | A PMSBY claim can be made only after 45 days from joining the scheme.
+pmsby | eligibility | en | en | What deaths are not covered by PMSBY? | PMSBY does not cover death due to suicide, alcohol or drug abuse.
+sukanya | apply | en | hi | Where can I open a Sukanya Samriddhi account? | You can open a Sukanya Samriddhi account at any post office or at authorised banks such as State Bank of India.
+sukanya | benefit | en | en | When can money be withdrawn from Sukanya Samriddhi for education? | When the girl turns 18, 50% of the balance can be withdrawn for higher education.
+sukanya | other | en | en | What is the penalty for missing the Sukanya Samriddhi minimum deposit? | If the minimum ₹250 is not deposited in a year, a penalty of ₹50 is charged.
+pmmvy | benefit | en | hi | How much money does PM Matru Vandana Yojana give? | The maternity benefit totals ₹6,000, paid into a bank or post office account.
+pmmvy | eligibility | en | hi | Can government employees get PM Matru Vandana Yojana? | No. Women employed by central or state governments or public sector undertakings are not eligible, because they get paid maternity leave.
+nfsa | benefit | en | hi | At what price does the NFSA give rice, wheat and coarse grains? | The NFSA set prices of ₹3 per kg for rice, ₹2 per kg for wheat and ₹1 per kg for coarse grains.
+svanidhi | benefit | en | en | How much interest subsidy does PM SVANidhi give? | PM SVANidhi gives a 7% yearly interest subsidy on timely or early repayment, credited to the bank account.
+pmsym | other | hi | en | श्रम योगी मानधन योजना बीच में छोड़ दें तो जमा पैसे का क्या होगा? | योजना छोड़ने पर जमा पैसा ब्याज के साथ वापस मिलता है। ब्याज बचत खाते की दर पर मिलता है, या 10 साल बाद छोड़ने पर फ़ंड की कमाई की दर पर, जो भी ज़्यादा हो।
+pmsym | apply | en | en | Where do I enrol for PM-SYM? | Visit your nearest Common Service Centre (CSC) to enrol in PM-SYM.
+pmsym | benefit | en | en | What does the family get if a PM-SYM member dies? | The spouse gets 50% of the pension as family pension.
+surya_ghar | benefit | en | en | How much free electricity does PM Surya Ghar give? | PM Surya Ghar aims to give up to 300 units of free electricity per month.
+surya_ghar | benefit | en | en | When is the PM Surya Ghar subsidy paid? | After a registered vendor installs the panels, the subsidy is credited to the applicant's bank account within 30 days.
+indradhanush | benefit | en | hi | Which diseases does Mission Indradhanush protect against? | It gives vaccines against seven diseases: diphtheria, whooping cough, tetanus, polio, tuberculosis, measles and hepatitis B.
+nps | benefit | en | hi | How much can I withdraw from NPS at retirement? | At retirement you can withdraw 60% of the NPS corpus as a lump sum. The remaining 40% goes into a pension (annuity).
+kcc | other | en | en | How long is a Kisan Credit Card valid? | A Kisan Credit Card is valid for five years, with an option to extend it by up to three more years.
+kcc | benefit | en | en | What accident insurance comes with a Kisan Credit Card? | KCC holders get accident insurance of up to ₹50,000 for death or permanent disability, and up to ₹25,000 for other risks.
