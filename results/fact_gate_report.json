@@ -1,18 +1,36 @@
 {
-  "input": "improved_pass2.jsonl",
+  "input": "improved_run1.jsonl",
   "output": "data/final.jsonl",
-  "rows_in": 321,
-  "kept_unchanged": 258,
-  "repaired": 63,
-  "dropped": 0,
+  "rows_in": 520,
+  "kept_unchanged": 212,
+  "repaired": 180,
+  "dropped": 128,
   "repairs": {
-    "repaired_sentences": 17,
-    "repaired_from_seed": 27,
-    "regenerated_translation": 21
+    "repaired_sentences": 66,
+    "repaired_from_seed": 54,
+    "regenerated_translation": 76
   },
-  "pct_rows_unsupported_numbers_before": 13.4,
+  "pct_rows_unsupported_numbers_before": 45.0,
   "pct_rows_unsupported_numbers_after": 0.0,
-  "pct_language_match_before": 93.1,
+  "pct_language_match_before": 80.6,
   "pct_language_match_after": 100.0,
-  "pct_answers_ending_with_official_url": 100.0
+  "expanded_rows": {
+    "in": 199,
+    "kept": 71,
+    "dropped_off_topic": 81,
+    "dropped_unsupported_numbers": 47,
+    "dropped_near_test_question": 0,
+    "dropped_language": 0
+  },
+  "rows_out": 392,
+  "pct_answers_ending_with_official_url": 100.0,
+  "before_by_origin": {
+    "seed_derived_rows": 321,
+    "seed_derived_pct_unsupported_before": 33.0,
+    "seed_derived_pct_language_match_before": 68.5,
+    "expanded_on_topic_rows": 118,
+    "expanded_on_topic_pct_unsupported_before": 39.8,
+    "expanded_off_topic_rows": 81
+  },
+  "note": "pct_rows_unsupported_numbers_before counts off-topic expanded rows (no scheme to verify against) as unsupported; see before_by_origin."
 }

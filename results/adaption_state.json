@@ -76,5 +76,6 @@
     "multimodalPricingApplied": false
   },
   "pass2_output_dataset_id": "d28b6530-364c-4ced-86cd-b919971726a5",
-  "pass2_downloaded_rows": 321
+  "pass2_downloaded_rows": 321,
+  "downloaded_rows": 520
 }

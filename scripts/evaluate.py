@@ -3,7 +3,7 @@
 Same answering model, same retriever, same prompt; only the knowledge base changes:
   none     - no retrieval (what the model knows by itself)
   seed     - retrieval over data/seed.jsonl
-  run2 / pass2 - retrieval over a raw Adaption export
+  run1 / run2 - retrieval over a raw Adaption export
   final    - retrieval over data/final.jsonl (Adaption output after scripts/fact_gate.py)
 
 Scoring per answer:
@@ -17,7 +17,7 @@ Scoring per answer:
   * link: answer contains an official source link
 
 Usage:
-  uv run python scripts/evaluate.py                 # none, seed, run2, pass2, final
+  uv run python scripts/evaluate.py                 # none, seed, run1, run2, final
   uv run python scripts/evaluate.py --limit 5       # quick smoke test
 Writes results/eval_before_after.json, results/eval_items.jsonl, results/eval_chart.png
 """
@@ -222,12 +222,13 @@ def chart(summary: dict, path: Path) -> None:
     import matplotlib.pyplot as plt
 
     conds = list(summary)
-    labels = {"none": "No retrieval", "seed": "Seed", "run2": "Adaption run 2 (raw)",
+    labels = {"none": "No retrieval", "seed": "Seed", "run1": "Adaption run 1 (raw)",
+              "run2": "Adaption run 2 (raw)",
               "pass2": "Adaption pass 2 (raw)", "final": "FINAL (Adaption + fact gate)"}
     metrics = [("fact_match", "Key facts found"), ("all_facts_found", "All facts found"),
                ("overall_0_1", "Judge score"),
                ("has_source_link", "Source link given"), ("hallucination_rate", "Hallucination rate")]
-    colors = {"none": "#9aa0a6", "seed": "#5b8def", "run2": "#f6b26b", "pass2": "#e69138",
+    colors = {"none": "#9aa0a6", "seed": "#5b8def", "run1": "#e69138", "run2": "#f6b26b", "pass2": "#b45f06",
               "final": "#2e7d32"}
     fig, ax = plt.subplots(figsize=(10, 4.4), dpi=150)
     w = 0.8 / len(conds)
@@ -250,8 +251,8 @@ def chart(summary: dict, path: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--kbs", default="none,seed,run2=data/improved_run2.jsonl,"
-                    "pass2=data/improved_pass2.jsonl,final=data/final.jsonl",
+    ap.add_argument("--kbs", default="none,seed,run1=data/improved_run1.jsonl,"
+                    "run2=data/improved_run2.jsonl,final=data/final.jsonl",
                     help="comma list: none, seed, or name=path to an Adaption export / gated file")
     ap.add_argument("--tag", default="", help="suffix for output files")
     args = ap.parse_args()
