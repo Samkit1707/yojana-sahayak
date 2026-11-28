@@ -56,6 +56,21 @@ BLUEPRINT_FULL = (
                       "and never guess an amount, age limit or date.")
 )
 
+BLUEPRINT_PASS2 = (
+    "You rewrite answers for a Hindi helpline about Indian government welfare schemes. Readers are "
+    "rural, first-time applicants with little schooling. Rules: (1) Write the answer in the SAME "
+    "language as the question: a Hindi question gets Devanagari Hindi, an English question gets "
+    "plain English. (2) 80 to 120 words. Short sentences, everyday words, no headings, no markdown "
+    "tables. (3) First sentence answers the question directly. Then, as far as the original answer "
+    "states them: who is eligible, the benefit, documents needed, where/how to apply. (4) Use ONLY "
+    "facts already present in the original answer. If a number, date or rule looks doubtful or is "
+    "not needed, leave it out; never add new amounts, ages, dates or helpline numbers. (5) End with "
+    "one line: 'स्रोत: <source_url>' for Hindi or 'Source: <source_url>' for English, copying the "
+    "source_url given in the context exactly."
+)
+PASS2_MAPPING = {"prompt": "instruction", "completion": "response", "context": ["source_url"]}
+RUN2_EXPORT = ROOT / "data" / "improved_run2.jsonl"
+
 # Candidate plans. "estimate" prices each one; "adapt PLAN" runs one.
 PLANS = {
     "adapt_only": {**RECIPES, "brand_controls": BRAND},
@@ -64,6 +79,8 @@ PLANS = {
     "adapt_grounded_expand200": {**RECIPES,
                                  "brand_controls": {**BRAND, "hallucination_mitigation": True},
                                  "expand": {"similar_rows": 200}},
+    # Pass 2 on run 2's output: tighten length/language, cite source_url. Uses PASS2_MAPPING.
+    "pass2": {**RECIPES, "brand_controls": {"length": "detailed", "blueprint": BLUEPRINT_PASS2}},
     # Run 2: no Expand, no web grounding, fuller answers.
     "adapt_full_noexpand": {**RECIPES, "brand_controls": {"length": "detailed", "blueprint": BLUEPRINT_FULL}},
 }
@@ -105,6 +122,22 @@ def dump(obj) -> dict:
     return obj.model_dump(mode="json") if hasattr(obj, "model_dump") else obj
 
 
+def cmd_upload_pass2() -> None:
+    """Upload run 2's output for pass 2: original user question + run 2's completion."""
+    rows = [json.loads(l) for l in RUN2_EXPORT.open()]
+    test_q = {json.loads(l)["question"] for l in TEST.open()}
+    assert not any(r["instruction"] in test_q for r in rows), "test question in upload"
+    out = ROOT / "data" / "upload" / "run2_for_pass2.jsonl"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text("".join(json.dumps({
+        "id": r["id"], "scheme_id": r["scheme_id"], "instruction": r["instruction"],
+        "response": r["enhanced_completion"], "source_url": r["source_url"]}, ensure_ascii=False) + "\n"
+        for r in rows))
+    d = dump(client().datasets.upload_file(out, name="yojana-sahayak-pass2"))
+    save(**{k("dataset_id"): d.get("dataset_id") or d.get("id"), k("uploaded_rows"): len(rows)})
+    print(json.dumps(d, indent=2))
+
+
 def cmd_upload() -> None:
     test_q = {json.loads(l)["question"] for l in TEST.open()}
     rows = [json.loads(l) for l in SEED.open()]
@@ -141,8 +174,12 @@ def cmd_estimate() -> None:
     print(json.dumps(out, indent=2))
 
 
+def mapping(plan: str) -> dict:
+    return PASS2_MAPPING if plan == "pass2" else COLUMN_MAPPING
+
+
 def cmd_estimate_one(plan: str) -> None:
-    r = dump(client().datasets.adapt(state()[k("dataset_id")], column_mapping=COLUMN_MAPPING,
+    r = dump(client().datasets.adapt(state()[k("dataset_id")], column_mapping=mapping(plan),
                                      estimate=True, **PLANS[plan]))
     print(json.dumps({"plan": plan, "credits": r.get("estimatedCreditsConsumed"),
                       "minutes": r.get("estimatedMinutes")}))
@@ -150,7 +187,7 @@ def cmd_estimate_one(plan: str) -> None:
 
 def cmd_adapt(plan: str) -> None:
     c, ds = client(), state()[k("dataset_id")]
-    r = dump(c.datasets.adapt(ds, column_mapping=COLUMN_MAPPING, **PLANS[plan],
+    r = dump(c.datasets.adapt(ds, column_mapping=mapping(plan), **PLANS[plan],
                               job_specification={"idempotency_key": f"yojana-{plan}-v1"}))
     save(**{k("run_plan"): plan, k("run"): r, k("output_dataset_id"): r.get("dataset_id")})
     print(json.dumps(r, indent=2))
@@ -158,7 +195,7 @@ def cmd_adapt(plan: str) -> None:
 
 def out_id() -> str:
     """The adapt run writes to its own dataset id; fall back to the upload id."""
-    return state().get("output_dataset_id") or state()[k("dataset_id")]
+    return state().get(k("output_dataset_id")) or state()[k("dataset_id")]
 
 
 def cmd_status() -> None:

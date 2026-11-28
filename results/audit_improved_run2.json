@@ -1,0 +1,69 @@
+{
+  "file": "improved_run2.jsonl",
+  "rows": 321,
+  "rows_from_seed": 321,
+  "new_rows": 0,
+  "language_consistent": 0.67,
+  "words_median_seed": 19,
+  "words_median_improved": 161,
+  "rows_with_unverified_numbers": 99,
+  "share_rows_with_unverified_numbers": 0.308,
+  "unverified_numbers_total": 150,
+  "examples": [
+    {
+      "id": "ujjwala-02",
+      "unverified_numbers": [
+        "18"
+      ]
+    },
+    {
+      "id": "pmfby-06",
+      "unverified_numbers": [
+        "1.5",
+        "5"
+      ]
+    },
+    {
+      "id": "ujjwala-07",
+      "unverified_numbers": [
+        "1600"
+      ]
+    },
+    {
+      "id": "pm_kisan-06",
+      "unverified_numbers": [
+        "115",
+        "155261",
+        "1800",
+        "526"
+      ]
+    },
+    {
+      "id": "pmjjby-17",
+      "unverified_numbers": [
+        "60"
+      ]
+    },
+    {
+      "id": "surya_ghar-04",
+      "unverified_numbers": [
+        "3",
+        "78000"
+      ]
+    },
+    {
+      "id": "pmgkay-07",
+      "unverified_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "pmfby-02",
+      "unverified_numbers": [
+        "1.5",
+        "1985",
+        "5"
+      ]
+    }
+  ]
+}

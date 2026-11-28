@@ -47,8 +47,12 @@ def load_improved(path: Path | None = None) -> list[dict]:
         if not q or not a:
             continue
         sid = r.get("scheme_id")
+        # Index the original question too when the export keeps it (it does): users ask
+        # short questions, while enhanced prompts are long formal instructions.
+        orig = r.get("instruction") if isinstance(r.get("instruction"), str) else ""
         rows.append({"id": r.get("id") or f"gen-{n:04d}", "scheme_id": sid, "instruction": q,
-                     "response": a, "link": portals.get(sid, "")})
+                     "response": a, "link": portals.get(sid, ""),
+                     "search_text": f"{orig} {q} {a}" if orig and orig != q else f"{q} {a}"})
     return rows
 
 
@@ -56,7 +60,8 @@ class KnowledgeBase:
     def __init__(self, rows: list[dict]):
         self.rows = rows
         self.vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), sublinear_tf=True)
-        self.mat = self.vec.fit_transform([f"{r['instruction']} {r['response']}" for r in rows])
+        self.mat = self.vec.fit_transform([r.get("search_text") or f"{r['instruction']} {r['response']}"
+                                           for r in rows])
 
     def search(self, query: str, k: int = 3) -> list[dict]:
         sims = linear_kernel(self.vec.transform([query]), self.mat).ravel()

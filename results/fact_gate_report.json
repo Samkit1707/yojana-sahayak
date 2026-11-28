@@ -1,0 +1,18 @@
+{
+  "input": "improved_pass2.jsonl",
+  "output": "data/final.jsonl",
+  "rows_in": 321,
+  "kept_unchanged": 258,
+  "repaired": 63,
+  "dropped": 0,
+  "repairs": {
+    "repaired_sentences": 17,
+    "repaired_from_seed": 27,
+    "regenerated_translation": 21
+  },
+  "pct_rows_unsupported_numbers_before": 13.4,
+  "pct_rows_unsupported_numbers_after": 0.0,
+  "pct_language_match_before": 93.1,
+  "pct_language_match_after": 100.0,
+  "pct_answers_ending_with_official_url": 100.0
+}

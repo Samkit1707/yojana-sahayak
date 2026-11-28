@@ -3,7 +3,7 @@
   uv run python app.py            # http://127.0.0.1:7860
 
 Uses the same retriever, prompt and model as scripts/evaluate.py. The knowledge
-base is the Adaption-improved dataset when data/improved.jsonl exists, else the seed.
+base is data/final.jsonl (Adaption output after the fact gate) when it exists, else the seed.
 """
 from __future__ import annotations
 
@@ -20,9 +20,9 @@ from retrieval import KnowledgeBase, load_improved, load_seed  # noqa: E402
 
 from adaption import Adaption  # noqa: E402
 
-IMPROVED = ROOT / "data" / "improved.jsonl"
-KB_NAME = "Adaption-improved" if IMPROVED.exists() else "seed"
-KB = KnowledgeBase(load_improved() if IMPROVED.exists() else load_seed())
+IMPROVED = ROOT / "data" / "final.jsonl"
+KB_NAME = "FINAL (Adaption + fact gate)" if IMPROVED.exists() else "seed"
+KB = KnowledgeBase(load_improved(IMPROVED) if IMPROVED.exists() else load_seed())
 SEED = {r["id"]: r for r in map(json.loads, (ROOT / "data" / "seed.jsonl").open())}
 CLIENT = Adaption()
 

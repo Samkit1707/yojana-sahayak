@@ -3,7 +3,8 @@
 Same answering model, same retriever, same prompt; only the knowledge base changes:
   none     - no retrieval (what the model knows by itself)
   seed     - retrieval over data/seed.jsonl
-  improved - retrieval over data/improved.jsonl (Adaption output)
+  run2 / pass2 - retrieval over a raw Adaption export
+  final    - retrieval over data/final.jsonl (Adaption output after scripts/fact_gate.py)
 
 Scoring per answer:
   * key-fact exact match: share of the question's key facts found in the answer
@@ -16,7 +17,7 @@ Scoring per answer:
   * link: answer contains an official source link
 
 Usage:
-  uv run python scripts/evaluate.py                 # all conditions available
+  uv run python scripts/evaluate.py                 # none, seed, run2, pass2, final
   uv run python scripts/evaluate.py --limit 5       # quick smoke test
 Writes results/eval_before_after.json, results/eval_items.jsonl, results/eval_chart.png
 """
@@ -220,17 +221,20 @@ def chart(summary: dict, path: Path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    conds = [c for c in ("none", "seed", "improved") if c in summary]
-    labels = {"none": "No retrieval", "seed": "Seed data", "improved": "Adaption-improved"}
+    conds = list(summary)
+    labels = {"none": "No retrieval", "seed": "Seed", "run2": "Adaption run 2 (raw)",
+              "pass2": "Adaption pass 2 (raw)", "final": "FINAL (Adaption + fact gate)"}
     metrics = [("fact_match", "Key facts found"), ("all_facts_found", "All facts found"),
                ("overall_0_1", "Judge score"),
                ("has_source_link", "Source link given"), ("hallucination_rate", "Hallucination rate")]
-    colors = {"none": "#9aa0a6", "seed": "#5b8def", "improved": "#e8710a"}
-    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
+    colors = {"none": "#9aa0a6", "seed": "#5b8def", "run2": "#f6b26b", "pass2": "#e69138",
+              "final": "#2e7d32"}
+    fig, ax = plt.subplots(figsize=(10, 4.4), dpi=150)
     w = 0.8 / len(conds)
     for i, cnd in enumerate(conds):
         vals = [summary[cnd][m] or 0 for m, _ in metrics]
-        bars = ax.bar([x + i * w for x in range(len(metrics))], vals, w, label=labels[cnd], color=colors[cnd])
+        bars = ax.bar([x + i * w for x in range(len(metrics))], vals, w, label=labels.get(cnd, cnd),
+                      color=colors.get(cnd, "#777"))
         ax.bar_label(bars, labels=[f"{v:.0%}" for v in vals], fontsize=7, padding=2)
     ax.set_xticks([x + w * (len(conds) - 1) / 2 for x in range(len(metrics))], [m[1] for m in metrics])
     ax.set_ylim(0, 1.1)
@@ -246,14 +250,26 @@ def chart(summary: dict, path: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--conditions", default="none,seed,improved")
+    ap.add_argument("--kbs", default="none,seed,run2=data/improved_run2.jsonl,"
+                    "pass2=data/improved_pass2.jsonl,final=data/final.jsonl",
+                    help="comma list: none, seed, or name=path to an Adaption export / gated file")
+    ap.add_argument("--tag", default="", help="suffix for output files")
     args = ap.parse_args()
     items = [json.loads(l) for l in (ROOT / "data" / "test.jsonl").open()][: args.limit]
     c = Adaption()
-    kbs = {"none": None, "seed": KnowledgeBase(load_seed())}
-    if (ROOT / "data" / "improved.jsonl").exists():
-        kbs["improved"] = KnowledgeBase(load_improved())
-    conds = [x for x in args.conditions.split(",") if x in kbs]
+    kbs, files = {}, {}
+    for spec in args.kbs.split(","):
+        name, _, path = spec.partition("=")
+        if name == "none":
+            kbs[name] = None
+        elif name == "seed":
+            kbs[name] = KnowledgeBase(load_seed())
+        elif (ROOT / path).exists():
+            kbs[name] = KnowledgeBase(load_improved(ROOT / path))
+            files[name] = path
+        else:
+            print(f"skipping {name}: {path} not found")
+    conds = list(kbs)
 
     rows = {}
     for cnd in conds:
@@ -263,7 +279,8 @@ def main() -> None:
     by_kind = {cnd: {k: summarise([r for r in rows[cnd] if r["kind"] == k])
                      for k in sorted({r["kind"] for r in rows[cnd]})} for cnd in conds}
     comparisons = {}
-    for a, b in (("seed", "improved"), ("none", "seed"), ("none", "improved")):
+    pairs = [("none", "seed")] + [("seed", x) for x in conds if x not in ("none", "seed")]
+    for a, b in pairs:
         if a in rows and b in rows:
             comparisons[f"{b}_vs_{a}"] = {
                 "fact_match": paired_bootstrap(rows[a], rows[b], lambda r: r["fact_match"]),
@@ -273,7 +290,7 @@ def main() -> None:
            "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None},
            "summary": summary, "by_kind": by_kind, "comparisons": comparisons}
     res = ROOT / "results"
-    suffix = "" if args.limit is None else "_smoke"
+    suffix = args.tag + ("" if args.limit is None else "_smoke")
     (res / f"eval_before_after{suffix}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     (res / f"eval_items{suffix}.jsonl").write_text("".join(
         json.dumps(r, ensure_ascii=False) + "\n" for cnd in conds for r in rows[cnd]))

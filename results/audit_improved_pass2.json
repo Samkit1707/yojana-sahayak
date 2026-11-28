@@ -1,0 +1,65 @@
+{
+  "file": "improved_pass2.jsonl",
+  "rows": 321,
+  "rows_from_seed": 321,
+  "new_rows": 0,
+  "language_consistent": 0.931,
+  "words_median_seed": 19,
+  "words_median_improved": 125,
+  "rows_with_unverified_numbers": 43,
+  "share_rows_with_unverified_numbers": 0.134,
+  "unverified_numbers_total": 61,
+  "examples": [
+    {
+      "id": "pmfby-02",
+      "unverified_numbers": [
+        "1985"
+      ]
+    },
+    {
+      "id": "pm_kisan-08",
+      "unverified_numbers": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "ddugky-04",
+      "unverified_numbers": [
+        "5"
+      ]
+    },
+    {
+      "id": "pm_kisan-03",
+      "unverified_numbers": [
+        "2",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "ab_hwc-02",
+      "unverified_numbers": [
+        "1"
+      ]
+    },
+    {
+      "id": "pmgsy-01",
+      "unverified_numbers": [
+        "5"
+      ]
+    },
+    {
+      "id": "svanidhi-02",
+      "unverified_numbers": [
+        "10"
+      ]
+    },
+    {
+      "id": "soil_health-01",
+      "unverified_numbers": [
+        "3"
+      ]
+    }
+  ]
+}
