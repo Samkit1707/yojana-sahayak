@@ -42,5 +42,21 @@
     "estimatedCreditsConsumed": 6,
     "multimodalPricingApplied": false
   },
-  "output_dataset_id": "a5011614-fb5c-456a-bda1-e9fe7ff2f272"
+  "output_dataset_id": "a5011614-fb5c-456a-bda1-e9fe7ff2f272",
+  "run2_dataset_id": "54a9aa39-2a69-40cc-9561-91919ce483d4",
+  "run2_uploaded_rows": 321,
+  "run2_run_plan": "adapt_full_noexpand",
+  "run2_run": {
+    "run_id": "dataset-9dbcf8e3-59cd-44a5-94c5-bcbd1292cd13-1795874307843",
+    "dataset_id": "9dbcf8e3-59cd-44a5-94c5-bcbd1292cd13",
+    "estimated_minutes": 15.0,
+    "estimated_credits_consumed": 4.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 15,
+    "estimatedCreditsConsumed": 4,
+    "multimodalPricingApplied": false
+  },
+  "run2_output_dataset_id": "9dbcf8e3-59cd-44a5-94c5-bcbd1292cd13"
 }

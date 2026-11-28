@@ -9,9 +9,10 @@ Scoring per answer:
   * key-fact exact match: share of the question's key facts found in the answer
     (any accepted spelling; Devanagari digits and thousands separators normalised)
   * LLM judge (a different model family from the answerer, blind to the condition):
-    correct 0-2, useful 0-2 (eligibility / documents / where to apply when relevant),
+    correct 0-2, complete 0-2 (every part the question asks is answered), useful 0-2 (eligibility / documents / where to apply when relevant),
     simple 0-2 (plain language a first-time rural applicant understands),
-    language_match 0/1, hallucination = the judge quotes a specific false claim
+    hallucination = the judge quotes a specific false claim
+  * language_match (computed in code, not by the judge): answer script == question script
   * link: answer contains an official source link
 
 Usage:
@@ -51,8 +52,29 @@ SYSTEM = (
     "- अगर 'जानकारी' दी गई है, तो सिर्फ़ उसी के आधार पर जवाब दें। अगर उसमें जवाब नहीं है, "
     "तो साफ़ कहें कि पक्की जानकारी आधिकारिक वेबसाइट से लें।\n"
     "- आख़िर में एक लाइन में 'स्रोत:' लिखकर सबसे काम का लिंक दें, अगर जानकारी में लिंक है।\n"
-    "- If the question is written in English, answer in simple English (and write 'Source:' instead)."
 )
+
+SYSTEM_EN = (
+    "You are 'Yojana Sahayak'. You explain Indian government welfare schemes in simple words to "
+    "rural people and first-time applicants.\n"
+    "- Answer in simple English only.\n"
+    "- Use short, direct sentences.\n"
+    "- Give amounts, ages and dates exactly. Do not guess.\n"
+    "- If 'Information' is given, answer only from it. If it does not contain the answer, say so "
+    "and tell the reader to check the official website.\n"
+    "- End with one line 'Source:' and the most useful link, if the information has one."
+)
+LANG_LINE = {"hi": "जवाब सिर्फ़ हिंदी (देवनागरी लिपि) में दें।", "en": "Answer in English only."}
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+LATIN = re.compile(r"[A-Za-z]")
+URLISH = re.compile(r"https?://\S+|\S+\.(?:gov|nic|org)\.in\S*|\b[A-Z]{2,}[\w-]*")
+
+
+def detect_lang(text: str) -> str:
+    """'hi' if at least 30% of letters are Devanagari, else 'en'. URLs and acronyms are ignored."""
+    t = URLISH.sub(" ", text)
+    dev, lat = len(DEVANAGARI.findall(t)), len(LATIN.findall(t))
+    return "hi" if dev and dev / (dev + lat) >= 0.3 else "en"
 
 JUDGE = """You are grading an answer from a Hindi helpline about Indian government welfare schemes.
 The users are rural, first-time applicants.
@@ -60,6 +82,7 @@ The users are rural, first-time applicants.
 Question: {question}
 Facts the answer must state (ground truth; "/" separates accepted spellings): {facts}
 Question type: {aspect}
+Parts the question asks (each must be answered): {parts}
 
 Answer to grade:
 <<<
@@ -70,9 +93,9 @@ Score strictly. Return only JSON with these keys, in this order:
 {{"reason": "one short sentence",
   "false_claim": "",     // copy the false or contradicting claim (amount, age, date, document, rule); "" if there is none
   "correct": 0-2,        // 2 = states all ground-truth facts correctly, 1 = partly, 0 = wrong or missing
+  "complete": 0-2,       // 2 = answers every listed part, 1 = some parts, 0 = none or only one of several
   "useful": 0-2,         // 2 = directly answers and, where relevant, says who is eligible / which documents / where to apply
-  "simple": 0-2,         // 2 = short, plain, everyday language a person with little schooling understands
-  "language_match": 0-1  // 1 = answer is in the question's language: Hindi question -> Devanagari Hindi, English question -> English. An English question answered in Hindi is 0.
+  "simple": 0-2          // 2 = short, plain, everyday language a person with little schooling understands
 }}
 Extra true details that are not in the ground truth are fine and are not false claims."""
 
@@ -98,26 +121,41 @@ def chat(c: Adaption, model: str, messages: list[dict], **kw) -> str:
 
 
 def answer(c: Adaption, kb: KnowledgeBase | None, q: str) -> tuple[str, list[str]]:
-    msgs = [{"role": "system", "content": SYSTEM}]
+    lang = detect_lang(q)
+    hi = lang == "hi"
+    msgs = [{"role": "system", "content": SYSTEM if hi else SYSTEM_EN}]
     hits = []
     if kb is not None:
         hits = kb.search(q, TOP_K)
-        ctx = "\n\n".join(f"[{i + 1}] प्रश्न: {h['instruction']}\nउत्तर: {h['response']}\nलिंक: {h['link']}"
-                          for i, h in enumerate(hits))
-        msgs.append({"role": "user", "content": f"जानकारी:\n{ctx}\n\nसवाल: {q}"})
+        if hi:
+            ctx = "\n\n".join(f"[{i + 1}] प्रश्न: {h['instruction']}\nउत्तर: {h['response']}\nलिंक: {h['link']}"
+                              for i, h in enumerate(hits))
+            user = f"जानकारी:\n{ctx}\n\nसवाल: {q}\n\n{LANG_LINE[lang]}"
+        else:
+            ctx = "\n\n".join(f"[{i + 1}] Q: {h['instruction']}\nA: {h['response']}\nLink: {h['link']}"
+                              for i, h in enumerate(hits))
+            user = f"Information (may be in Hindi):\n{ctx}\n\nQuestion: {q}\n\n{LANG_LINE[lang]}"
     else:
-        msgs.append({"role": "user", "content": f"सवाल: {q}"})
-    return chat(c, ANSWER_MODEL, msgs, max_tokens=300), [h["id"] for h in hits]
+        user = f"{'सवाल' if hi else 'Question'}: {q}\n\n{LANG_LINE[lang]}"
+    msgs.append({"role": "user", "content": user})
+    out = chat(c, ANSWER_MODEL, msgs, max_tokens=400)
+    if detect_lang(out) != lang:  # one retry with a stricter instruction
+        msgs.append({"role": "assistant", "content": out})
+        msgs.append({"role": "user", "content": ("Rewrite your answer in English only."
+                                                  if lang == "en" else "अपना जवाब सिर्फ़ हिंदी में दोबारा लिखें।")})
+        out = chat(c, ANSWER_MODEL, msgs, max_tokens=400)
+    return out, [h["id"] for h in hits]
 
 
 def judge(c: Adaption, item: dict, ans: str) -> dict:
     facts = "; ".join("/".join(a) for a in item["key_facts"])
     raw = chat(c, JUDGE_MODEL, [{"role": "user", "content": JUDGE.format(
-        question=item["question"], facts=facts, aspect=item["aspect"], answer=ans)}],
+        question=item["question"], facts=facts, aspect=item["aspect"],
+        parts="; ".join(item.get("parts", [])) or "-", answer=ans)}],
         max_tokens=2000, reasoning_effort="low", response_format={"type": "json_object"})
     try:
         j = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
-        out = {k: j.get(k) for k in ("correct", "useful", "simple", "language_match", "false_claim", "reason")}
+        out = {k: j.get(k) for k in ("correct", "complete", "useful", "simple", "false_claim", "reason")}
         out["hallucination"] = int(bool((j.get("false_claim") or "").strip()))
         return out
     except Exception:
@@ -129,19 +167,22 @@ def run_condition(c: Adaption, name: str, kb, items: list[dict]) -> list[dict]:
         ans, ids = answer(c, kb, it["question"])
         j = judge(c, it, ans)
         return {"id": it["id"], "condition": name, "lang": it["lang"], "aspect": it["aspect"],
+                "kind": it.get("kind"), "n_parts": len(it.get("parts", [])),
                 "question": it["question"], "answer": ans, "retrieved": ids,
                 "fact_match": fact_hits(ans, it["key_facts"]),
+                "answer_lang": detect_lang(ans),
+                "language_match": int(detect_lang(ans) == detect_lang(it["question"])),
                 "has_link": bool(re.search(r"https?://|\.gov\.in|\.nic\.in", ans)), "judge": j}
     with ThreadPoolExecutor(8) as ex:
         return list(ex.map(one, items))
 
 
 def score(r: dict) -> float | None:
-    """One 0-1 number per answer: mean of the judge's 0-2 scores, scaled."""
+    """One 0-1 number per answer: mean of the judge's four 0-2 scores, scaled."""
     j = r["judge"]
     if "error" in j:
         return None
-    return (j["correct"] + j["useful"] + j["simple"]) / 6
+    return (j["correct"] + j["complete"] + j["useful"] + j["simple"]) / 8
 
 
 def summarise(rows: list[dict]) -> dict:
@@ -152,9 +193,10 @@ def summarise(rows: list[dict]) -> dict:
         "fact_match": mean([r["fact_match"] for r in rows]),
         "all_facts_found": mean([float(r["fact_match"] == 1) for r in rows]),
         "judge_correct_0_2": mean([r["judge"]["correct"] for r in ok]),
+        "judge_complete_0_2": mean([r["judge"]["complete"] for r in ok]),
         "judge_useful_0_2": mean([r["judge"]["useful"] for r in ok]),
         "judge_simple_0_2": mean([r["judge"]["simple"] for r in ok]),
-        "language_match": mean([r["judge"]["language_match"] for r in ok]),
+        "language_match": mean([r["language_match"] for r in rows]),  # computed in code
         "hallucination_rate": mean([r["judge"]["hallucination"] for r in ok]),
         "has_source_link": mean([float(r["has_link"]) for r in rows]),
         "overall_0_1": mean([score(r) for r in ok]),
@@ -180,7 +222,8 @@ def chart(summary: dict, path: Path) -> None:
 
     conds = [c for c in ("none", "seed", "improved") if c in summary]
     labels = {"none": "No retrieval", "seed": "Seed data", "improved": "Adaption-improved"}
-    metrics = [("fact_match", "Key facts found"), ("overall_0_1", "Judge score"),
+    metrics = [("fact_match", "Key facts found"), ("all_facts_found", "All facts found"),
+               ("overall_0_1", "Judge score"),
                ("has_source_link", "Source link given"), ("hallucination_rate", "Hallucination rate")]
     colors = {"none": "#9aa0a6", "seed": "#5b8def", "improved": "#e8710a"}
     fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
@@ -217,6 +260,8 @@ def main() -> None:
         rows[cnd] = run_condition(c, cnd, kbs[cnd], items)
         print(cnd, json.dumps(summarise(rows[cnd])))
     summary = {cnd: summarise(rows[cnd]) for cnd in conds}
+    by_kind = {cnd: {k: summarise([r for r in rows[cnd] if r["kind"] == k])
+                     for k in sorted({r["kind"] for r in rows[cnd]})} for cnd in conds}
     comparisons = {}
     for a, b in (("seed", "improved"), ("none", "seed"), ("none", "improved")):
         if a in rows and b in rows:
@@ -226,7 +271,7 @@ def main() -> None:
     out = {"answer_model": ANSWER_MODEL, "judge_model": JUDGE_MODEL, "retriever":
            f"TF-IDF char 2-4 grams, top {TOP_K}", "test_questions": len(items),
            "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None},
-           "summary": summary, "comparisons": comparisons}
+           "summary": summary, "by_kind": by_kind, "comparisons": comparisons}
     res = ROOT / "results"
     suffix = "" if args.limit is None else "_smoke"
     (res / f"eval_before_after{suffix}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")

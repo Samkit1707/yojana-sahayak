@@ -8,6 +8,7 @@
   uv run python scripts/adaption_run.py download    # -> data/improved.jsonl
 
 State (dataset id, run id) is kept in results/adaption_state.json.
+Prefix any command with SLOT=run2 to work on the second run (its own upload, eval and download).
 """
 from __future__ import annotations
 
@@ -45,6 +46,16 @@ BRAND = {"length": "concise", "blueprint": BLUEPRINT}
 RECIPES = {"recipe_specification": {"recipes": {"deduplication": True, "prompt_rephrase": True,
                                                 "reasoning_traces": False}}}
 
+BLUEPRINT_FULL = (
+    BLUEPRINT.replace("(4) Answer the question directly in the first sentence.",
+                      "(4) Answer the question directly in the first sentence, then explain in "
+                      "60-120 words: who is eligible, what the benefit is, which documents are "
+                      "needed and where or how to apply, as far as these are known for this "
+                      "scheme. Keep every fact from the original answer unchanged; add other "
+                      "facts about the same scheme only if you are certain they are correct, "
+                      "and never guess an amount, age limit or date.")
+)
+
 # Candidate plans. "estimate" prices each one; "adapt PLAN" runs one.
 PLANS = {
     "adapt_only": {**RECIPES, "brand_controls": BRAND},
@@ -53,6 +64,8 @@ PLANS = {
     "adapt_grounded_expand200": {**RECIPES,
                                  "brand_controls": {**BRAND, "hallucination_mitigation": True},
                                  "expand": {"similar_rows": 200}},
+    # Run 2: no Expand, no web grounding, fuller answers.
+    "adapt_full_noexpand": {**RECIPES, "brand_controls": {"length": "detailed", "blueprint": BLUEPRINT_FULL}},
 }
 
 INVENT_PROMPT = (
@@ -64,6 +77,15 @@ INVENT_PROMPT = (
     "how and where to apply. Answers are short, exact about amounts and ages, and "
     "point to the official website."
 )
+
+
+import os  # noqa: E402
+
+SLOT = os.environ.get("SLOT", "")  # "" = run 1, "run2" = second run (separate upload)
+
+
+def k(name: str) -> str:
+    return f"{SLOT}_{name}" if SLOT else name
 
 
 def client() -> Adaption:
@@ -92,14 +114,14 @@ def cmd_upload() -> None:
         "id": r["id"], "scheme_id": r["scheme_id"], "instruction": r["instruction"],
         "response": r["response"], "source_url": r["source"]["url"]}, ensure_ascii=False) + "\n"
         for r in rows))
-    res = client().datasets.upload_file(UPLOAD, name="yojana-sahayak-seed")
+    res = client().datasets.upload_file(UPLOAD, name=f"yojana-sahayak-seed{'-' + SLOT if SLOT else ''}")
     d = dump(res)
-    save(dataset_id=d.get("dataset_id") or d.get("id"), uploaded_rows=len(rows))
+    save(**{k("dataset_id"): d.get("dataset_id") or d.get("id"), k("uploaded_rows"): len(rows)})
     print(json.dumps(d, indent=2, ensure_ascii=False)[:1500])
 
 
 def cmd_estimate() -> None:
-    c, ds = client(), state()["dataset_id"]
+    c, ds = client(), state()[k("dataset_id")]
     out = {}
     for name, plan in PLANS.items():
         try:
@@ -119,17 +141,24 @@ def cmd_estimate() -> None:
     print(json.dumps(out, indent=2))
 
 
+def cmd_estimate_one(plan: str) -> None:
+    r = dump(client().datasets.adapt(state()[k("dataset_id")], column_mapping=COLUMN_MAPPING,
+                                     estimate=True, **PLANS[plan]))
+    print(json.dumps({"plan": plan, "credits": r.get("estimatedCreditsConsumed"),
+                      "minutes": r.get("estimatedMinutes")}))
+
+
 def cmd_adapt(plan: str) -> None:
-    c, ds = client(), state()["dataset_id"]
+    c, ds = client(), state()[k("dataset_id")]
     r = dump(c.datasets.adapt(ds, column_mapping=COLUMN_MAPPING, **PLANS[plan],
                               job_specification={"idempotency_key": f"yojana-{plan}-v1"}))
-    save(run_plan=plan, run=r, output_dataset_id=r.get("dataset_id"))
+    save(**{k("run_plan"): plan, k("run"): r, k("output_dataset_id"): r.get("dataset_id")})
     print(json.dumps(r, indent=2))
 
 
 def out_id() -> str:
     """The adapt run writes to its own dataset id; fall back to the upload id."""
-    return state().get("output_dataset_id") or state()["dataset_id"]
+    return state().get("output_dataset_id") or state()[k("dataset_id")]
 
 
 def cmd_status() -> None:
@@ -138,17 +167,17 @@ def cmd_status() -> None:
 
 def cmd_eval() -> None:
     r = dump(client().datasets.get_evaluation(out_id()))
-    out = ROOT / "results" / "adaption_eval.json"
+    out = ROOT / "results" / f"adaption_eval{'_' + SLOT if SLOT else ''}.json"
     out.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(r.get("quality"), indent=2), "->", out.relative_to(ROOT))
 
 
 def cmd_download() -> None:
     resp = client().datasets.download(out_id(), file_format="jsonl")
-    out = ROOT / "data" / "improved.jsonl"
+    out = ROOT / "data" / f"improved{'_' + SLOT if SLOT else ''}.jsonl"
     out.write_bytes(resp.read())
     n = sum(1 for _ in out.open())
-    save(downloaded_rows=n)
+    save(**{k("downloaded_rows"): n})
     print(f"wrote {n} rows -> {out.relative_to(ROOT)}")
 
 
