@@ -1,0 +1,32 @@
+{
+  "dataset_id": "b64b3862-2762-4958-80a8-3587936e10a1",
+  "uploaded_rows": 321,
+  "estimates": {
+    "adapt_only": {
+      "credits": 4,
+      "minutes": 15
+    },
+    "adapt_grounded": {
+      "credits": 4,
+      "minutes": 15
+    },
+    "adapt_expand200": {
+      "credits": 6,
+      "minutes": 17
+    },
+    "adapt_grounded_expand200": {
+      "credits": 6,
+      "minutes": 17
+    },
+    "invent_200": {
+      "estimate": true,
+      "estimated_credits": 20.0,
+      "available_credits": 1000.0
+    },
+    "invent_500": {
+      "estimate": true,
+      "estimated_credits": 50.0,
+      "available_credits": 1000.0
+    }
+  }
+}
