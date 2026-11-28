@@ -111,7 +111,8 @@ def jaccard(a: str, b: str) -> float:
     return len(x & y) / max(1, len(x | y))
 
 
-TEST_QS = [json.loads(l)["question"] for l in (ROOT / "data" / "test.jsonl").open()]
+TEST_QS = [json.loads(l)["question"] for f in ("test.jsonl", "test_v2.jsonl")
+           if (ROOT / "data" / f).exists() for l in (ROOT / "data" / f).open()]
 
 
 class Support:

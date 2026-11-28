@@ -1,0 +1,3 @@
+test_v2.jsonl frozen 2026-11-28, before the combined KB and claim gate were built.
+sha256 e451b998eb1a10c10561b3e668fe47a5d7d5c0e0bbe8fc6a2da69f24c53836d8
+60 questions; never uploaded, never added to any dataset, never used for tuning.

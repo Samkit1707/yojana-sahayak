@@ -8,7 +8,11 @@ Checks:
   * leakage report: highest word-overlap (Jaccard) between each test question
     and any seed instruction; exact matches fail the build
 
-Usage: uv run python scripts/build_test.py
+Usage:
+  uv run python scripts/build_test.py                       # dev set: data/test.jsonl (100)
+  uv run python scripts/build_test.py --v2                  # fresh set: data/test_v2.jsonl (60)
+The --v2 build also fails if any question is similar (word Jaccard >= 0.5) to a
+dev-set question or to any instruction in seed / run1 / run2 / pass2 / FINAL.
 """
 from __future__ import annotations
 
@@ -36,7 +40,27 @@ def words(text: str) -> set[str]:
     return set(re.findall(r"[\wऀ-ॿ]+", norm(text)))
 
 
+OTHER_TEXTS = ["data/test.jsonl", "data/seed.jsonl", "data/improved_run1.jsonl",
+               "data/improved_run2.jsonl", "data/improved_pass2.jsonl", "data/final.jsonl"]
+
+
+def other_questions() -> list[tuple[str, set[str]]]:
+    out = []
+    for f in OTHER_TEXTS:
+        for r in map(json.loads, (ROOT / f).open()):
+            for key in ("question", "instruction", "enhanced_prompt"):
+                if isinstance(r.get(key), str):
+                    out.append((f"{Path(f).name}:{r.get('id')}:{key}", words(r[key])))
+    return out
+
+
 def main() -> int:
+    v2 = "--v2" in sys.argv
+    global SRC, OUT
+    if v2:
+        SRC, OUT = ROOT / "data" / "src" / "test_v2.psv", ROOT / "data" / "test_v2.jsonl"
+    n_expected, min_multi = (60, 30) if v2 else (100, 50)
+    others = other_questions() if v2 else []
     seed = [json.loads(l) for l in SEED.open()]
     by_scheme: dict[str, str] = {}
     for r in seed:
@@ -65,16 +89,22 @@ def main() -> int:
         overlap = len(qw & best[1]) / max(1, len(qw | best[1]))
         if norm(q) == best[2]:
             errors.append(f"line {n}: identical to seed {best[0]}")
-        items.append({"id": f"t{len(items) + 1:03d}", "scheme_id": schemes[0], "schemes": schemes,
+        if v2:
+            near = max(others, key=lambda o: len(qw & o[1]) / max(1, len(qw | o[1])))
+            sim = len(qw & near[1]) / max(1, len(qw | near[1]))
+            if sim >= 0.5:
+                errors.append(f"line {n}: too similar ({sim:.2f}) to {near[0]}")
+            overlap = max(overlap, sim)
+        items.append({"id": f"{'v' if v2 else 't'}{len(items) + 1:03d}", "scheme_id": schemes[0], "schemes": schemes,
                       "lang": lang, "kind": kind, "aspect": kind, "parts": parts,
                       "question": q, "key_facts": key_facts,
                       "nearest_seed": best[0], "nearest_seed_overlap": round(overlap, 2)})
 
-    if len(items) != 100:
-        errors.append(f"expected 100 test questions, got {len(items)}")
+    if len(items) != n_expected:
+        errors.append(f"expected {n_expected} test questions, got {len(items)}")
     multi = sum(len(i["parts"]) >= 2 for i in items)
-    if multi < 50:
-        errors.append(f"only {multi} multi-part questions (need 50+)")
+    if multi < min_multi:
+        errors.append(f"only {multi} multi-part questions (need {min_multi}+)")
     if errors:
         print("\n".join(errors))
         print(f"FAILED: {len(errors)} problems")
@@ -86,7 +116,7 @@ def main() -> int:
           f"{min(len(i['key_facts']) for i in items)}-{max(len(i['key_facts']) for i in items)}")
     print(f"wrote {len(items)} test questions; langs="
           f"{ {l: sum(i['lang'] == l for i in items) for l in ('hi', 'en')} }; "
-          f"word overlap with nearest seed question: median {ov[50]}, max {ov[-1]}")
+          f"word overlap with nearest other question: median {ov[len(ov) // 2]}, max {ov[-1]}")
     return 0
 
 

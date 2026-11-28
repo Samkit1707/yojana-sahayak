@@ -92,8 +92,9 @@ def main() -> int:
                 "official_portal": s["official_portal"], "source": source,
             })
 
-    if TEST.exists():
-        test_q = {norm_q(json.loads(l)["question"]) for l in TEST.open()}
+    test_files = [f for f in (TEST, TEST.with_name("test_v2.jsonl")) if f.exists()]
+    if test_files:
+        test_q = {norm_q(json.loads(l)["question"]) for f in test_files for l in f.open()}
         leaked = [r["id"] for r in rows if norm_q(r["instruction"]) in test_q]
         if leaked:
             errors.append(f"test questions found in seed: {leaked}")
