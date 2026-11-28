@@ -1,10 +1,10 @@
 {
-  "hinglish_probe_dataset_id": "f7bdb7f3-3235-4d14-a876-1e25e29df729",
-  "hinglish_probe_estimate": {
+  "pilot1_hinglish_probe_dataset_id": "f7bdb7f3-3235-4d14-a876-1e25e29df729",
+  "pilot1_hinglish_probe_estimate": {
     "credits": 1,
     "minutes": 11
   },
-  "hinglish_probe_run": {
+  "pilot1_hinglish_probe_run": {
     "run_id": "dataset-7b89c8e0-439d-4c68-bf1f-b27fa429f65e-1795892690277",
     "dataset_id": "7b89c8e0-439d-4c68-bf1f-b27fa429f65e",
     "estimated_minutes": 11.0,
@@ -16,7 +16,7 @@
     "estimatedCreditsConsumed": 1,
     "multimodalPricingApplied": false
   },
-  "hinglish_probe_output_dataset_id": "7b89c8e0-439d-4c68-bf1f-b27fa429f65e",
+  "pilot1_hinglish_probe_output_dataset_id": "7b89c8e0-439d-4c68-bf1f-b27fa429f65e",
   "colloquial_dataset_id": "434ebee8-4596-45c8-9d3b-2319a095b7ce",
   "hinglish_dataset_id": "7544dd54-a618-4c6e-b695-4782f05a44a4",
   "scenario_dataset_id": "0b296f36-2dc4-45a5-8bda-e0cf8f0213fe",
@@ -36,5 +36,153 @@
   "english_estimate": {
     "credits": 4,
     "minutes": 15
+  },
+  "hinglish_probe_dataset_id": "3d916748-e3a6-4308-a68b-95c45c088d13",
+  "hinglish_probe_estimate": {
+    "credits": 1,
+    "minutes": 11
+  },
+  "hinglish_probe_run": {
+    "run_id": "dataset-14761256-7af1-4e85-95d6-3c7f840957c8-1795893692161",
+    "dataset_id": "14761256-7af1-4e85-95d6-3c7f840957c8",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "hinglish_probe_output_dataset_id": "14761256-7af1-4e85-95d6-3c7f840957c8",
+  "hinglish_probe_download": {
+    "rows": 12,
+    "prompt_words_median": 7,
+    "prompt_words_max": 12,
+    "answer_words_median": 85,
+    "quality": {
+      "grade_before": "C",
+      "grade_after": "D",
+      "score_before": 5.0,
+      "score_after": 4.1,
+      "percentile_after": 6.8,
+      "improvement_percent": -18.0
+    }
+  },
+  "colloquial_probe_dataset_id": "1727eb05-3e99-4987-9c15-f9afa6fd5a3e",
+  "colloquial_probe_estimate": {
+    "credits": 1,
+    "minutes": 11
+  },
+  "english_probe_dataset_id": "2137115d-d5e7-4445-83a3-e8b294ca66d5",
+  "english_probe_estimate": {
+    "credits": 1,
+    "minutes": 11
+  },
+  "colloquial_probe_run": {
+    "run_id": "dataset-196a1e78-6ef9-4f97-ae38-e088dc4c6ec8-1795893921501",
+    "dataset_id": "196a1e78-6ef9-4f97-ae38-e088dc4c6ec8",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "colloquial_probe_output_dataset_id": "196a1e78-6ef9-4f97-ae38-e088dc4c6ec8",
+  "english_probe_run": {
+    "run_id": "dataset-1ef522e8-2e85-4f56-8c09-4b970df8e6d7-1795893926166",
+    "dataset_id": "1ef522e8-2e85-4f56-8c09-4b970df8e6d7",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "english_probe_output_dataset_id": "1ef522e8-2e85-4f56-8c09-4b970df8e6d7",
+  "colloquial_probe_download": {
+    "rows": 12,
+    "prompt_words_median": 12,
+    "prompt_words_max": 16,
+    "answer_words_median": 81,
+    "quality": {
+      "grade_before": "C",
+      "grade_after": "D",
+      "score_before": 5.0,
+      "score_after": 4.2,
+      "percentile_after": 7.6,
+      "improvement_percent": -16.0
+    }
+  },
+  "english_probe_download": {
+    "rows": 12,
+    "prompt_words_median": 9,
+    "prompt_words_max": 11,
+    "answer_words_median": 88,
+    "quality": {
+      "grade_before": "C",
+      "grade_after": "D",
+      "score_before": 6.0,
+      "score_after": 4.5,
+      "percentile_after": 6.9,
+      "improvement_percent": -25.0
+    }
+  },
+  "english_probe_B_dataset_id": "a583213e-9265-43b8-be9c-6ba1d3d5c25e",
+  "english_probe_B_estimate": {
+    "credits": 1,
+    "minutes": 11
+  },
+  "english_probe_B_run": {
+    "run_id": "dataset-4f5a664a-6a55-4392-a6f0-847642e9bba0-1795894164474",
+    "dataset_id": "4f5a664a-6a55-4392-a6f0-847642e9bba0",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "english_probe_B_output_dataset_id": "4f5a664a-6a55-4392-a6f0-847642e9bba0",
+  "english_probe_B_download": {
+    "rows": 12,
+    "prompt_words_median": 9,
+    "prompt_words_max": 11,
+    "answer_words_median": 97,
+    "quality": {
+      "grade_before": "C",
+      "grade_after": "C",
+      "score_before": 5.0,
+      "score_after": 5.1,
+      "percentile_after": 6.9,
+      "improvement_percent": 2.0
+    }
+  },
+  "colloquial_B_dataset_id": "fbb54699-68c6-4ad6-a561-609d61c0c454",
+  "hinglish_B_dataset_id": "7d32242c-b736-4a8d-9305-1238d96669ee",
+  "scenario_B_dataset_id": "ff3a1ed5-7407-4cb9-9631-fd45e504338e",
+  "english_B_dataset_id": "660c7478-a14e-4556-8782-bf0a99f6e59b",
+  "colloquial_B_estimate": {
+    "credits": 4,
+    "minutes": 14
+  },
+  "hinglish_B_estimate": {
+    "credits": 4,
+    "minutes": 14
+  },
+  "scenario_B_estimate": {
+    "credits": 4,
+    "minutes": 14
+  },
+  "english_B_estimate": {
+    "credits": 3,
+    "minutes": 14
   }
 }

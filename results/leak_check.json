@@ -6,18 +6,6 @@
   },
   "files": [
     {
-      "file": "data/upload/grow_hinglish_probe.jsonl",
-      "rows": 12,
-      "leaks": 0,
-      "by_check": {
-        "exact": 0,
-        "fuzzy": 0,
-        "fact": 0
-      },
-      "max_jaccard_seen": 0.412,
-      "examples": []
-    },
-    {
       "file": "data/upload/grow_colloquial.jsonl",
       "rows": 321,
       "leaks": 0,
@@ -87,6 +75,102 @@
         "fact": 0
       },
       "max_jaccard_seen": 0.529,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_hinglish_probe.jsonl",
+      "rows": 12,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.267,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_colloquial_probe.jsonl",
+      "rows": 12,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.455,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_english_probe.jsonl",
+      "rows": 12,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.278,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_english_probe_B.jsonl",
+      "rows": 12,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.278,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_colloquial_B.jsonl",
+      "rows": 305,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.5,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_hinglish_B.jsonl",
+      "rows": 316,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.412,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_scenario_B.jsonl",
+      "rows": 314,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.44,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_english_B.jsonl",
+      "rows": 270,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.474,
       "examples": []
     }
   ]

@@ -61,7 +61,23 @@ STYLES = {
 }
 
 
+COMMON_B = (
+    "You write answers for a helpline about Indian central government welfare schemes. Users are rural, "
+    "first-time applicants with little schooling. The prompt is only the user's question; do not rewrite it. "
+    "{style} Write a complete, helpful answer in {answer_lang}: 60 to 110 words, short simple sentences, "
+    "everyday words, no headings, tables or lists. Answer the question directly in the first sentence, then "
+    "add what the user most needs to know next (who is eligible, the benefit, where or how to apply), using "
+    "the facts in the context column scheme_facts. Never invent an amount, age limit, date, document or "
+    "helpline number."
+)
+VARIANT = __import__("os").environ.get("BLUEPRINT", "A")  # A = first blueprint, B = METHOD.md P1-4
+
+
 def blueprint(style: str) -> str:
+    if VARIANT == "B":
+        st = dict(STYLES[style])
+        st["answer_lang"] = st["answer_lang"].split(";")[0]
+        return COMMON_B.format(**st)
     return COMMON.format(**STYLES[style])
 
 
@@ -86,7 +102,7 @@ def dump(o):
 
 
 def key(style: str, probe: bool) -> str:
-    return f"{style}{'_probe' if probe else ''}"
+    return f"{style}{'_probe' if probe else ''}{'_B' if VARIANT == 'B' else ''}"
 
 
 def build(style: str, probe: bool) -> Path:
@@ -137,7 +153,7 @@ def cmd_adapt(style: str, probe: bool) -> None:
     if est is None or est >= 15:
         sys.exit(f"estimate {est}: needs the owner's OK (rule: auto-approve < 15 credits only)")
     r = dump(c().datasets.adapt(state()[f"{k}_dataset_id"], column_mapping=MAPPING, **plan(style),
-                                job_specification={"idempotency_key": f"yojana-grow-{k}-v1"}))
+                                job_specification={"idempotency_key": f"yojana-grow-{k}-v2"}))
     save(**{f"{k}_run": r, f"{k}_output_dataset_id": r.get("dataset_id")})
     print(json.dumps(r)[:600])
 

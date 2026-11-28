@@ -135,7 +135,7 @@ def main() -> None:
 
     jobs = []
     for name in args.only:
-        style = name.replace("_probe", "")
+        style = name.split("_")[0]
         for r in map(json.loads, (ROOT / "data" / "grow" / f"{name}.jsonl").open()):
             jobs.append((style, r))
     with ThreadPoolExecutor(8) as ex:

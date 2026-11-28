@@ -220,3 +220,24 @@ P1-2. The Adaption evaluation pass on the verified dataset (last paragraph above
 the run-1 blueprint (`BLUEPRINT` in `scripts/adaption_run.py`) with length `concise` and
 `prompt_rephrase` off. ("`colloquial` blueprint switched off" above meant: no style
 blueprint.)
+
+P1-3. **Questions must say which scheme they ask about.** A spot check found styled
+questions such as "इस योजाना से कौन सी बिमारी से बचाव मिलत है?" that never name the scheme.
+Matching scheme names exactly would also drop good misspelled or Roman-script questions
+("आयुसमान कार्ड", "standup india"), which are the styles we want. So a question is dropped
+when no scheme alias matches **and** it points at "this scheme" instead (इस योजना/योजाना/
+स्कीम/कानून, this scheme/yojana, is/iss yojana/scheme). Applied to
+`data/grow/questions_*.jsonl` before upload, and logged in `results/question_gen_log.jsonl`.
+
+P1-4. **Pilot results and blueprint B.** With the prompt fixed to the question only
+(median 7–12 words), three 12-row pilots still lost Adaption score: hinglish 5.0 → 4.1,
+colloquial 5.0 → 4.2, english 6.0 → 4.5. The drop is in completion quality (hinglish
+4.83 → 2.17), while prompt quality rose (+7.5%). The blueprints that lost score here and
+in pass 2 (−32.9%) share a forced "Source:" last line and "use only these facts, else
+say so and send the user to the website". Runs 1 and 2 (+20%, +18%) had neither. Both
+are redundant inside Adaption: the gate re-attaches the official URL line, and the number
+and claim gates enforce grounding. Blueprint B drops the two clauses and asks for a
+complete, helpful answer from the scheme facts, without inventing amounts, ages or dates.
+One 12-row English pilot of B (1 credit) runs. The four jobs use B only if it shows a
+positive gain with prompts under 50 words (owner's condition); otherwise the owner decides.
+The Adaption score is used only for choosing the blueprint, never on test_v2.

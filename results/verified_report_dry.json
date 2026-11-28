@@ -1,0 +1,37 @@
+{
+  "candidates": 12,
+  "by_status": {
+    "kept": 5,
+    "repaired": 7
+  },
+  "dropped_why": {},
+  "pct_rows_unsupported_numbers_before": 8.3,
+  "pct_rows_unsupported_numbers_after": 0.0,
+  "sentences_checked_before": 77,
+  "pct_sentences_unsupported_before": 13.0,
+  "sentences_checked_after": 67,
+  "pct_sentences_unsupported_after": 4.5,
+  "pct_language_match_before": 100.0,
+  "pct_language_match_after": 100.0,
+  "pct_answers_60_110_words_before": 100.0,
+  "pct_answers_60_110_words_after": 100.0,
+  "kept_by_style": {
+    "english": 12
+  },
+  "candidates_by_style": {
+    "english": 12
+  },
+  "verified_rows": 12,
+  "verified_by_origin": {
+    "adaption_grow_english": 12
+  },
+  "verified_by_lang": {
+    "en": 12
+  },
+  "schemes": 9,
+  "split": {
+    "train": 11,
+    "validation": 1
+  },
+  "validation_groups": 1
+}
