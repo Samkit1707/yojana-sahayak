@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 from adaption import Adaption  # noqa: E402
 
-from retrieval import KnowledgeBase, load_improved, load_seed  # noqa: E402
+from retrieval import KnowledgeBase, load_combined, load_improved, load_seed  # noqa: E402
 
 ANSWER_MODEL = "gemma-4-26b-a4b-it"
 JUDGE_MODEL = "deepseek-v4-flash"
@@ -216,19 +216,21 @@ def paired_bootstrap(a: list[dict], b: list[dict], key, n: int = 5000) -> dict:
             "better": sum(x > 0 for x in d), "worse": sum(x < 0 for x in d)}
 
 
-def chart(summary: dict, path: Path) -> None:
+def chart(summary: dict, path: Path, title: str = "Held-out test") -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     conds = list(summary)
     labels = {"none": "No retrieval", "seed": "Seed", "run1": "Adaption run 1 (raw)",
+              "final_numgate": "FINAL, number gate only", "combined": "COMBINED (seed + FINAL)",
               "run2": "Adaption run 2 (raw)",
               "pass2": "Adaption pass 2 (raw)", "final": "FINAL (Adaption + fact gate)"}
     metrics = [("fact_match", "Key facts found"), ("all_facts_found", "All facts found"),
                ("overall_0_1", "Judge score"),
                ("has_source_link", "Source link given"), ("hallucination_rate", "Hallucination rate")]
-    colors = {"none": "#9aa0a6", "seed": "#5b8def", "run1": "#e69138", "run2": "#f6b26b", "pass2": "#b45f06",
+    colors = {"none": "#9aa0a6", "seed": "#5b8def", "run1": "#e69138", "final_numgate": "#93c47d",
+              "combined": "#674ea7", "run2": "#f6b26b", "pass2": "#b45f06",
               "final": "#2e7d32"}
     fig, ax = plt.subplots(figsize=(10, 4.4), dpi=150)
     w = 0.8 / len(conds)
@@ -241,7 +243,7 @@ def chart(summary: dict, path: Path) -> None:
     ax.set_ylim(0, 1.1)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_title(f"Held-out test, {summary[conds[0]]['n']} questions (higher is better, except hallucination)",
+    ax.set_title(f"{title}, {summary[conds[0]]['n']} questions (higher is better, except hallucination)",
                  fontsize=9)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
@@ -255,8 +257,9 @@ def main() -> None:
                     "run2=data/improved_run2.jsonl,final=data/final.jsonl",
                     help="comma list: none, seed, or name=path to an Adaption export / gated file")
     ap.add_argument("--tag", default="", help="suffix for output files")
+    ap.add_argument("--test", default="data/test.jsonl", help="question set (dev: test.jsonl; final: test_v2.jsonl)")
     args = ap.parse_args()
-    items = [json.loads(l) for l in (ROOT / "data" / "test.jsonl").open()][: args.limit]
+    items = [json.loads(l) for l in (ROOT / args.test).open()][: args.limit]
     c = Adaption()
     kbs, files = {}, {}
     for spec in args.kbs.split(","):
@@ -265,6 +268,9 @@ def main() -> None:
             kbs[name] = None
         elif name == "seed":
             kbs[name] = KnowledgeBase(load_seed())
+        elif name == "combined":  # combined=<gated FINAL path>, seed-anchor rule on
+            kbs[name] = KnowledgeBase(load_combined(ROOT / path), seed_anchor=True)
+            files[name] = f"seed + {path}"
         elif (ROOT / path).exists():
             kbs[name] = KnowledgeBase(load_improved(ROOT / path))
             files[name] = path
@@ -280,12 +286,18 @@ def main() -> None:
     by_kind = {cnd: {k: summarise([r for r in rows[cnd] if r["kind"] == k])
                      for k in sorted({r["kind"] for r in rows[cnd]})} for cnd in conds}
     comparisons = {}
-    pairs = [("none", "seed")] + [("seed", x) for x in conds if x not in ("none", "seed")]
+    if "combined" in conds:  # pre-registered comparisons (METHOD.md)
+        pairs = [("seed", "combined"), ("run1", "final"), ("final_numgate", "final"),
+                 ("final", "combined"), ("seed", "final"), ("none", "seed")]
+    else:
+        pairs = [("none", "seed")] + [("seed", x) for x in conds if x not in ("none", "seed")]
     for a, b in pairs:
         if a in rows and b in rows:
             comparisons[f"{b}_vs_{a}"] = {
                 "fact_match": paired_bootstrap(rows[a], rows[b], lambda r: r["fact_match"]),
-                "judge_score": paired_bootstrap(rows[a], rows[b], score)}
+                "judge_score": paired_bootstrap(rows[a], rows[b], score),
+                "hallucination": paired_bootstrap(rows[a], rows[b], lambda r: None if "error" in r["judge"]
+                                                  else r["judge"]["hallucination"])}
     out = {"answer_model": ANSWER_MODEL, "judge_model": JUDGE_MODEL, "retriever":
            f"TF-IDF char 2-4 grams, top {TOP_K}", "test_questions": len(items),
            "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None},
@@ -295,7 +307,8 @@ def main() -> None:
     (res / f"eval_before_after{suffix}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     (res / f"eval_items{suffix}.jsonl").write_text("".join(
         json.dumps(r, ensure_ascii=False) + "\n" for cnd in conds for r in rows[cnd]))
-    chart(summary, res / f"eval_chart{suffix}.png")
+    chart(summary, res / f"eval_chart{suffix}.png",
+          "Fresh test set (test_v2)" if "test_v2" in args.test else "Development set")
     print(json.dumps(comparisons, indent=2))
 
 

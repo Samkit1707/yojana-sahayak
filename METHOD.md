@@ -83,4 +83,18 @@ contain, not the model's own memory.
 
 ## Deviations
 
-None yet.
+Implementation details that the plan above did not fix, recorded before any test_v2 run:
+
+1. **One checker call per row, not per sentence.** The evidence for a scheme is up to
+   ~40k characters; sending it once per sentence would multiply cost about sixfold. The
+   call lists the row's sentences, numbered, and the checker returns one label per
+   sentence, as specified. A reply whose label count does not match is treated as a
+   checker error.
+2. **Checker reasoning set to `none`.** With `reasoning_effort` `low` or the default,
+   `qwen3.5-397b` spent its whole 8,000-token budget reasoning and returned an empty reply
+   (tested on row `pmgsy-05`: 92 s and 87 s, empty); with `none` it returned valid JSON in
+   about 5 s. Client timeout 180 s with one retry, so a stuck call cannot hang the run.
+3. **Rows the checker fails on** (empty or malformed reply after the retry) are kept
+   unchanged and counted as `checker_error` in the report, rather than guessed at.
+4. **ID prefix in `combined`.** FINAL rows keep the seed id they came from, so in the
+   combined KB their ids get an `f:` prefix to keep seed and FINAL rows apart.
