@@ -84,30 +84,40 @@ def load_tests() -> list[dict]:
     return out
 
 
+def row_leaks(r: dict, tests: list[dict]) -> tuple[list[dict], float]:
+    """All leak hits for one dataset row, and the highest Jaccard seen."""
+    qs = [r[k] for k in Q_KEYS if isinstance(r.get(k), str) and r[k].strip()]
+    ans = " ".join(r[k] for k in A_KEYS if isinstance(r.get(k), str))
+    full = norm(" ".join(qs) + " " + ans)
+    r_asp = aspects(" ".join(qs)) | ({r["fact_type"]} if r.get("fact_type") else set())
+    q_nums = set().union(*(numbers(q) for q in qs)) if qs else set()
+    out, max_j = [], 0.0
+    for t in tests:
+        hit = None
+        if any(norm(q) == t["nq"] for q in qs) or (len(t["nq"]) > 25 and t["nq"] in full):
+            hit = ("exact", 1.0)
+        else:
+            j = max((jac(words(q), t["w"]) for q in qs), default=0.0)
+            max_j = max(max_j, j)
+            if j >= FUZZY:
+                hit = ("fuzzy", j)
+            elif (j >= FACT_MIN and t["nums"] and r.get("scheme_id") in t["schemes"]
+                  and r_asp & t["aspects"] and t["nums"] <= q_nums):
+                hit = ("fact", j)
+        if hit:
+            out.append({"row": r.get("id"), "test": t["id"], "set": t["set"], "check": hit[0],
+                        "jaccard": round(hit[1], 3), "row_question": qs[0][:160] if qs else "",
+                        "test_question": t["q"][:160]})
+    return out, max_j
+
+
 def check_file(path: Path, tests: list[dict]) -> dict:
     rows = [json.loads(l) for l in path.open() if l.strip()]
     leaks, max_j = [], 0.0
     for r in rows:
-        qs = [r[k] for k in Q_KEYS if isinstance(r.get(k), str) and r[k].strip()]
-        ans = " ".join(r[k] for k in A_KEYS if isinstance(r.get(k), str))
-        full = norm(" ".join(qs) + " " + ans)
-        r_asp = aspects(" ".join(qs)) | ({r["fact_type"]} if r.get("fact_type") else set())
-        for t in tests:
-            hit = None
-            if any(norm(q) == t["nq"] for q in qs) or (len(t["nq"]) > 25 and t["nq"] in full):
-                hit = ("exact", 1.0)
-            else:
-                j = max((jac(words(q), t["w"]) for q in qs), default=0.0)
-                max_j = max(max_j, j)
-                if j >= FUZZY:
-                    hit = ("fuzzy", j)
-                elif (j >= FACT_MIN and t["nums"] and r.get("scheme_id") in t["schemes"]
-                      and r_asp & t["aspects"] and t["nums"] <= set().union(*(numbers(q) for q in qs))):
-                    hit = ("fact", j)
-            if hit:
-                leaks.append({"row": r.get("id"), "test": t["id"], "set": t["set"], "check": hit[0],
-                              "jaccard": round(hit[1], 3), "row_question": qs[0][:160] if qs else "",
-                              "test_question": t["q"][:160]})
+        hits, j = row_leaks(r, tests)
+        leaks += hits
+        max_j = max(max_j, j)
     by = {c: sum(l["check"] == c for l in leaks) for c in ("exact", "fuzzy", "fact")}
     return {"file": str(path.relative_to(ROOT)), "rows": len(rows), "leaks": len(leaks), "by_check": by,
             "max_jaccard_seen": round(max_j, 3), "examples": leaks[:20]}

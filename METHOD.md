@@ -194,3 +194,29 @@ after an adapt run, so the verified dataset is uploaded and given one adapt pass
 **score_before** is the quality of the verified dataset as published, compared with the
 seed's 5.0. The pass's output is **not** used, since it has not been through the gates.
 Estimate first, as above.
+
+### Phase 1 deviations (recorded before the full jobs run)
+
+P1-1. **Questions are styled before Adaption, not by it.** The 12-row `hinglish` probe
+(1 credit, `data/grow/hinglish_probe.jsonl`) showed that Adaption's `prompt_rephrase`
+did not restyle the question: it turned each prompt into a context-stuffed instruction
+("निम्नलिखित संदर्भ सामग्री का उपयोग करके प्रश्न का उत्तर दें: …"). The answers *did*
+follow the blueprint: Hinglish, 60–110 words, facts from `scheme_facts` only, source
+line at the end. So:
+* `scripts/make_questions.py` writes the styled user questions first, one call per
+  scheme and style, with `qwen3.5-397b` through Adaption's chat API (prompt in the
+  script). It sees only the seed rows of that scheme (never a dev or test question) and is
+  told to keep the same information need and to add no number that is not in the seed
+  question or answer.
+* A styled question is kept only if its 3-way language is the job's target, it is not a
+  near-copy of the seed question (Jaccard < 0.9), and it passes the leak filter. Every
+  rejection goes to `results/question_gen_log.jsonl`.
+* The four adapt jobs then run with `prompt_rephrase` **off**. Adaption writes only the
+  answers, with the same blueprint answer rules as before. The row's question is our
+  styled question (the `instruction` column), not Adaption's `enhanced_prompt`.
+* The probe's own Adaption score was 5.0 → 4.7 (−6%). It is reported with the other jobs.
+
+P1-2. The Adaption evaluation pass on the verified dataset (last paragraph above) uses
+the run-1 blueprint (`BLUEPRINT` in `scripts/adaption_run.py`) with length `concise` and
+`prompt_rephrase` off. ("`colloquial` blueprint switched off" above meant: no style
+blueprint.)

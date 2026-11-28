@@ -6,6 +6,66 @@
   },
   "files": [
     {
+      "file": "data/upload/grow_hinglish_probe.jsonl",
+      "rows": 12,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.412,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_colloquial.jsonl",
+      "rows": 321,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.529,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_hinglish.jsonl",
+      "rows": 321,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.529,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_scenario.jsonl",
+      "rows": 321,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.529,
+      "examples": []
+    },
+    {
+      "file": "data/upload/grow_english.jsonl",
+      "rows": 321,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.529,
+      "examples": []
+    },
+    {
       "file": "data/seed.jsonl",
       "rows": 321,
       "leaks": 0,

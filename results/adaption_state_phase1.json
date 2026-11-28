@@ -1,0 +1,40 @@
+{
+  "hinglish_probe_dataset_id": "f7bdb7f3-3235-4d14-a876-1e25e29df729",
+  "hinglish_probe_estimate": {
+    "credits": 1,
+    "minutes": 11
+  },
+  "hinglish_probe_run": {
+    "run_id": "dataset-7b89c8e0-439d-4c68-bf1f-b27fa429f65e-1795892690277",
+    "dataset_id": "7b89c8e0-439d-4c68-bf1f-b27fa429f65e",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "hinglish_probe_output_dataset_id": "7b89c8e0-439d-4c68-bf1f-b27fa429f65e",
+  "colloquial_dataset_id": "434ebee8-4596-45c8-9d3b-2319a095b7ce",
+  "hinglish_dataset_id": "7544dd54-a618-4c6e-b695-4782f05a44a4",
+  "scenario_dataset_id": "0b296f36-2dc4-45a5-8bda-e0cf8f0213fe",
+  "english_dataset_id": "2b6c6cc9-b227-494f-8f06-6ee11f0be766",
+  "colloquial_estimate": {
+    "credits": 4,
+    "minutes": 15
+  },
+  "hinglish_estimate": {
+    "credits": 4,
+    "minutes": 15
+  },
+  "scenario_estimate": {
+    "credits": 4,
+    "minutes": 15
+  },
+  "english_estimate": {
+    "credits": 4,
+    "minutes": 15
+  }
+}
