@@ -1,0 +1,20 @@
+{
+  "checker": "qwen3.5-397b",
+  "rows_in": 392,
+  "rows_out": 378,
+  "checker_errors": 1,
+  "kept_unchanged": 142,
+  "repaired_sentences_removed": 204,
+  "seed_fallback": 31,
+  "dropped": 14,
+  "sentences_checked_before": 2351,
+  "pct_sentences_unsupported_before": 30.1,
+  "pct_sentences_no_claim_before": 28.9,
+  "sentences_checked_after": 1620,
+  "pct_sentences_unsupported_after": 5.7,
+  "by_origin_pct_unsupported_before": {
+    "seed_adapted": 29.5,
+    "adaption_expand": 34.4
+  },
+  "language_match_after": 100.0
+}
