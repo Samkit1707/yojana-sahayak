@@ -123,23 +123,28 @@ def cmd_adapt(plan: str) -> None:
     c, ds = client(), state()["dataset_id"]
     r = dump(c.datasets.adapt(ds, column_mapping=COLUMN_MAPPING, **PLANS[plan],
                               job_specification={"idempotency_key": f"yojana-{plan}-v1"}))
-    save(run_plan=plan, run=r)
+    save(run_plan=plan, run=r, output_dataset_id=r.get("dataset_id"))
     print(json.dumps(r, indent=2))
 
 
+def out_id() -> str:
+    """The adapt run writes to its own dataset id; fall back to the upload id."""
+    return state().get("output_dataset_id") or state()["dataset_id"]
+
+
 def cmd_status() -> None:
-    print(json.dumps(dump(client().datasets.get_status(state()["dataset_id"])), indent=2))
+    print(json.dumps(dump(client().datasets.get_status(out_id())), indent=2))
 
 
 def cmd_eval() -> None:
-    r = dump(client().datasets.get_evaluation(state()["dataset_id"]))
+    r = dump(client().datasets.get_evaluation(out_id()))
     out = ROOT / "results" / "adaption_eval.json"
     out.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(r.get("quality"), indent=2), "->", out.relative_to(ROOT))
 
 
 def cmd_download() -> None:
-    resp = client().datasets.download(state()["dataset_id"], file_format="jsonl")
+    resp = client().datasets.download(out_id(), file_format="jsonl")
     out = ROOT / "data" / "improved.jsonl"
     out.write_bytes(resp.read())
     n = sum(1 for _ in out.open())

@@ -4,6 +4,9 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "adaption>=0.20.0",
+    "gradio>=6.32.0",
     "httpx>=0.29.0",
+    "matplotlib>=3.11.2",
     "python-dotenv>=1.2.4",
+    "scikit-learn>=1.9.1",
 ]

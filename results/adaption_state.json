@@ -28,5 +28,19 @@
       "estimated_credits": 50.0,
       "available_credits": 1000.0
     }
-  }
+  },
+  "run_plan": "adapt_grounded_expand200",
+  "run": {
+    "run_id": "dataset-a5011614-fb5c-456a-bda1-e9fe7ff2f272-1795870976320",
+    "dataset_id": "a5011614-fb5c-456a-bda1-e9fe7ff2f272",
+    "estimated_minutes": 17.0,
+    "estimated_credits_consumed": 6.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 17,
+    "estimatedCreditsConsumed": 6,
+    "multimodalPricingApplied": false
+  },
+  "output_dataset_id": "a5011614-fb5c-456a-bda1-e9fe7ff2f272"
 }

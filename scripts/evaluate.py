@@ -1,0 +1,240 @@
+"""Before/after evaluation on the held-out test set (data/test.jsonl).
+
+Same answering model, same retriever, same prompt; only the knowledge base changes:
+  none     - no retrieval (what the model knows by itself)
+  seed     - retrieval over data/seed.jsonl
+  improved - retrieval over data/improved.jsonl (Adaption output)
+
+Scoring per answer:
+  * key-fact exact match: share of the question's key facts found in the answer
+    (any accepted spelling; Devanagari digits and thousands separators normalised)
+  * LLM judge (a different model family from the answerer, blind to the condition):
+    correct 0-2, useful 0-2 (eligibility / documents / where to apply when relevant),
+    simple 0-2 (plain language a first-time rural applicant understands),
+    language_match 0/1, hallucination = the judge quotes a specific false claim
+  * link: answer contains an official source link
+
+Usage:
+  uv run python scripts/evaluate.py                 # all conditions available
+  uv run python scripts/evaluate.py --limit 5       # quick smoke test
+Writes results/eval_before_after.json, results/eval_items.jsonl, results/eval_chart.png
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import statistics
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
+from adaption import Adaption  # noqa: E402
+
+from retrieval import KnowledgeBase, load_improved, load_seed  # noqa: E402
+
+ANSWER_MODEL = "gemma-4-26b-a4b-it"
+JUDGE_MODEL = "deepseek-v4-flash"
+TOP_K = 3
+DEV = str.maketrans("०१२३४५६७८९", "0123456789")
+
+SYSTEM = (
+    "आप 'योजना सहायक' हैं। आप गाँव के लोगों और पहली बार आवेदन करने वालों को सरकारी योजनाएँ "
+    "आसान भाषा में समझाते हैं।\n"
+    "- जिस भाषा में सवाल है, उसी भाषा में जवाब दें (हिंदी सवाल का जवाब देवनागरी हिंदी में)।\n"
+    "- छोटे, सीधे वाक्य लिखें। 2 से 4 वाक्य काफ़ी हैं।\n"
+    "- रकम, उम्र और तारीख ठीक-ठीक लिखें। अनुमान न लगाएँ।\n"
+    "- अगर 'जानकारी' दी गई है, तो सिर्फ़ उसी के आधार पर जवाब दें। अगर उसमें जवाब नहीं है, "
+    "तो साफ़ कहें कि पक्की जानकारी आधिकारिक वेबसाइट से लें।\n"
+    "- आख़िर में एक लाइन में 'स्रोत:' लिखकर सबसे काम का लिंक दें, अगर जानकारी में लिंक है।\n"
+    "- If the question is written in English, answer in simple English (and write 'Source:' instead)."
+)
+
+JUDGE = """You are grading an answer from a Hindi helpline about Indian government welfare schemes.
+The users are rural, first-time applicants.
+
+Question: {question}
+Facts the answer must state (ground truth; "/" separates accepted spellings): {facts}
+Question type: {aspect}
+
+Answer to grade:
+<<<
+{answer}
+>>>
+
+Score strictly. Return only JSON with these keys, in this order:
+{{"reason": "one short sentence",
+  "false_claim": "",     // copy the false or contradicting claim (amount, age, date, document, rule); "" if there is none
+  "correct": 0-2,        // 2 = states all ground-truth facts correctly, 1 = partly, 0 = wrong or missing
+  "useful": 0-2,         // 2 = directly answers and, where relevant, says who is eligible / which documents / where to apply
+  "simple": 0-2,         // 2 = short, plain, everyday language a person with little schooling understands
+  "language_match": 0-1  // 1 = answer is in the question's language: Hindi question -> Devanagari Hindi, English question -> English. An English question answered in Hindi is 0.
+}}
+Extra true details that are not in the ground truth are fine and are not false claims."""
+
+
+def norm(t: str) -> str:
+    return re.sub(r"(?<=\d),(?=\d)", "", t.translate(DEV).lower())
+
+
+def fact_hits(answer: str, key_facts: list[list[str]]) -> float:
+    a = norm(answer)
+    return sum(any(norm(alt) in a for alt in alts) for alts in key_facts) / len(key_facts)
+
+
+def chat(c: Adaption, model: str, messages: list[dict], **kw) -> str:
+    for attempt in range(4):
+        try:
+            r = c.chat.completions.create(model=model, messages=messages, temperature=0, seed=7, **kw)
+            return r.choices[0].message.content or ""
+        except Exception as e:  # transient API errors: retry a few times
+            if attempt == 3:
+                return f"<<error: {type(e).__name__}>>"
+    return ""
+
+
+def answer(c: Adaption, kb: KnowledgeBase | None, q: str) -> tuple[str, list[str]]:
+    msgs = [{"role": "system", "content": SYSTEM}]
+    hits = []
+    if kb is not None:
+        hits = kb.search(q, TOP_K)
+        ctx = "\n\n".join(f"[{i + 1}] प्रश्न: {h['instruction']}\nउत्तर: {h['response']}\nलिंक: {h['link']}"
+                          for i, h in enumerate(hits))
+        msgs.append({"role": "user", "content": f"जानकारी:\n{ctx}\n\nसवाल: {q}"})
+    else:
+        msgs.append({"role": "user", "content": f"सवाल: {q}"})
+    return chat(c, ANSWER_MODEL, msgs, max_tokens=300), [h["id"] for h in hits]
+
+
+def judge(c: Adaption, item: dict, ans: str) -> dict:
+    facts = "; ".join("/".join(a) for a in item["key_facts"])
+    raw = chat(c, JUDGE_MODEL, [{"role": "user", "content": JUDGE.format(
+        question=item["question"], facts=facts, aspect=item["aspect"], answer=ans)}],
+        max_tokens=2000, reasoning_effort="low", response_format={"type": "json_object"})
+    try:
+        j = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+        out = {k: j.get(k) for k in ("correct", "useful", "simple", "language_match", "false_claim", "reason")}
+        out["hallucination"] = int(bool((j.get("false_claim") or "").strip()))
+        return out
+    except Exception:
+        return {"error": raw[:200]}
+
+
+def run_condition(c: Adaption, name: str, kb, items: list[dict]) -> list[dict]:
+    def one(it):
+        ans, ids = answer(c, kb, it["question"])
+        j = judge(c, it, ans)
+        return {"id": it["id"], "condition": name, "lang": it["lang"], "aspect": it["aspect"],
+                "question": it["question"], "answer": ans, "retrieved": ids,
+                "fact_match": fact_hits(ans, it["key_facts"]),
+                "has_link": bool(re.search(r"https?://|\.gov\.in|\.nic\.in", ans)), "judge": j}
+    with ThreadPoolExecutor(8) as ex:
+        return list(ex.map(one, items))
+
+
+def score(r: dict) -> float | None:
+    """One 0-1 number per answer: mean of the judge's 0-2 scores, scaled."""
+    j = r["judge"]
+    if "error" in j:
+        return None
+    return (j["correct"] + j["useful"] + j["simple"]) / 6
+
+
+def summarise(rows: list[dict]) -> dict:
+    ok = [r for r in rows if "error" not in r["judge"]]
+    mean = lambda xs: round(statistics.mean(xs), 4) if xs else None  # noqa: E731
+    return {
+        "n": len(rows), "judged": len(ok),
+        "fact_match": mean([r["fact_match"] for r in rows]),
+        "all_facts_found": mean([float(r["fact_match"] == 1) for r in rows]),
+        "judge_correct_0_2": mean([r["judge"]["correct"] for r in ok]),
+        "judge_useful_0_2": mean([r["judge"]["useful"] for r in ok]),
+        "judge_simple_0_2": mean([r["judge"]["simple"] for r in ok]),
+        "language_match": mean([r["judge"]["language_match"] for r in ok]),
+        "hallucination_rate": mean([r["judge"]["hallucination"] for r in ok]),
+        "has_source_link": mean([float(r["has_link"]) for r in rows]),
+        "overall_0_1": mean([score(r) for r in ok]),
+    }
+
+
+def paired_bootstrap(a: list[dict], b: list[dict], key, n: int = 5000) -> dict:
+    """Mean difference b - a over paired questions, with a 95% bootstrap interval."""
+    pa, pb = {r["id"]: key(r) for r in a}, {r["id"]: key(r) for r in b}
+    ids = [i for i in pa if pa[i] is not None and pb.get(i) is not None]
+    d = [pb[i] - pa[i] for i in ids]
+    rng = random.Random(0)
+    boots = sorted(statistics.mean(rng.choices(d, k=len(d))) for _ in range(n))
+    return {"diff": round(statistics.mean(d), 4), "ci95": [round(boots[int(0.025 * n)], 4),
+            round(boots[int(0.975 * n)], 4)], "n": len(d),
+            "better": sum(x > 0 for x in d), "worse": sum(x < 0 for x in d)}
+
+
+def chart(summary: dict, path: Path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    conds = [c for c in ("none", "seed", "improved") if c in summary]
+    labels = {"none": "No retrieval", "seed": "Seed data", "improved": "Adaption-improved"}
+    metrics = [("fact_match", "Key facts found"), ("overall_0_1", "Judge score"),
+               ("has_source_link", "Source link given"), ("hallucination_rate", "Hallucination rate")]
+    colors = {"none": "#9aa0a6", "seed": "#5b8def", "improved": "#e8710a"}
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
+    w = 0.8 / len(conds)
+    for i, cnd in enumerate(conds):
+        vals = [summary[cnd][m] or 0 for m, _ in metrics]
+        bars = ax.bar([x + i * w for x in range(len(metrics))], vals, w, label=labels[cnd], color=colors[cnd])
+        ax.bar_label(bars, labels=[f"{v:.0%}" for v in vals], fontsize=7, padding=2)
+    ax.set_xticks([x + w * (len(conds) - 1) / 2 for x in range(len(metrics))], [m[1] for m in metrics])
+    ax.set_ylim(0, 1.1)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title(f"Held-out test, {summary[conds[0]]['n']} questions (higher is better, except hallucination)",
+                 fontsize=9)
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--conditions", default="none,seed,improved")
+    args = ap.parse_args()
+    items = [json.loads(l) for l in (ROOT / "data" / "test.jsonl").open()][: args.limit]
+    c = Adaption()
+    kbs = {"none": None, "seed": KnowledgeBase(load_seed())}
+    if (ROOT / "data" / "improved.jsonl").exists():
+        kbs["improved"] = KnowledgeBase(load_improved())
+    conds = [x for x in args.conditions.split(",") if x in kbs]
+
+    rows = {}
+    for cnd in conds:
+        rows[cnd] = run_condition(c, cnd, kbs[cnd], items)
+        print(cnd, json.dumps(summarise(rows[cnd])))
+    summary = {cnd: summarise(rows[cnd]) for cnd in conds}
+    comparisons = {}
+    for a, b in (("seed", "improved"), ("none", "seed"), ("none", "improved")):
+        if a in rows and b in rows:
+            comparisons[f"{b}_vs_{a}"] = {
+                "fact_match": paired_bootstrap(rows[a], rows[b], lambda r: r["fact_match"]),
+                "judge_score": paired_bootstrap(rows[a], rows[b], score)}
+    out = {"answer_model": ANSWER_MODEL, "judge_model": JUDGE_MODEL, "retriever":
+           f"TF-IDF char 2-4 grams, top {TOP_K}", "test_questions": len(items),
+           "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None},
+           "summary": summary, "comparisons": comparisons}
+    res = ROOT / "results"
+    suffix = "" if args.limit is None else "_smoke"
+    (res / f"eval_before_after{suffix}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    (res / f"eval_items{suffix}.jsonl").write_text("".join(
+        json.dumps(r, ensure_ascii=False) + "\n" for cnd in conds for r in rows[cnd]))
+    chart(summary, res / f"eval_chart{suffix}.png")
+    print(json.dumps(comparisons, indent=2))
+
+
+if __name__ == "__main__":
+    main()
