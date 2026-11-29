@@ -205,6 +205,46 @@ Paired differences (95% CI; significant only if the interval excludes 0):
 
 ![test_v2 results](results/eval_chart_test_v2.png)
 
+### 6c. FINAL v2 (Phase 1b): secondary comparison on test_v2
+
+Not a pre-registered hypothesis; written into [`METHOD.md`](METHOD.md) (Phase 1b) before it ran
+and run once (the third use of test_v2; a 2-question smoke run is recorded as a deviation).
+
+**Dataset.** `data/final_v2.jsonl` = the 1,433-row verified dataset (`data/final_verified.jsonl`:
+one answer per question; Hindi 58.1%, English 26.2%, Hinglish 15.7%; 38 schemes) adapted once
+more by Adaption (config C1, chosen on a 30-row pilot sweep by a pre-registered rule) and
+passed through the same gates. A row whose adapted answer fails a gate keeps its verified answer.
+
+* **Adaption's own score** of its raw output (before our gates; `results/adaption_eval_final_v2.json`):
+  6.0 → 7.0, **+16.7%, grade C → B**, percentile 10.8.
+* **Adapted answers kept after our gates: 82.2%** (Hindi 97.4%, English 97.9%, **Hinglish 0%**).
+  Unsupported numbers 19.9% → 0%; unsupported sentences 8.8% → 1.1%; language match 100%;
+  every answer ends with the official URL; 0 test leaks (`results/final_v2_report.json`).
+* **Adaption's model answered every Hinglish question in Devanagari Hindi**, in all 10 pilot runs
+  and in the full run, whatever the config. Those 225 rows therefore kept their verified
+  Hinglish answers. For code-mixed (Roman-script Hindi) users this is a real limitation of
+  the platform today.
+
+| Metric (test_v2, 60 questions, retrieval top 3) | Seed | FINAL | **FINAL v2** |
+|---|---|---|---|
+| Rows in knowledge base | 321 | 378 | 1,433 |
+| **Key facts found** | 71.9% | 60.9% | **76.0%** |
+| All key facts found | 26.7% | 18.3% | **41.7%** |
+| Overall judge score (0–1) | 0.73 | 0.71 | **0.80** |
+| Hallucination rate | 20.3% | **18.3%** | 23.3% |
+| Language match / source link | 100% / 100% | 100% / 100% | 100% / 100% |
+
+| Paired difference (95% CI) | Key facts | Judge score | Hallucination |
+|---|---|---|---|
+| FINAL v2 vs seed | +4.2 pts [−3.2, +11.5] | **+0.078 [+0.015, +0.144]** | +3.4 pts [−8.5, +15.3] |
+| FINAL v2 vs FINAL | **+15.1 pts [+6.4, +23.8]** | **+0.094 [+0.023, +0.165]** | +5.0 pts [−10.0, +18.3] |
+
+Seed and FINAL numbers are the stored 28 Nov answers (same model, prompt, temperature 0 and
+judge), not re-run. FINAL v2 is the first knowledge base to beat the seed on the judge score
+(significant) and on key facts (not significant). Its hallucination rate is the highest of the
+three, but the intervals are wide. Targets (`TARGETS.md`): key facts ≥ 70% met, judge ≥ 0.75
+met, hallucination ≤ 15% **missed**.
+
 ### 6b. Development set: used while designing the gates, not held out
 
 `data/test.jsonl`, 100 questions (99 multi-part). We used these results to design the
@@ -262,6 +302,13 @@ colloquial or misspelled questions, FINAL found 85.1% of key facts vs the seed's
   written from the seed's sources, so the test measures coverage of those facts.
 * **One answer model, simple retrieval** (TF-IDF, top 3). Better retrieval or
   re-ranking might change the COMBINED result. Not tested.
+* **Hinglish is not adapted.** Adaption's model answered every Roman-script Hindi
+  (Hinglish) question in Devanagari, in every config we tried, so the 225 Hinglish rows in
+  FINAL v2 are our verified answers, not Adaption's. Code-mixed users are a large part of
+  India's phone users, so this is a real gap in the platform for this use.
+* **Stored baselines.** In the FINAL v2 comparison (6c) the seed and FINAL answers are the
+  stored 28 Nov results, not re-generated; the answer model is deterministic at temperature 0
+  but the API may have changed in between.
 * **Central schemes only**, 38 of them; no state schemes; text only, no voice.
 * Adaption run 1 sat at 0% progress for about 1.5 hours before completing. Status
   endpoints sometimes lagged the dataset record.
