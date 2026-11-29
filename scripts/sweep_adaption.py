@@ -305,10 +305,11 @@ def cmd_full_estimate(cfg: str) -> None:
                       "minutes": r.get("estimatedMinutes")}))
 
 
-def cmd_full_run(cfg: str) -> None:
+def cmd_full_run(cfg: str, approved: float | None) -> None:
     est = state().get("full_estimate")
-    if est is None or est >= 15:
-        sys.exit(f"full run estimate {est}: needs the owner's OK")
+    if est is None or approved is None or est > approved:
+        sys.exit(f"full run estimate {est}: needs the owner's OK (pass --approved N, N = credits the owner approved)")
+    save(full_approved_credits=approved)
     r = dump(c().datasets.adapt(state()["full_dataset_id"], **params(cfg),
                                 job_specification={"idempotency_key": f"yojana-final-v2-{cfg}-v1"}))
     save(full_output_dataset_id=r.get("dataset_id"))
@@ -363,4 +364,9 @@ def cmd_full_collect(cfg: str) -> None:
 
 if __name__ == "__main__":
     cmd, *rest = sys.argv[1:]
-    globals()[f"cmd_{cmd}"](*rest)
+    if cmd == "full_run":
+        cfg, *flags = rest
+        approved = float(flags[flags.index("--approved") + 1]) if "--approved" in flags else None
+        cmd_full_run(cfg, approved)
+    else:
+        globals()[f"cmd_{cmd}"](*rest)

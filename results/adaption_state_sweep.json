@@ -29,7 +29,10 @@
   "C4_r2_output_dataset_id": "3ec01a76-3f55-4a00-bd93-b30b9c987572",
   "C5_r1_output_dataset_id": "39d9ad7f-1cd1-479f-bc74-f6628b6d74b9",
   "C5_r2_output_dataset_id": "b98208be-bc42-4403-b821-4e0a5c5f8f27",
-  "full_dataset_id": "297e6764-c812-4a73-b6b8-4460b15ef5f0",
   "full_config": "C1",
-  "full_estimate": 15
+  "full_dataset_id_superseded_pre_p1_9": "297e6764-c812-4a73-b6b8-4460b15ef5f0",
+  "full_dataset_id": "e89cc2cd-8f8e-40b6-b9a0-d841da087b64",
+  "full_estimate": 15,
+  "full_approved_credits": 15.0,
+  "full_output_dataset_id": "26922b0d-3240-4bdd-be2d-14e59e23768a"
 }
