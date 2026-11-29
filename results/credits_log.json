@@ -2,7 +2,7 @@
   "note": "Adaption has no balance endpoint reachable with our API key (/api/v1/users/me -> 403). All balances here are read off the Adaption dashboard by the owner.",
   "readings": [
     {
-      "when": "2026-11-30T13:10+05:30",
+      "when": "2026-11-29T13:10+05:30",
       "source": "dashboard, read by the user",
       "balance_credits": 961.38,
       "spent_this_month_credits": 38.62,
@@ -15,8 +15,25 @@
         "fourth": 4,
         "total": 15
       },
-      "context": "before the full Phase 1 gate (1,205 candidates)",
-      "when_note": "time as stated by the user (Nov 30 ~13:10 IST); this machine's clock read 2026-11-29 ~14:20 IST when it was logged"
+      "context": "before the full Phase 1 gate (1,205 candidates)"
+    },
+    {
+      "when": "2026-11-29T13:15+05:30",
+      "source": "dashboard, read by the user",
+      "balance_credits": 961.312,
+      "context": "mid-run, full Phase 1 gate"
+    },
+    {
+      "when": "2026-11-29T13:30+05:30",
+      "source": "dashboard, read by the user",
+      "balance_credits": 960.65,
+      "context": "mid-run, full Phase 1 gate"
+    },
+    {
+      "when": "2026-11-29T14:15+05:30",
+      "source": "dashboard, read by the user",
+      "balance_credits": 956.576,
+      "context": "mid-run, full Phase 1 gate"
     }
   ],
   "limits": {
