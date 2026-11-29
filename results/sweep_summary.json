@@ -1,0 +1,363 @@
+{
+  "per_run": {
+    "C1_r1": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "B",
+        "score_before": 6.0,
+        "score_after": 7.1,
+        "percentile_after": 10.8,
+        "improvement_percent": 18.3
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 12,
+      "repaired": 13,
+      "dropped": 5,
+      "pct_dropped": 16.7,
+      "dropped_why": {
+        "language mismatch": 5
+      },
+      "pct_rows_unsupported_numbers_before": 20.0,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 12.9,
+      "pct_sentences_unsupported_after": 2.0,
+      "pct_language_match_before": 83.3,
+      "answer_words_median_before": 170,
+      "answer_words_median_after": 123
+    },
+    "C1_r2": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "B",
+        "score_before": 6.0,
+        "score_after": 7.1,
+        "percentile_after": 10.8,
+        "improvement_percent": 18.3
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 12,
+      "repaired": 13,
+      "dropped": 5,
+      "pct_dropped": 16.7,
+      "dropped_why": {
+        "language mismatch": 5
+      },
+      "pct_rows_unsupported_numbers_before": 26.7,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 10.5,
+      "pct_sentences_unsupported_after": 1.2,
+      "pct_language_match_before": 83.3,
+      "answer_words_median_before": 155,
+      "answer_words_median_after": 120
+    },
+    "C2_r1": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "C",
+        "score_before": 6.0,
+        "score_after": 6.8,
+        "percentile_after": 8.4,
+        "improvement_percent": 13.3
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 21,
+      "repaired": 4,
+      "dropped": 5,
+      "pct_dropped": 16.7,
+      "dropped_why": {
+        "language mismatch": 5
+      },
+      "pct_rows_unsupported_numbers_before": 0.0,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 2.3,
+      "pct_sentences_unsupported_after": 0.0,
+      "pct_language_match_before": 83.3,
+      "answer_words_median_before": 72,
+      "answer_words_median_after": 72
+    },
+    "C2_r2": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "C",
+        "score_before": 6.0,
+        "score_after": 6.6,
+        "percentile_after": 8.4,
+        "improvement_percent": 10.0
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 18,
+      "repaired": 6,
+      "dropped": 6,
+      "pct_dropped": 20.0,
+      "dropped_why": {
+        "language mismatch": 6
+      },
+      "pct_rows_unsupported_numbers_before": 0.0,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 6.0,
+      "pct_sentences_unsupported_after": 0.0,
+      "pct_language_match_before": 80.0,
+      "answer_words_median_before": 81,
+      "answer_words_median_after": 84
+    },
+    "C3_r1": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "C",
+        "score_before": 6.0,
+        "score_after": 6.3,
+        "percentile_after": 8.4,
+        "improvement_percent": 5.0
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 2,
+      "repaired": 15,
+      "dropped": 13,
+      "pct_dropped": 43.3,
+      "dropped_why": {
+        "language mismatch": 13
+      },
+      "pct_rows_unsupported_numbers_before": 13.3,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 23.5,
+      "pct_sentences_unsupported_after": 3.8,
+      "pct_language_match_before": 56.7,
+      "answer_words_median_before": 184,
+      "answer_words_median_after": 135
+    },
+    "C3_r2": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "C",
+        "score_before": 6.0,
+        "score_after": 6.2,
+        "percentile_after": 8.4,
+        "improvement_percent": 3.3
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 1,
+      "repaired": 16,
+      "dropped": 13,
+      "pct_dropped": 43.3,
+      "dropped_why": {
+        "language mismatch": 13
+      },
+      "pct_rows_unsupported_numbers_before": 20.0,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 21.6,
+      "pct_sentences_unsupported_after": 5.6,
+      "pct_language_match_before": 56.7,
+      "answer_words_median_before": 193,
+      "answer_words_median_after": 154
+    },
+    "C4_r1": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "C",
+        "score_before": 6.0,
+        "score_after": 6.2,
+        "percentile_after": 8.4,
+        "improvement_percent": 3.3
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 1,
+      "repaired": 16,
+      "dropped": 13,
+      "pct_dropped": 43.3,
+      "dropped_why": {
+        "language mismatch": 13
+      },
+      "pct_rows_unsupported_numbers_before": 20.0,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 22.6,
+      "pct_sentences_unsupported_after": 4.9,
+      "pct_language_match_before": 56.7,
+      "answer_words_median_before": 196,
+      "answer_words_median_after": 156
+    },
+    "C4_r2": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "C",
+        "score_before": 6.0,
+        "score_after": 6.2,
+        "percentile_after": 8.4,
+        "improvement_percent": 3.3
+      },
+      "prompt_words_median": 10,
+      "prompt_words_max": 21,
+      "rows": 30,
+      "kept_unchanged": 1,
+      "repaired": 16,
+      "dropped": 13,
+      "pct_dropped": 43.3,
+      "dropped_why": {
+        "language mismatch": 13
+      },
+      "pct_rows_unsupported_numbers_before": 13.3,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 19.8,
+      "pct_sentences_unsupported_after": 2.4,
+      "pct_language_match_before": 56.7,
+      "answer_words_median_before": 177,
+      "answer_words_median_after": 149
+    },
+    "C5_r1": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "B",
+        "score_before": 6.0,
+        "score_after": 7.1,
+        "percentile_after": 15.6,
+        "improvement_percent": 18.3
+      },
+      "prompt_words_median": 504,
+      "prompt_words_max": 1266,
+      "rows": 30,
+      "kept_unchanged": 4,
+      "repaired": 14,
+      "dropped": 12,
+      "pct_dropped": 40.0,
+      "dropped_why": {
+        "language mismatch": 12
+      },
+      "pct_rows_unsupported_numbers_before": 13.3,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 12.0,
+      "pct_sentences_unsupported_after": 2.5,
+      "pct_language_match_before": 60.0,
+      "answer_words_median_before": 310,
+      "answer_words_median_after": 252
+    },
+    "C5_r2": {
+      "adaption": {
+        "grade_before": "C",
+        "grade_after": "B",
+        "score_before": 6.0,
+        "score_after": 7.7,
+        "percentile_after": 16.7,
+        "improvement_percent": 28.3
+      },
+      "prompt_words_median": 464,
+      "prompt_words_max": 1203,
+      "rows": 30,
+      "kept_unchanged": 4,
+      "repaired": 14,
+      "dropped": 12,
+      "pct_dropped": 40.0,
+      "dropped_why": {
+        "language mismatch": 12
+      },
+      "pct_rows_unsupported_numbers_before": 13.3,
+      "pct_rows_unsupported_numbers_after": 0.0,
+      "pct_sentences_unsupported_before": 13.1,
+      "pct_sentences_unsupported_after": 3.1,
+      "pct_language_match_before": 60.0,
+      "answer_words_median_before": 293,
+      "answer_words_median_after": 255
+    }
+  },
+  "per_config": {
+    "C1": {
+      "gains": [
+        18.3,
+        18.3
+      ],
+      "mean_gain": 18.3,
+      "scores": [
+        "6.0->7.1 B",
+        "6.0->7.1 B"
+      ],
+      "mean_drop_pct": 16.7,
+      "prompt_words_median": 10,
+      "unsupported_sentences_after": [
+        2.0,
+        1.2
+      ]
+    },
+    "C2": {
+      "gains": [
+        13.3,
+        10.0
+      ],
+      "mean_gain": 11.7,
+      "scores": [
+        "6.0->6.8 C",
+        "6.0->6.6 C"
+      ],
+      "mean_drop_pct": 18.4,
+      "prompt_words_median": 10,
+      "unsupported_sentences_after": [
+        0.0,
+        0.0
+      ]
+    },
+    "C3": {
+      "gains": [
+        5.0,
+        3.3
+      ],
+      "mean_gain": 4.2,
+      "scores": [
+        "6.0->6.3 C",
+        "6.0->6.2 C"
+      ],
+      "mean_drop_pct": 43.3,
+      "prompt_words_median": 10,
+      "unsupported_sentences_after": [
+        3.8,
+        5.6
+      ]
+    },
+    "C4": {
+      "gains": [
+        3.3,
+        3.3
+      ],
+      "mean_gain": 3.3,
+      "scores": [
+        "6.0->6.2 C",
+        "6.0->6.2 C"
+      ],
+      "mean_drop_pct": 43.3,
+      "prompt_words_median": 10,
+      "unsupported_sentences_after": [
+        4.9,
+        2.4
+      ]
+    },
+    "C5": {
+      "gains": [
+        18.3,
+        28.3
+      ],
+      "mean_gain": 23.3,
+      "scores": [
+        "6.0->7.1 B",
+        "6.0->7.7 B"
+      ],
+      "mean_drop_pct": 40.0,
+      "prompt_words_median": 504,
+      "unsupported_sentences_after": [
+        2.5,
+        3.1
+      ]
+    }
+  },
+  "rule": "METHOD.md Phase 1b choice rule",
+  "winner": "C1"
+}

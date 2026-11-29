@@ -1,0 +1,119 @@
+[wait] 0 min: {'running': 10}
+[wait] 3 min: {'succeeded': 1, 'running': 9}
+[wait] 4 min: {'succeeded': 2, 'running': 8}
+[wait] 5 min: {'succeeded': 2, 'running': 8}
+[wait] 5 min: {'succeeded': 3, 'running': 7}
+[wait] 6 min: {'succeeded': 4, 'running': 6}
+[wait] 7 min: {'succeeded': 5, 'running': 5}
+[wait] 7 min: {'succeeded': 6, 'running': 4}
+[wait] 8 min: {'succeeded': 8, 'running': 2}
+[wait] 9 min: {'succeeded': 9, 'running': 1}
+[wait] 9 min: {'succeeded': 10}
+[sweep gate C1_r1] 30/30 done, keep 25, drop 5
+C1_r1 {"grade_before": "C", "grade_after": "B", "score_before": 6.0, "score_after": 7.1, "percentile_after": 10.8, "improvement_percent": 18.3} drop 16.7 prompt 10
+[sweep gate C1_r2] 30/30 done, keep 25, drop 5
+C1_r2 {"grade_before": "C", "grade_after": "B", "score_before": 6.0, "score_after": 7.1, "percentile_after": 10.8, "improvement_percent": 18.3} drop 16.7 prompt 10
+[sweep gate C2_r1] 30/30 done, keep 25, drop 5
+C2_r1 {"grade_before": "C", "grade_after": "C", "score_before": 6.0, "score_after": 6.8, "percentile_after": 8.4, "improvement_percent": 13.3} drop 16.7 prompt 10
+[sweep gate C2_r2] 30/30 done, keep 24, drop 6
+C2_r2 {"grade_before": "C", "grade_after": "C", "score_before": 6.0, "score_after": 6.6, "percentile_after": 8.4, "improvement_percent": 10.0} drop 20.0 prompt 10
+[sweep gate C3_r1] 30/30 done, keep 17, drop 13
+C3_r1 {"grade_before": "C", "grade_after": "C", "score_before": 6.0, "score_after": 6.3, "percentile_after": 8.4, "improvement_percent": 5.0} drop 43.3 prompt 10
+[sweep gate C3_r2] 30/30 done, keep 17, drop 13
+C3_r2 {"grade_before": "C", "grade_after": "C", "score_before": 6.0, "score_after": 6.2, "percentile_after": 8.4, "improvement_percent": 3.3} drop 43.3 prompt 10
+[sweep gate C4_r1] 30/30 done, keep 17, drop 13
+C4_r1 {"grade_before": "C", "grade_after": "C", "score_before": 6.0, "score_after": 6.2, "percentile_after": 8.4, "improvement_percent": 3.3} drop 43.3 prompt 10
+[sweep gate C4_r2] 30/30 done, keep 17, drop 13
+C4_r2 {"grade_before": "C", "grade_after": "C", "score_before": 6.0, "score_after": 6.2, "percentile_after": 8.4, "improvement_percent": 3.3} drop 43.3 prompt 10
+[sweep gate C5_r1] 30/30 done, keep 18, drop 12
+C5_r1 {"grade_before": "C", "grade_after": "B", "score_before": 6.0, "score_after": 7.1, "percentile_after": 15.6, "improvement_percent": 18.3} drop 40.0 prompt 504
+[sweep gate C5_r2] 30/30 done, keep 18, drop 12
+C5_r2 {"grade_before": "C", "grade_after": "B", "score_before": 6.0, "score_after": 7.7, "percentile_after": 16.7, "improvement_percent": 28.3} drop 40.0 prompt 464
+{
+ "C1": {
+  "gains": [
+   18.3,
+   18.3
+  ],
+  "mean_gain": 18.3,
+  "scores": [
+   "6.0->7.1 B",
+   "6.0->7.1 B"
+  ],
+  "mean_drop_pct": 16.7,
+  "prompt_words_median": 10,
+  "unsupported_sentences_after": [
+   2.0,
+   1.2
+  ]
+ },
+ "C2": {
+  "gains": [
+   13.3,
+   10.0
+  ],
+  "mean_gain": 11.7,
+  "scores": [
+   "6.0->6.8 C",
+   "6.0->6.6 C"
+  ],
+  "mean_drop_pct": 18.4,
+  "prompt_words_median": 10,
+  "unsupported_sentences_after": [
+   0.0,
+   0.0
+  ]
+ },
+ "C3": {
+  "gains": [
+   5.0,
+   3.3
+  ],
+  "mean_gain": 4.2,
+  "scores": [
+   "6.0->6.3 C",
+   "6.0->6.2 C"
+  ],
+  "mean_drop_pct": 43.3,
+  "prompt_words_median": 10,
+  "unsupported_sentences_after": [
+   3.8,
+   5.6
+  ]
+ },
+ "C4": {
+  "gains": [
+   3.3,
+   3.3
+  ],
+  "mean_gain": 3.3,
+  "scores": [
+   "6.0->6.2 C",
+   "6.0->6.2 C"
+  ],
+  "mean_drop_pct": 43.3,
+  "prompt_words_median": 10,
+  "unsupported_sentences_after": [
+   4.9,
+   2.4
+  ]
+ },
+ "C5": {
+  "gains": [
+   18.3,
+   28.3
+  ],
+  "mean_gain": 23.3,
+  "scores": [
+   "6.0->7.1 B",
+   "6.0->7.7 B"
+  ],
+  "mean_drop_pct": 40.0,
+  "prompt_words_median": 504,
+  "unsupported_sentences_after": [
+   2.5,
+   3.1
+  ]
+ }
+} 
+WINNER C1
