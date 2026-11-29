@@ -24,6 +24,8 @@ Writes results/eval_before_after.json, results/eval_items.jsonl, results/eval_ch
 from __future__ import annotations
 
 import argparse
+import os
+import sys
 import json
 import random
 import re
@@ -174,8 +176,11 @@ def run_condition(c: Adaption, name: str, kb, items: list[dict]) -> list[dict]:
                 "answer_lang": detect_lang(ans),
                 "language_match": int(detect_lang(ans) == detect_lang(it["question"])),
                 "has_link": bool(re.search(r"https?://|\.gov\.in|\.nic\.in", ans)), "judge": j}
-    with ThreadPoolExecutor(8) as ex:
-        return list(ex.map(one, items))
+    from jobs import run_rows  # progress every 50, checkpoint, 8-16 workers
+    tag = os.environ.get("EVAL_CKPT_TAG", "")
+    return run_rows(f"eval {name}", items, key=lambda it: it["id"], fn=one,
+                    ckpt=ROOT / "results" / "checkpoints" / f"eval_{name}{tag}.jsonl",
+                    kept=lambda r: "error" not in r["judge"])
 
 
 def score(r: dict) -> float | None:
@@ -258,6 +263,8 @@ def main() -> None:
                     "run2=data/improved_run2.jsonl,final=data/final.jsonl",
                     help="comma list: none, seed, or name=path to an Adaption export / gated file")
     ap.add_argument("--tag", default="", help="suffix for output files")
+    ap.add_argument("--stored", default="", help="items file with stored conditions to compare against, "
+                    "e.g. results/eval_items_test_v2.jsonl:seed,final (those conditions are not re-run)")
     ap.add_argument("--test", default="data/test.jsonl", help="question set (dev: test.jsonl; final: test_v2.jsonl)")
     args = ap.parse_args()
     items = [json.loads(l) for l in (ROOT / args.test).open()][: args.limit]
@@ -283,6 +290,14 @@ def main() -> None:
     for cnd in conds:
         rows[cnd] = run_condition(c, cnd, kbs[cnd], items)
         print(cnd, json.dumps(summarise(rows[cnd])))
+    if args.stored:
+        spath, _, names = args.stored.partition(":")
+        stored = [json.loads(l) for l in (ROOT / spath).open()]
+        want_ids = {it["id"] for it in items}
+        for nm in names.split(","):
+            rows[nm] = [r for r in stored if r["condition"] == nm and r["id"] in want_ids]
+            files[nm] = f"stored: {spath}"
+        conds = names.split(",") + conds
     summary = {cnd: summarise(rows[cnd]) for cnd in conds}
     by_kind = {cnd: {k: summarise([r for r in rows[cnd] if r["kind"] == k])
                      for k in sorted({r["kind"] for r in rows[cnd]})} for cnd in conds}
@@ -290,6 +305,9 @@ def main() -> None:
     if "combined" in conds:  # pre-registered comparisons (METHOD.md)
         pairs = [("seed", "combined"), ("run1", "final"), ("final_numgate", "final"),
                  ("final", "combined"), ("seed", "final"), ("none", "seed")]
+    elif args.stored:
+        new = [x for x in conds if x not in args.stored.partition(":")[2].split(",")]
+        pairs = [(a, b) for b in new for a in args.stored.partition(":")[2].split(",")]
     else:
         pairs = [("none", "seed")] + [("seed", x) for x in conds if x not in ("none", "seed")]
     for a, b in pairs:
@@ -301,7 +319,7 @@ def main() -> None:
                                                   else r["judge"]["hallucination"])}
     out = {"answer_model": ANSWER_MODEL, "judge_model": JUDGE_MODEL, "retriever":
            f"TF-IDF char 2-4 grams, top {TOP_K}", "test_questions": len(items),
-           "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None},
+           "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None}, "kb_files": files,
            "summary": summary, "by_kind": by_kind, "comparisons": comparisons}
     res = ROOT / "results"
     suffix = args.tag + ("" if args.limit is None else "_smoke")
