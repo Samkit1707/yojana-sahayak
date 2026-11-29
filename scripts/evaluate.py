@@ -123,6 +123,29 @@ def chat(c: Adaption, model: str, messages: list[dict], **kw) -> str:
     return ""
 
 
+LOCAL = os.environ.get("ANSWER_BACKEND", "")  # "llama:http://127.0.0.1:8080" = local llama-server (Phase 2)
+
+
+def local_chat(messages: list[dict], max_tokens: int) -> str:
+    """Same messages, greedy decoding, via a local llama-server (OpenAI-compatible endpoint)."""
+    import httpx
+    url = LOCAL.split(":", 1)[1].rstrip("/") + "/v1/chat/completions"
+    for attempt in range(3):
+        try:
+            r = httpx.post(url, json={"messages": messages, "temperature": 0, "top_k": 1, "seed": 7,
+                                      "max_tokens": max_tokens}, timeout=1800)
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"]["content"] or ""
+        except Exception as e:
+            if attempt == 2:
+                return f"<<error: {type(e).__name__}>>"
+    return ""
+
+
+def answer_chat(c: Adaption, msgs: list[dict]) -> str:
+    return local_chat(msgs, 400) if LOCAL else chat(c, ANSWER_MODEL, msgs, max_tokens=400)
+
+
 def answer(c: Adaption, kb: KnowledgeBase | None, q: str) -> tuple[str, list[str]]:
     lang = detect_lang(q)
     hi = lang == "hi"
@@ -141,12 +164,12 @@ def answer(c: Adaption, kb: KnowledgeBase | None, q: str) -> tuple[str, list[str
     else:
         user = f"{'सवाल' if hi else 'Question'}: {q}\n\n{LANG_LINE[lang]}"
     msgs.append({"role": "user", "content": user})
-    out = chat(c, ANSWER_MODEL, msgs, max_tokens=400)
+    out = answer_chat(c, msgs)
     if detect_lang(out) != lang:  # one retry with a stricter instruction
         msgs.append({"role": "assistant", "content": out})
         msgs.append({"role": "user", "content": ("Rewrite your answer in English only."
                                                   if lang == "en" else "अपना जवाब सिर्फ़ हिंदी में दोबारा लिखें।")})
-        out = chat(c, ANSWER_MODEL, msgs, max_tokens=400)
+        out = answer_chat(c, msgs)
     return out, [h["id"] for h in hits]
 
 
@@ -317,7 +340,8 @@ def main() -> None:
                 "judge_score": paired_bootstrap(rows[a], rows[b], score),
                 "hallucination": paired_bootstrap(rows[a], rows[b], lambda r: None if "error" in r["judge"]
                                                   else r["judge"]["hallucination"])}
-    out = {"answer_model": ANSWER_MODEL, "judge_model": JUDGE_MODEL, "retriever":
+    out = {"answer_model": os.environ.get("ANSWER_LABEL", ANSWER_MODEL) if LOCAL else ANSWER_MODEL,
+           "answer_backend": LOCAL or "adaption chat", "judge_model": JUDGE_MODEL, "retriever":
            f"TF-IDF char 2-4 grams, top {TOP_K}", "test_questions": len(items),
            "kb_rows": {k: len(v.rows) for k, v in kbs.items() if v is not None}, "kb_files": files,
            "summary": summary, "by_kind": by_kind, "comparisons": comparisons}

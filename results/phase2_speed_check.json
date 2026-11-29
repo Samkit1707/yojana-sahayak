@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-29",
+  "purpose": "Phase 2 local serving speed check (owner: 2 DEV questions, not test_v2)",
+  "questions": "data/test.jsonl, first 2",
+  "route": "llama.cpp b12427 macOS x64 prebuilt (sha256 24bd8995...db2a), llama-server, Q8_0 from google/gemma-3-4b-it via convert_hf_to_gguf.py (torch 2.2.2, numpy 1.26), -t 6, -c 4096, -np 1, greedy",
+  "chat_template": "official Gemma 3 template from google/gemma-3-4b-it chat_template.json (--jinja --chat-template-file), used for all three models; gemma-3-4b-pt ships no template",
+  "hardware": "Intel i7-9750H, 16 GB RAM, CPU only",
+  "prompt_tokens_per_s": 34.2,
+  "gen_tokens_per_s": 6.3,
+  "seconds_per_answer": "about 22 at ~100 tokens; up to ~70 at the 400-token cap",
+  "estimate_test_v2_per_model_min": "25-70",
+  "bug_found": "first try used --chat-template gemma, which this build reads as a literal template: prompt became the word 'gemma' (3 tokens). Fixed before any test_v2 use."
+}
