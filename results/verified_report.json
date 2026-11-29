@@ -45,7 +45,8 @@
   ],
   "format_fixes": {
     "empty_markers_removed": 26,
-    "relabelled_hinglish": 2
+    "relabelled_hinglish": 2,
+    "renumbered": 3
   },
   "format_fix_ids": {
     "empty_markers_removed": [
@@ -79,6 +80,11 @@
     "relabelled_hinglish": [
       "f:svanidhi-08",
       "f:ujjwala-12"
+    ],
+    "renumbered": [
+      "f:svanidhi-01",
+      "f:exp-svanidhi-710030",
+      "f:soil_health-01"
     ]
   },
   "schemes_with_documents_rows": 10,
@@ -102,12 +108,8 @@
   "pct_answers_60_110_words": 66.4,
   "pct_answers_end_with_official_url": 100.0,
   "pct_language_match": 100.0,
-  "pct_rows_unsupported_numbers": 0.2,
-  "rows_unsupported_numbers": [
-    "f:svanidhi-01",
-    "f:exp-svanidhi-710030",
-    "f:soil_health-01"
-  ],
+  "pct_rows_unsupported_numbers": 0.0,
+  "rows_unsupported_numbers": [],
   "split": {
     "train": 1295,
     "validation": 138

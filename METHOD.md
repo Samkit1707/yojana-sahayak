@@ -355,3 +355,9 @@ Replaces the P1-5 assembly. `data/seed.jsonl` stays unchanged as the "before" se
   fact type is that of its seed row.
 * Target: < 2% duplicate questions by exact question. If a pool runs out, T shrinks (never
   below 1,200 without saying so). Validation split as before (grouped 10%, `random.Random(0)`).
+
+P1-9. **Renumbering 3 FINAL rows** (owner, 2026-11-29; formatting only, decided after the P1-8 report).
+In `f:svanidhi-01`, `f:exp-svanidhi-710030` and `f:soil_health-01` a numbered list starts at
+2 or 3 after a heading (the claim gate had removed the first items). Their list markers are
+renumbered 1, 2, … in order. No words change. The C1 full run uses the renumbered rows.
+Accepted by the owner: 1,433 rows at the mix reported in P1-8.

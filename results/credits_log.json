@@ -40,6 +40,12 @@
       "source": "dashboard, read by the user",
       "balance_credits": 955.747,
       "context": "after the full Phase 1 gate; Phase 1b cap of 40 credits counts from here (floor for Phase 1b: 915.747)"
+    },
+    {
+      "when": "2026-11-29",
+      "source": "dashboard, read by the user",
+      "balance_credits": 944.242,
+      "context": "after the Phase 1b sweep (10 pilots + gating chat calls, ~11.5 credits); before the C1 full run"
     }
   ],
   "limits": {

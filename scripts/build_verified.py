@@ -204,6 +204,15 @@ def fix_format(text: str) -> str:
     return text
 
 
+RENUMBER = {"f:svanidhi-01", "f:exp-svanidhi-710030", "f:soil_health-01"}  # P1-9
+
+
+def renumber(text: str) -> str:
+    """P1-9: renumber list markers 1, 2, ... in order (formatting only)."""
+    it = iter(range(1, 100))
+    return re.sub(r"(?<!\S)\d{1,2}\.(?=\s)", lambda m: f"{next(it)}.", text)
+
+
 def cmd_assemble() -> None:
     seed = [json.loads(l) for l in (ROOT / "data" / "seed.jsonl").open()]
     seed_by_id = {r["id"]: r for r in seed}
@@ -218,6 +227,9 @@ def cmd_assemble() -> None:
         if new != r["response"]:
             fixes["empty_markers_removed"].append(r["id"])
             r["response"] = new
+        if r["id"] in RENUMBER:
+            fixes.setdefault("renumbered", []).append(r["id"])
+            r["response"] = renumber(r["response"])
         if r["lang"] == "en" and lang3(r["response"]) == "hinglish":
             fixes["relabelled_hinglish"].append(r["id"])
             r["lang"] = "hinglish"
