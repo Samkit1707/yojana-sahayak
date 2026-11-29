@@ -21,7 +21,7 @@ run() {  # run <label> <model> <template> [lora]   (KBS / STORED env: retrieval 
   echo "== $LABEL start $(date '+%H:%M')"
   serve "$2" "$3" "${4:-}"
   (cd $REPO && ANSWER_BACKEND=llama:http://127.0.0.1:8080 ANSWER_LABEL=$LABEL EVAL_CKPT_TAG=_phase2_$LABEL \
-     JOBS_WORKERS=8 uv run python scripts/evaluate.py --kbs ${KBS:-none} ${STORED:+--stored $STORED} --test data/test_v2.jsonl --tag _phase2_$LABEL)
+     JOBS_WORKERS=8 uv run python scripts/evaluate.py --kbs ${KBS:-none} ${STORED:+--stored} ${STORED:-} --test data/test_v2.jsonl --tag _phase2_$LABEL)
   echo "== $LABEL done $(date '+%H:%M')"
 }
 
