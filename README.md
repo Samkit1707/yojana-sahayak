@@ -268,7 +268,7 @@ prompt, judge and metrics as 6a. All three models were run the same way on this 
 at runtime. Each model is prompted in its own format: the downloaded adapter was trained with
 a Llama-2 style `[INST]` template, so the fine-tune and PT use that one and IT uses Gemma's
 own (recorded in METHOD.md before any test_v2 run). Failed judge calls were retried once per
-the pre-written rule; one fine-tune answer is still unjudged. Numbers from
+the pre-written rule; one fine-tune answer is still unjudged (the per-run `eval_before_after_phase2_*.json` files predate the retries). Numbers from
 `results/phase2_eval.json` and `results/phase2_url_check.json`.
 
 | test_v2, no retrieval | Base IT (`gemma-3-4b-it`) | **Fine-tune** (PT + LoRA) | Base PT (floor) |
