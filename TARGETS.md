@@ -19,13 +19,13 @@ Set by the owner on 2026-11-29. Progress is reported against them after each pha
 | Q5 | Duplicates | < 2% | | 0.0% (exact question) – met | |
 | Q6 | leak_check | 0 | 0 (after dev decontamination) | 0 (final_verified, final_v2) – met | |
 | A1 | Adaption quality score | ≥ 6.5, gain ≥ +20%, no grade D | run 1 5.0 → 6.0 (+20%, C); pass 2 grade D | 7.0, +16.7%, grade B – score and grade met, gain ≥ +20% missed | |
-| T1 | test_v2 hallucination | ≤ 15% | best 18.3% (FINAL) | 23.3% (FINAL v2) – missed | |
+| T1 | test_v2 hallucination | ≤ 15% | best 18.3% (FINAL) | 23.3% (FINAL v2) – missed | fine-tune 35.6% without retrieval, 23.3% with FINAL v2 retrieval – missed |
 | T2 | test_v2 key facts | ≥ 70% | seed 71.9%, FINAL 60.9% | 76.0% (FINAL v2) – met | |
 | T3 | Colloquial key facts | ≥ 80% | dev: FINAL 85.1% (not held out) | 72.0% on 14 colloquial test_v2 Qs (FINAL v2) – missed | |
 | T4 | Judge overall | ≥ 0.75 | seed 0.73 | 0.80 (FINAL v2) – met | |
-| F1 | AutoScientist win rate | ≥ 60% | – | – | |
-| F2 | Fine-tuned, no retrieval, key facts | ≥ 65% | base model, no retrieval: 52.5% | – | |
-| C1 | Credits used | < 150 in total | ~17 (+1 Phase 1 pilot) | see results/credits_log.json (dashboard readings) | |
+| F1 | AutoScientist win rate | ≥ 60% | – | – | 0.793 (iteration 1: 0.511; `results/autoscientist_final.json`) – met |
+| F2 | Fine-tuned, no retrieval, key facts | ≥ 65% | base model, no retrieval: 52.5% | – | 65.3% on test_v2 (base IT 45.4%, base PT 26.4%; `results/phase2_eval.json`) – met, just |
+| C1 | Credits used | < 150 in total | ~17 (+1 Phase 1 pilot) | see results/credits_log.json (dashboard readings) | 78.3 in total (dashboard 1,000 → 921.682; AutoScientist 0) – met |
 
 ## Known risks, stated in advance
 

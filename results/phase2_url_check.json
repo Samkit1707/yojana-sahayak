@@ -1,0 +1,130 @@
+{
+  "eval_items_phase2_ft.jsonl:none": {
+    "answers": 60,
+    "with_url": 60,
+    "all_urls_official": 57,
+    "some_url_not_official": 3,
+    "pct_with_url_not_official": 5.0,
+    "top_non_official_hosts": [
+      [
+        "pmjay.gov.in",
+        1
+      ],
+      [
+        "aajeevika.gov.in",
+        1
+      ],
+      [
+        "wcd.gov.in",
+        1
+      ]
+    ]
+  },
+  "eval_items_phase2_it.jsonl:none": {
+    "answers": 60,
+    "with_url": 59,
+    "all_urls_official": 6,
+    "some_url_not_official": 53,
+    "pct_with_url_not_official": 89.8,
+    "top_non_official_hosts": [
+      [
+        "ayushmanbharat.gov.in",
+        2
+      ],
+      [
+        "pension.gov.in",
+        2
+      ],
+      [
+        "pmbhi.gov.in",
+        1
+      ],
+      [
+        "ujwalawebsite.com",
+        1
+      ],
+      [
+        "ppfmsys.gov.in",
+        1
+      ],
+      [
+        "sikkankanya.in",
+        1
+      ],
+      [
+        "p3y.nic.in",
+        1
+      ],
+      [
+        "poshy.gov.in",
+        1
+      ]
+    ]
+  },
+  "eval_items_phase2_pt.jsonl:none": {
+    "answers": 60,
+    "with_url": 11,
+    "all_urls_official": 1,
+    "some_url_not_official": 10,
+    "pct_with_url_not_official": 90.9,
+    "top_non_official_hosts": [
+      [
+        "pib.gov.in",
+        3
+      ],
+      [
+        "pmsym.gov.in",
+        1
+      ],
+      [
+        "soilhealthcard.com",
+        1
+      ],
+      [
+        "quocale.com",
+        1
+      ],
+      [
+        "svanidhi.onlinesbi.com",
+        1
+      ],
+      [
+        "pmkvyofficial.in",
+        1
+      ],
+      [
+        "kisancreditcard.com",
+        1
+      ],
+      [
+        "mohfw.gov.in",
+        1
+      ]
+    ]
+  },
+  "eval_items_phase2_ft_rag.jsonl:final_v2": {
+    "answers": 60,
+    "with_url": 60,
+    "all_urls_official": 60,
+    "some_url_not_official": 0,
+    "pct_with_url_not_official": 0.0,
+    "top_non_official_hosts": []
+  },
+  "eval_items_phase2_ft_rag.jsonl:ft_final_v2": {
+    "answers": 60,
+    "with_url": 59,
+    "all_urls_official": 57,
+    "some_url_not_official": 2,
+    "pct_with_url_not_official": 3.4,
+    "top_non_official_hosts": [
+      [
+        "pminternship.mca.gov",
+        1
+      ],
+      [
+        "pmvishwakarma.gov.in",
+        1
+      ]
+    ]
+  }
+}

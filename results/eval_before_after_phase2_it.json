@@ -1,0 +1,86 @@
+{
+  "answer_model": "it",
+  "answer_backend": "llama:http://127.0.0.1:8080",
+  "judge_model": "deepseek-v4-flash",
+  "retriever": "TF-IDF char 2-4 grams, top 3",
+  "test_questions": 60,
+  "kb_rows": {},
+  "kb_files": {},
+  "summary": {
+    "none": {
+      "n": 60,
+      "judged": 53,
+      "fact_match": 0.4542,
+      "all_facts_found": 0.1167,
+      "judge_correct_0_2": 0.7736,
+      "judge_complete_0_2": 1.5283,
+      "judge_useful_0_2": 1.1509,
+      "judge_simple_0_2": 1.9811,
+      "language_match": 1,
+      "hallucination_rate": 0.8302,
+      "has_source_link": 0.9833,
+      "overall_0_1": 0.6792
+    }
+  },
+  "by_kind": {
+    "none": {
+      "colloquial": {
+        "n": 14,
+        "judged": 12,
+        "fact_match": 0.3095,
+        "all_facts_found": 0.0,
+        "judge_correct_0_2": 0.5833,
+        "judge_complete_0_2": 1.3333,
+        "judge_useful_0_2": 1,
+        "judge_simple_0_2": 1.9167,
+        "language_match": 1,
+        "hallucination_rate": 0.75,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.6042
+      },
+      "compare": {
+        "n": 14,
+        "judged": 13,
+        "fact_match": 0.4595,
+        "all_facts_found": 0.0714,
+        "judge_correct_0_2": 0.8462,
+        "judge_complete_0_2": 1.4615,
+        "judge_useful_0_2": 1.1538,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.7692,
+        "has_source_link": 0.9286,
+        "overall_0_1": 0.6827
+      },
+      "multi": {
+        "n": 19,
+        "judged": 16,
+        "fact_match": 0.6175,
+        "all_facts_found": 0.3158,
+        "judge_correct_0_2": 0.9375,
+        "judge_complete_0_2": 1.75,
+        "judge_useful_0_2": 1.3125,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.875,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.75
+      },
+      "scenario": {
+        "n": 13,
+        "judged": 12,
+        "fact_match": 0.3654,
+        "all_facts_found": 0.0,
+        "judge_correct_0_2": 0.6667,
+        "judge_complete_0_2": 1.5,
+        "judge_useful_0_2": 1.0833,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.9167,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.6562
+      }
+    }
+  },
+  "comparisons": {}
+}

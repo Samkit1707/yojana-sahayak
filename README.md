@@ -45,9 +45,9 @@ the test set):
 * **Shorter answers and per-fact chunking for retrieval:** split each gated answer into
   one-fact chunks, so retrieval sees seed-sized units while answers keep Adaption's
   fuller wording. To be judged on a new held-out set, not test_v2.
-* **Fine-tune with AutoScientist once there are ≥1,000 verified rows**, so the model
-  itself learns the simple-Hindi, source-cited style instead of relying only on
-  retrieval.
+* **Fine-tune with AutoScientist** (done, section 6d: win rate 0.793; without retrieval it
+  beats the base instruction model on key facts and hallucination, but it overfits). Next:
+  fewer epochs, and training prompts that include retrieved rows, judged on a new held-out set.
 
 The full, unedited results follow: every condition, every measure, and the negative
 results (sections 4–8).
@@ -245,6 +245,78 @@ judge), not re-run. FINAL v2 is the first knowledge base to beat the seed on the
 three, but the intervals are wide. Targets (`TARGETS.md`): key facts ≥ 70% met, judge ≥ 0.75
 met, hallucination ≤ 15% **missed**.
 
+### 6d. Phase 2: fine-tuning Gemma 3 4B with AutoScientist
+
+**AutoScientist win rate 0.793** (target 0.7; iteration 1: 0.511), the platform's own
+measure (`results/autoscientist_final.json`). TARGETS F1 (≥ 60%) met.
+
+Pre-registered in [`METHOD.md`](METHOD.md) (Phase 2) before launch. Base model
+`google/gemma-3-4b-pt`, trained on the **1,295-row train split of the verified dataset only**
+(validation and test never uploaded), uploaded raw, **augmentation 0 same-domain / 0 general**,
+at most 2 iterations, no hyperparameter overrides. Run `e869f5f3` took 35 minutes and cost
+**0 credits** (dashboard 921.691 before, 921.682 after; the 0.009 is judge calls). The
+platform's best iteration: LoRA r 32 / α 64 on all 7 projections, 5 epochs, lr 1e-4, cosine.
+
+**It overfits.** Training loss fell from 2.0 to **0.42**, while the platform's held-out eval
+loss ended at **1.15** (`trainer_state.json` in the downloaded artifact). Five epochs on
+1,295 rows is a lot; the model has learned the answer style and many of the facts by heart,
+and it states wrong ones just as confidently (below).
+
+**Evaluation.** test_v2 (60 questions, its fourth and last use), **no retrieval**, same answer
+prompt, judge and metrics as 6a. All three models were run the same way on this laptop's CPU
+(llama.cpp b12427, Q8_0, greedy, seed 7); the fine-tune is the PT model with the LoRA applied
+at runtime. Each model is prompted in its own format: the downloaded adapter was trained with
+a Llama-2 style `[INST]` template, so the fine-tune and PT use that one and IT uses Gemma's
+own (recorded in METHOD.md before any test_v2 run). Failed judge calls were retried once per
+the pre-written rule; one fine-tune answer is still unjudged. Numbers from
+`results/phase2_eval.json` and `results/phase2_url_check.json`.
+
+| test_v2, no retrieval | Base IT (`gemma-3-4b-it`) | **Fine-tune** (PT + LoRA) | Base PT (floor) |
+|---|---|---|---|
+| **Key facts found** | 45.4% | **65.3%** | 26.4% |
+| All key facts found | 11.7% | **26.7%** | 8.3% |
+| Overall judge score (0–1) | 0.67 | **0.73** | 0.31 |
+| Hallucination rate | 85.0% | 35.6% | 25.0% |
+| Language match | 100% | 100% | 95.0% |
+| Gives a URL / URL is the scheme's official site | 98.3% / 6 of 59 | 100% / **57 of 60** | 18.3% / 1 of 11 |
+
+| Fine-tune, paired difference (95% CI) | Key facts | All key facts | Judge score | Hallucination |
+|---|---|---|---|---|
+| vs base IT | **+19.8 pts [+11.8, +27.5]** | **+15.0 pts [+5.0, +26.7]** | +0.059 [−0.004, +0.121] | **−49.1 pts [−62.7, −33.9]** |
+| vs base PT | **+38.9 pts [+27.9, +49.0]** | **+18.3 pts [+5.0, +31.7]** | **+0.422 [+0.320, +0.519]** | +11.9 pts [−3.4, +27.1] |
+
+* **Against the instruction-tuned base (the fair rival), the fine-tune finds far more key
+  facts and hallucinates far less** (both significant). The judge-score gain is just short of
+  significant. TARGETS F2 (key facts without retrieval ≥ 65%) is met, by a hair (65.3%).
+* **Base PT is a floor, not a rival.** It has no instruction tuning, so it mostly continues the
+  prompt instead of answering; its low hallucination rate comes from saying little.
+* **Still 35.6% hallucination.** Without retrieval the fine-tune invents a wrong detail in
+  about a third of answers, so it must not be used without retrieval for real users.
+* **Hallucinated URLs.** The fine-tune learned the dataset's source line: 57 of 60 URLs are
+  the right scheme's official site. The other 3 are real government sites for **another**
+  scheme (e.g. pmjay.gov.in for the PMSBY accident cover), and on a dev question it gave
+  kcc.gov.in for PM-KISAN. The base IT model invents domains (`ayushmanbharat.gov.in`,
+  `ujwalawebsite.com`): only 6 of its 59 URLs are official. Hence the demo never shows a
+  model-written URL (section 9).
+
+**Extra condition: fine-tune + FINAL v2 retrieval** (added after the fine-tune-only results and
+before the IT/PT results, run once; **descriptive only**, because the 6c FINAL v2 answers come
+from a different, much larger model, gemma-4-26b-a4b-it via Adaption):
+
+| test_v2, retrieval top 3 from FINAL v2 | FINAL v2, gemma-4-26b (6c) | Fine-tune + FINAL v2 | Difference (95% CI) |
+|---|---|---|---|
+| Key facts found | **76.0%** | 59.0% | −17.0 pts [−25.9, −8.1] |
+| All key facts found | **41.7%** | 33.3% | −8.3 pts [−20.0, +3.3] |
+| Overall judge score (0–1) | **0.80** | 0.63 | −0.175 [−0.271, −0.081] |
+| Hallucination rate | 23.3% | 23.3% | 0 pts [−15.0, +15.0] |
+| URL is the scheme's official site | 60 of 60 | 57 of 59 | |
+
+Retrieval brings the fine-tune's hallucination rate down from 35.6% to 23.3%, but it also
+lowers key facts from 65.3% to 59.0%, mainly on Hindi questions (63.7% → 46.2%; English
+67.4% → 76.9%). Our reading, not tested: the model was trained on bare questions, so a long
+prompt with three retrieved rows is unlike anything it saw in training. The 4B fine-tune is
+well behind the 26B model with the same retrieval.
+
 ### 6b. Development set: used while designing the gates, not held out
 
 `data/test.jsonl`, 100 questions (99 multi-part). We used these results to design the
@@ -309,6 +381,15 @@ colloquial or misspelled questions, FINAL found 85.1% of key facts vs the seed's
 * **Stored baselines.** In the FINAL v2 comparison (6c) the seed and FINAL answers are the
   stored 28 Nov results, not re-generated; the answer model is deterministic at temperature 0
   but the API may have changed in between.
+* **The fine-tune overfits and still hallucinates.** Train loss 0.42 vs held-out eval loss
+  1.15; 35.6% hallucination on test_v2 without retrieval; 3 of 60 answers cite another
+  scheme's official site. It was trained on bare questions, and with retrieval its key-fact
+  recall drops (59.0% vs 65.3%). Phase 2 numbers come from local Q8_0 inference of the
+  downloaded adapter (applied to Google's PT weights; the platform trained on Together's copy
+  of the same model), not from Adaption-hosted inference.
+* **Model-written URLs are not trusted.** All models write plausible but wrong URLs at times
+  (the base IT model mostly invents them), so the demo always takes the link from the
+  retrieved row.
 * **Central schemes only**, 38 of them; no state schemes; text only, no voice.
 * Adaption run 1 sat at 0% progress for about 1.5 hours before completing. Status
   endpoints sometimes lagged the dataset record.
@@ -319,14 +400,17 @@ colloquial or misspelled questions, FINAL found 85.1% of key facts vs the seed's
 uv sync
 echo 'ADAPTION_API_KEY=...' > .env      # never committed
 uv run python app.py                    # http://127.0.0.1:7860
-KB=seed uv run python app.py            # or KB=combined
+KB=seed uv run python app.py            # or KB=final, KB=combined
 ```
 
 Hindi question in, a simple answer out with the official website and the exact
-Wikipedia revision. Default knowledge base: **`KB=final`**, the gated Adaption dataset
-(`data/final_claimgate.jsonl`), chosen because it had the lowest hallucination rate on
-the frozen test (18.3%). `KB=seed` gives the highest key-fact recall. Demo video:
-`docs/demo.mp4`.
+Wikipedia revision. Default knowledge base: **`KB=final_v2`** (`data/final_v2.jsonl`, 1,433
+verified rows), the best on test_v2 (section 6c: key facts 76.0%, judge 0.80). `KB=final`
+(older 378-row FINAL), `KB=seed` and `KB=combined` are also available.
+
+**Source links always come from the retrieved scheme rows, never from the model's text.** Any
+URL or "स्रोत:/Source:" line the model writes is removed before the answer is shown, because
+models write plausible but wrong URLs (section 6d). Demo video: `docs/demo.mp4`.
 
 ## 10. Reproduce
 
@@ -339,7 +423,14 @@ PYTHONPATH=scripts uv run python scripts/fact_gate.py data/improved_run1.jsonl d
 PYTHONPATH=scripts uv run python scripts/claim_gate.py
 PYTHONPATH=scripts uv run python scripts/evaluate.py --test data/test_v2.jsonl --tag _test_v2 \
   --kbs "none,seed,run1=data/improved_run1.jsonl,final_numgate=data/final.jsonl,final=data/final_claimgate.jsonl,combined=data/final_claimgate.jsonl"
+
+# Phase 2 (AutoScientist fine-tune; local llama.cpp evaluation, see METHOD.md "Serving record")
+uv run python scripts/phase2_autoscientist.py prepare     # then: recommend, launch --approved, status
+scripts/phase2_eval_local.sh ft it pt ft_rag              # needs ~/llm-local (Q8_0 GGUFs + LoRA GGUF)
+uv run python scripts/phase2_compare.py rejudge && uv run python scripts/phase2_compare.py report
+uv run python scripts/url_check.py results/eval_items_phase2_*.jsonl
 ```
+Backup route on a free Colab T4: `notebooks/phase2_eval_colab.ipynb`.
 
 | File | What |
 |---|---|
@@ -347,7 +438,10 @@ PYTHONPATH=scripts uv run python scripts/evaluate.py --test data/test_v2.jsonl -
 | `data/improved_run1.jsonl`, `_run2`, `_pass2` | raw Adaption exports |
 | `data/final.jsonl` | run 1 after number + language gates (392) |
 | `data/final_claimgate.jsonl` | **FINAL dataset**, after all gates (378) |
+| `data/final_verified.jsonl` / `data/final_v2.jsonl` | 1,433 verified rows / **FINAL v2** (C1 Adaption run + all gates) |
+| `data/upload/phase2_train.jsonl` | the 1,295-row train split uploaded to AutoScientist (made by `prepare`; not committed) |
 | `data/test.jsonl` / `data/test_v2.jsonl` | development set / fresh frozen test set |
+| `results/phase2_eval.json`, `results/phase2_url_check.json` | Phase 2 test_v2 results (after judge retries) |
 | `results/` | Adaption evaluations, audits, gate logs and reports, eval items and charts |
 
 ## Team

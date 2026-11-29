@@ -1,0 +1,366 @@
+{
+  "test": "data/test_v2.jsonl (60 questions)",
+  "route": "llama.cpp b12427 CPU, Q8_0, greedy, seed 7; see METHOD.md 'Serving record'",
+  "labels": {
+    "ft": "fine-tune (PT + LoRA), no retrieval",
+    "it": "gemma-3-4b-it, no retrieval",
+    "pt": "gemma-3-4b-pt, no retrieval",
+    "final_v2": "FINAL v2 retrieval, gemma-4-26b-a4b-it via Adaption (stored 6c result)",
+    "ft_final_v2": "fine-tune + FINAL v2 retrieval (top 3)"
+  },
+  "summary": {
+    "ft": {
+      "n": 60,
+      "judged": 59,
+      "fact_match": 0.6525,
+      "all_facts_found": 0.2667,
+      "judge_correct_0_2": 1.0169,
+      "judge_complete_0_2": 1.4068,
+      "judge_useful_0_2": 1.4746,
+      "judge_simple_0_2": 1.9322,
+      "language_match": 1,
+      "hallucination_rate": 0.3559,
+      "has_source_link": 1.0,
+      "overall_0_1": 0.7288
+    },
+    "it": {
+      "n": 60,
+      "judged": 60,
+      "fact_match": 0.4542,
+      "all_facts_found": 0.1167,
+      "judge_correct_0_2": 0.7167,
+      "judge_complete_0_2": 1.55,
+      "judge_useful_0_2": 1.1167,
+      "judge_simple_0_2": 1.9833,
+      "language_match": 1,
+      "hallucination_rate": 0.85,
+      "has_source_link": 0.9833,
+      "overall_0_1": 0.6708
+    },
+    "pt": {
+      "n": 60,
+      "judged": 60,
+      "fact_match": 0.2639,
+      "all_facts_found": 0.0833,
+      "judge_correct_0_2": 0.3833,
+      "judge_complete_0_2": 0.6833,
+      "judge_useful_0_2": 0.4667,
+      "judge_simple_0_2": 0.9167,
+      "language_match": 0.95,
+      "hallucination_rate": 0.25,
+      "has_source_link": 0.1833,
+      "overall_0_1": 0.3063
+    },
+    "final_v2": {
+      "n": 60,
+      "judged": 60,
+      "fact_match": 0.7603,
+      "all_facts_found": 0.4167,
+      "judge_correct_0_2": 1.4333,
+      "judge_complete_0_2": 1.5,
+      "judge_useful_0_2": 1.5,
+      "judge_simple_0_2": 1.9833,
+      "language_match": 1,
+      "hallucination_rate": 0.2333,
+      "has_source_link": 1.0,
+      "overall_0_1": 0.8021
+    },
+    "ft_final_v2": {
+      "n": 60,
+      "judged": 60,
+      "fact_match": 0.59,
+      "all_facts_found": 0.3333,
+      "judge_correct_0_2": 1.0167,
+      "judge_complete_0_2": 1.1833,
+      "judge_useful_0_2": 1.1833,
+      "judge_simple_0_2": 1.6333,
+      "language_match": 1,
+      "hallucination_rate": 0.2333,
+      "has_source_link": 1.0,
+      "overall_0_1": 0.6271
+    }
+  },
+  "by_lang": {
+    "ft": {
+      "en": {
+        "n": 25,
+        "judged": 24,
+        "fact_match": 0.674,
+        "all_facts_found": 0.24,
+        "judge_correct_0_2": 1.125,
+        "judge_complete_0_2": 1.4583,
+        "judge_useful_0_2": 1.5833,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.3333,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.7708
+      },
+      "hi": {
+        "n": 35,
+        "judged": 35,
+        "fact_match": 0.6371,
+        "all_facts_found": 0.2857,
+        "judge_correct_0_2": 0.9429,
+        "judge_complete_0_2": 1.3714,
+        "judge_useful_0_2": 1.4,
+        "judge_simple_0_2": 1.8857,
+        "language_match": 1,
+        "hallucination_rate": 0.3714,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.7
+      }
+    },
+    "it": {
+      "en": {
+        "n": 25,
+        "judged": 25,
+        "fact_match": 0.554,
+        "all_facts_found": 0.2,
+        "judge_correct_0_2": 0.92,
+        "judge_complete_0_2": 1.8,
+        "judge_useful_0_2": 1.44,
+        "judge_simple_0_2": 1.96,
+        "language_match": 1,
+        "hallucination_rate": 0.88,
+        "has_source_link": 0.96,
+        "overall_0_1": 0.765
+      },
+      "hi": {
+        "n": 35,
+        "judged": 35,
+        "fact_match": 0.3829,
+        "all_facts_found": 0.0571,
+        "judge_correct_0_2": 0.5714,
+        "judge_complete_0_2": 1.3714,
+        "judge_useful_0_2": 0.8857,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.8286,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.6036
+      }
+    },
+    "pt": {
+      "en": {
+        "n": 25,
+        "judged": 25,
+        "fact_match": 0.5267,
+        "all_facts_found": 0.2,
+        "judge_correct_0_2": 0.8,
+        "judge_complete_0_2": 1.4,
+        "judge_useful_0_2": 0.96,
+        "judge_simple_0_2": 1.52,
+        "language_match": 1,
+        "hallucination_rate": 0.48,
+        "has_source_link": 0.44,
+        "overall_0_1": 0.585
+      },
+      "hi": {
+        "n": 35,
+        "judged": 35,
+        "fact_match": 0.0762,
+        "all_facts_found": 0.0,
+        "judge_correct_0_2": 0.0857,
+        "judge_complete_0_2": 0.1714,
+        "judge_useful_0_2": 0.1143,
+        "judge_simple_0_2": 0.4857,
+        "language_match": 0.9143,
+        "hallucination_rate": 0.0857,
+        "has_source_link": 0.0,
+        "overall_0_1": 0.1071
+      }
+    },
+    "final_v2": {
+      "en": {
+        "n": 25,
+        "judged": 25,
+        "fact_match": 0.8507,
+        "all_facts_found": 0.56,
+        "judge_correct_0_2": 1.52,
+        "judge_complete_0_2": 1.6,
+        "judge_useful_0_2": 1.68,
+        "judge_simple_0_2": 1.96,
+        "language_match": 1,
+        "hallucination_rate": 0.08,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.845
+      },
+      "hi": {
+        "n": 35,
+        "judged": 35,
+        "fact_match": 0.6957,
+        "all_facts_found": 0.3143,
+        "judge_correct_0_2": 1.3714,
+        "judge_complete_0_2": 1.4286,
+        "judge_useful_0_2": 1.3714,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.3429,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.7714
+      }
+    },
+    "ft_final_v2": {
+      "en": {
+        "n": 25,
+        "judged": 25,
+        "fact_match": 0.7687,
+        "all_facts_found": 0.52,
+        "judge_correct_0_2": 1.28,
+        "judge_complete_0_2": 1.56,
+        "judge_useful_0_2": 1.56,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.32,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.8
+      },
+      "hi": {
+        "n": 35,
+        "judged": 35,
+        "fact_match": 0.4624,
+        "all_facts_found": 0.2,
+        "judge_correct_0_2": 0.8286,
+        "judge_complete_0_2": 0.9143,
+        "judge_useful_0_2": 0.9143,
+        "judge_simple_0_2": 1.3714,
+        "language_match": 1,
+        "hallucination_rate": 0.1714,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.5036
+      }
+    }
+  },
+  "comparisons": {
+    "ft_vs_it": {
+      "kind": "pre-registered",
+      "fact_match": {
+        "diff": 0.1983,
+        "ci95": [
+          0.1178,
+          0.275
+        ],
+        "n": 60,
+        "better": 33,
+        "worse": 5
+      },
+      "judge_score": {
+        "diff": 0.0593,
+        "ci95": [
+          -0.0042,
+          0.1208
+        ],
+        "n": 59,
+        "better": 33,
+        "worse": 14
+      },
+      "hallucination": {
+        "diff": -0.4915,
+        "ci95": [
+          -0.6271,
+          -0.339
+        ],
+        "n": 59,
+        "better": 2,
+        "worse": 31
+      },
+      "all_facts_found": {
+        "diff": 0.15,
+        "ci95": [
+          0.05,
+          0.2667
+        ],
+        "n": 60,
+        "better": 11,
+        "worse": 2
+      }
+    },
+    "ft_vs_pt": {
+      "kind": "pre-registered",
+      "fact_match": {
+        "diff": 0.3886,
+        "ci95": [
+          0.2786,
+          0.4897
+        ],
+        "n": 60,
+        "better": 47,
+        "worse": 7
+      },
+      "judge_score": {
+        "diff": 0.4216,
+        "ci95": [
+          0.3199,
+          0.5191
+        ],
+        "n": 59,
+        "better": 49,
+        "worse": 7
+      },
+      "hallucination": {
+        "diff": 0.1186,
+        "ci95": [
+          -0.0339,
+          0.2712
+        ],
+        "n": 59,
+        "better": 15,
+        "worse": 8
+      },
+      "all_facts_found": {
+        "diff": 0.1833,
+        "ci95": [
+          0.05,
+          0.3167
+        ],
+        "n": 60,
+        "better": 15,
+        "worse": 4
+      }
+    },
+    "ft_final_v2_vs_final_v2": {
+      "kind": "descriptive only (different answer model)",
+      "fact_match": {
+        "diff": -0.1703,
+        "ci95": [
+          -0.2592,
+          -0.0808
+        ],
+        "n": 60,
+        "better": 8,
+        "worse": 26
+      },
+      "judge_score": {
+        "diff": -0.175,
+        "ci95": [
+          -0.2708,
+          -0.0813
+        ],
+        "n": 60,
+        "better": 11,
+        "worse": 28
+      },
+      "hallucination": {
+        "diff": 0,
+        "ci95": [
+          -0.15,
+          0.15
+        ],
+        "n": 60,
+        "better": 11,
+        "worse": 11
+      },
+      "all_facts_found": {
+        "diff": -0.0833,
+        "ci95": [
+          -0.2,
+          0.0333
+        ],
+        "n": 60,
+        "better": 5,
+        "worse": 10
+      }
+    }
+  }
+}

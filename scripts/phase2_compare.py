@@ -34,9 +34,14 @@ def load(name: str) -> list[dict]:
 
 
 def cmd_rejudge() -> None:
+    """Optional names after 'rejudge' limit it to those files (each file is re-judged once only)."""
     c = Adaption()
-    log = {}
-    for name in FILES:
+    logp = RES / "phase2_rejudge_log.json"
+    log = json.loads(logp.read_text()) if logp.exists() else {}
+    for name in sys.argv[2:] or FILES:
+        if name in log:
+            print(name, "already re-judged once; skipped")
+            continue
         rows = load(name)
         if not rows:
             continue
@@ -53,7 +58,7 @@ def cmd_rejudge() -> None:
         (RES / FILES[name]).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
         log[name] = fixed
         print(name, fixed, flush=True)
-    (RES / "phase2_rejudge_log.json").write_text(json.dumps(log, indent=2) + "\n")
+    logp.write_text(json.dumps(log, indent=2) + "\n")
 
 
 def cmd_report() -> None:

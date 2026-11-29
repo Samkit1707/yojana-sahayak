@@ -1,0 +1,95 @@
+{
+  "ft": [
+    {
+      "id": "v008",
+      "condition": "none",
+      "ok": false
+    },
+    {
+      "id": "v021",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v047",
+      "condition": "none",
+      "ok": true
+    }
+  ],
+  "it": [
+    {
+      "id": "v001",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v010",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v017",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v021",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v027",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v031",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v059",
+      "condition": "none",
+      "ok": true
+    }
+  ],
+  "pt": [
+    {
+      "id": "v012",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v020",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v032",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v042",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v044",
+      "condition": "none",
+      "ok": true
+    },
+    {
+      "id": "v057",
+      "condition": "none",
+      "ok": true
+    }
+  ],
+  "ft_rag": [
+    {
+      "id": "v018",
+      "condition": "ft_final_v2",
+      "ok": true
+    }
+  ]
+}
