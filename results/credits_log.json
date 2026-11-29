@@ -46,6 +46,14 @@
       "source": "dashboard, read by the user",
       "balance_credits": 944.242,
       "context": "after the Phase 1b sweep (10 pilots + gating chat calls, ~11.5 credits); before the C1 full run"
+    },
+    {
+      "when": "2026-11-29",
+      "source": "dashboard, read by the user",
+      "balance_credits": 921.691,
+      "context": "end of Phase 1b (C1 full run 15 credits + gating 1,433 rows + test_v2 eval chat calls) = start of Phase 2, before the AutoScientist launch",
+      "phase1b_spent_from_955.747": 34.056,
+      "phase2_headroom_to_800": 121.691
     }
   ],
   "limits": {
