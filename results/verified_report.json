@@ -1,0 +1,57 @@
+{
+  "rows": 1500,
+  "by_origin": {
+    "seed": 321,
+    "adaption_run1_gated": 378,
+    "official_fact": 116,
+    "adaption_grow_colloquial": 300,
+    "adaption_grow_scenario": 59,
+    "adaption_grow_hinglish": 225,
+    "adaption_grow_english": 101
+  },
+  "by_style": {
+    "seed": 321,
+    "run1": 378,
+    "official": 116,
+    "colloquial": 300,
+    "scenario": 59,
+    "hinglish": 225,
+    "english": 101
+  },
+  "language_mix_pct": {
+    "hi": 60.0,
+    "en": 25.0,
+    "hinglish": 15.0
+  },
+  "colloquial_share_of_hindi_pct": 33.3,
+  "pool_sizes_after_dedup": {
+    "colloquial": 304,
+    "hi_scenario": 204,
+    "hinglish": 312,
+    "en": 268
+  },
+  "sampled": {
+    "colloquial": 300,
+    "hi_scenario": 59,
+    "hinglish": 225,
+    "en": 101
+  },
+  "near_duplicates_removed_before_sampling": 8,
+  "pct_duplicate_questions": 21.7,
+  "schemes": 38,
+  "rows_per_scheme_min": 15,
+  "rows_per_scheme_median": 38,
+  "schemes_with_30_plus_rows": 28,
+  "schemes_with_all_5_aspects": 7,
+  "schemes_with_documents_fact": 10,
+  "pct_questions_8_40_words": 74.5,
+  "pct_answers_60_110_words": 47.5,
+  "pct_answers_end_with_official_url": 100.0,
+  "pct_language_match": 99.9,
+  "pct_rows_unsupported_numbers": 1.4,
+  "split": {
+    "train": 1357,
+    "validation": 143
+  },
+  "validation_groups": 49
+}

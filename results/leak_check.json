@@ -172,6 +172,18 @@
       },
       "max_jaccard_seen": 0.474,
       "examples": []
+    },
+    {
+      "file": "data/final_verified.jsonl",
+      "rows": 1500,
+      "leaks": 0,
+      "by_check": {
+        "exact": 0,
+        "fuzzy": 0,
+        "fact": 0
+      },
+      "max_jaccard_seen": 0.529,
+      "examples": []
     }
   ]
 }
