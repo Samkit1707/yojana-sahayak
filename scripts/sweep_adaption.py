@@ -153,16 +153,20 @@ def cmd_run() -> None:
             if f"{k}_output_dataset_id" in state():
                 continue
             r = dump(cl.datasets.adapt(state()[f"{k}_dataset_id"], **params(cfg),
-                                       job_specification={"idempotency_key": f"yojana-sweep-{k}-v1"}))
+                                       job_specification={"idempotency_key": f"yojana-sweep-{k}-v2"}))
             save(**{f"{k}_output_dataset_id": r.get("dataset_id")})
             print(k, r.get("dataset_id"))
 
 
 def wait_done(cl, ids: list[str]) -> None:
+    last, t0 = None, time.time()
     while True:
         st = [dump(cl.datasets.get(i)).get("status") for i in ids]
+        summary = dict(Counter(st))
+        if summary != last or int(time.time() - t0) % 300 < 30:
+            print(f"[wait] {int(time.time() - t0) // 60} min: {summary}", flush=True)
+            last = summary
         if all(s not in ("running", "pending", "queued", "awaiting_input") for s in st):
-            print(st)
             return
         time.sleep(30)
 
