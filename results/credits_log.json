@@ -37,7 +37,11 @@
     }
   ],
   "limits": {
-    "phase1_plus_1b_max_credits": 60,
-    "hard_floor_balance": 925
+    "gate_hard_floor_balance": 925,
+    "phase1b_max_credits": 40,
+    "phase1b_cap_measured_from": "post-gate dashboard balance",
+    "reserve_for_phase2_autoscientist": 800,
+    "rule": "never let the balance go below 800 without asking the owner",
+    "set_by": "owner, 2026-11-29 (replaces the earlier 60-credit Phase 1+1b limit)"
   }
 }
