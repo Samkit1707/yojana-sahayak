@@ -361,3 +361,54 @@ In `f:svanidhi-01`, `f:exp-svanidhi-710030` and `f:soil_health-01` a numbered li
 2 or 3 after a heading (the claim gate had removed the first items). Their list markers are
 renumbered 1, 2, … in order. No words change. The C1 full run uses the renumbered rows.
 Accepted by the owner: 1,433 rows at the mix reported in P1-8.
+
+Deviation (2026-11-29). While testing `evaluate.py --stored`, a 2-question smoke run used
+test_v2 questions (with `final_verified.jsonl` as knowledge base) instead of the dev set.
+Nothing was tuned; the outputs were deleted unread. Recorded here so the count of test_v2
+uses is complete.
+
+---
+
+# Phase 2: fine-tuning with AutoScientist (owner, 2026-11-29; written before anything runs)
+
+**What is trained.** `data/final_verified.jsonl`, **train split only** (1,295 rows; the 138
+validation rows and both test sets are never uploaded). Columns: `prompt` = `instruction`,
+`completion` = `response`. Uploaded as a raw dataset (no `adapt` step, so no rewriting).
+
+**Settings (API launch, `autoscientist.create`).**
+* Base model: `google/gemma-3-4b-pt` (Gemma 3 4B, "Tiny < 10B"), instruction tuning (SFT).
+* **Augmentation off:** `augmentation_domain_rows = 0` (synthetic scheme facts would be
+  unverified and break the verification claim) and `augmentation_general_rows = 0`. If the
+  API refuses 0 for general rows, the smallest accepted value is used and recorded; domain
+  rows stay 0 or nothing is launched. The UI default (+9,840 domain, +9,840 general) is not used.
+* `max_iterations = 2`; `target_win_rate` left at the platform default (recorded).
+* Hyperparameters not overridden. `recommend_hyperparams` is called first (free) and its
+  values are recorded; the UI recommended LoRA r 32 / α 64, 3 epochs, lr 1e-5, cosine,
+  `train_on_inputs = false`. Any difference between the two is reported.
+* The values the platform actually resolves (returned by `create`) are saved to
+  `results/autoscientist_run.json`.
+
+**Cost control.** Neither the UI nor the API shows a credit estimate for AutoScientist.
+* The owner reads the dashboard balance just before launch and about 10 minutes after.
+  If the run is spending more than **60 credits per hour** (more than about 10 credits in
+  those 10 minutes), it is cancelled with `autoscientist.cancel`.
+* Hard stop: the total balance stays **≥ 800**; the run is cancelled before it could cross it.
+* The run is cancelled at once if the `create` response shows any domain augmentation rows.
+* Every reading goes into `results/credits_log.json` ("dashboard, read by the user").
+
+**Evaluation (test_v2, no retrieval).** Same 60 questions, same answer prompt, same judge
+and metrics as the pre-registered protocol, but **no retrieved context**, so it measures
+what the model knows by itself. Conditions:
+1. **Base instruction-tuned model** (`gemma-3-4b-it`): the fair comparison for a chat use.
+2. **Fine-tuned model** (best AutoScientist iteration).
+3. **Base pretrained model** (`gemma-3-4b-pt`), reported too because the fine-tune starts
+   from it. A pretrained model without instruction tuning does not follow instructions
+   well, so condition 3 is a floor, not a fair rival; the README says this.
+Decoding is greedy (temperature 0) with the same maximum length for all three. How the
+models are served (Adaption inference for the trained model, or local inference) is checked
+and recorded before the evaluation runs; all three use the same route where possible.
+* Reported: key facts found, judge score, hallucination rate, language match, source link,
+  each with paired bootstrap 95% intervals (fine-tuned vs IT; fine-tuned vs PT).
+* Targets (TARGETS.md): F1 AutoScientist win rate ≥ 60% (the platform's own measure, from
+  its JSON); F2 fine-tuned key facts without retrieval ≥ 65%.
+* This is the last planned use of test_v2. Nothing is tuned on it.
