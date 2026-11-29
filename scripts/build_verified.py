@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from claim_gate import MIN_WORDS, check, evidence_for, split  # noqa: E402
 from evaluate import detect_lang  # noqa: E402  (loads .env)
 from fact_gate import Support, clean, number_gate, with_source  # noqa: E402
+from jobs import run_rows  # noqa: E402
 from leak_check import load_tests, row_leaks, words, jac  # noqa: E402
 
 from adaption import Adaption  # noqa: E402
@@ -153,8 +154,10 @@ def cmd_gate(only: list[str], dry: bool) -> None:
     for name in only:
         style = name.split("_")[0]
         rows = [json.loads(l) for l in (ROOT / "data" / "grow" / f"{name}.jsonl").open()]
-        with ThreadPoolExecutor(8) as ex:
-            res = list(ex.map(lambda r: gate(c, sup, seed_by_id, seed, raw, tests, style, r), rows))
+        res = run_rows(f"gate {name}", list(enumerate(rows)), key=lambda x: f"{x[0]}:{x[1]['id']}",
+                       fn=lambda x: list(gate(c, sup, seed_by_id, seed, raw, tests, style, x[1])),
+                       ckpt=ROOT / "results" / "checkpoints" / f"gate_{name}{'_dry' if dry else ''}.jsonl",
+                       kept=lambda v: v[0] is not None)
         logs = [l for _, l in res]
         kept = [r for r, _ in res if r]
         all_logs += logs

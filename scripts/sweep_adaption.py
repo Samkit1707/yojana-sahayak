@@ -24,6 +24,7 @@ from build_seed import numbers  # noqa: E402
 from build_verified import lang3, nwords, pct  # noqa: E402  (loads .env)
 from claim_gate import MIN_WORDS, check, split  # noqa: E402
 from fact_gate import SOURCE_LINE, Support, clean, number_gate, with_source  # noqa: E402
+from jobs import run_rows  # noqa: E402
 
 from adaption import Adaption  # noqa: E402
 
@@ -261,8 +262,9 @@ def cmd_collect() -> None:
         def one(r):
             base = {**src[r["id"]], "official_portal": src[r["id"]]["official_portal"]}
             return g(base, r.get("enhanced_completion"))[1]
-        with ThreadPoolExecutor(8) as ex:
-            logs = list(ex.map(one, rows))
+        logs = run_rows(f"sweep gate {k}", rows, key=lambda r: r["id"], fn=one,
+                        ckpt=ROOT / "results" / "checkpoints" / f"sweep_gate_{k}.jsonl",
+                        kept=lambda l: l["status"] != "dropped")
         (ROOT / "results" / f"sweep_gate_log_{k}.jsonl").write_text(
             "".join(json.dumps(l, ensure_ascii=False) + "\n" for l in logs))
         per[k] = {"adaption": q, "prompt_words_median": pw[len(pw) // 2], "prompt_words_max": pw[-1], **gate_table(logs)}
@@ -331,8 +333,9 @@ def cmd_full_collect(cfg: str) -> None:
             return {**v, "final_v2": "kept_verified_original"}, log
         return {**v, "response": ans, "origin": v["origin"] + "+adaption_v2", "final_v2": log["status"],
                 "adaption_question": a.get("enhanced_prompt")}, log
-    with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(one, verified))
+    res = run_rows("final_v2 gate", verified, key=lambda v: v["id"], fn=lambda v: list(one(v)),
+                   ckpt=ROOT / "results" / "checkpoints" / "final_v2_gate.jsonl",
+                   kept=lambda v: v[0].get("final_v2") != "kept_verified_original")
     rows = [r for r, _ in res]
     logs = [l for _, l in res]
     (ROOT / "data" / "final_v2.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))

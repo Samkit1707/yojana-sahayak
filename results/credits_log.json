@@ -1,0 +1,26 @@
+{
+  "note": "Adaption has no balance endpoint reachable with our API key (/api/v1/users/me -> 403). All balances here are read off the Adaption dashboard by the owner.",
+  "readings": [
+    {
+      "when": "2026-11-30T13:10+05:30",
+      "source": "dashboard, read by the user",
+      "balance_credits": 961.38,
+      "spent_this_month_credits": 38.62,
+      "inference_today_usd": 4.62,
+      "inference_note": "all chat/inference calls today, one 'Inference' line; includes a ~5 min gate run stopped before writing output",
+      "blueprint_B_jobs_credits": {
+        "colloquial_or_first": 4,
+        "second": 3,
+        "third": 4,
+        "fourth": 4,
+        "total": 15
+      },
+      "context": "before the full Phase 1 gate (1,205 candidates)",
+      "when_note": "time as stated by the user (Nov 30 ~13:10 IST); this machine's clock read 2026-11-29 ~14:20 IST when it was logged"
+    }
+  ],
+  "limits": {
+    "phase1_plus_1b_max_credits": 60,
+    "hard_floor_balance": 925
+  }
+}
