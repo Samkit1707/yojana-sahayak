@@ -127,3 +127,80 @@ returns 0 rows.
 | `nps` | hi | राष्ट्रीय पेंशन प्रणाली | [5900796](https://hi.wikipedia.org/w/index.php?oldid=5900796) | 2023-07-06 |
 | `ab_hwc` | en | Ayushman Bharat Digital Mission | [1385778129](https://en.wikipedia.org/w/index.php?oldid=1385778129) | 2026-11-15 |
 | `pm_internship` | en | Prime Minister Internship Scheme | [1370895177](https://en.wikipedia.org/w/index.php?oldid=1370895177) | 2026-08-23 |
+
+## Official government pages (facts only, added 2026-11-29)
+
+Wikipedia rarely lists the documents needed or the steps to apply, so official pages
+were added as a **fact source** (owner decision, 2026-11-29). Procedure: `METHOD.md`, P1-6.
+
+* **No text is copied.** Each row restates one fact in simple words. Each row keeps the exact
+  sentence it rests on (`fact_quote`), the page address (`fact_source`), the fetch date and
+  the site's stated policy (`fact_licence`). Facts as such are not protected by copyright. Most
+  of these sites state no open licence, and some say content "may not be reproduced"
+  without permission (e.g. PMJDY, PM Vishwakarma). We reproduce no content, only short
+  restated facts with attribution. Anyone reusing the dataset should keep the `fact_source` link.
+* A row is kept only if its quote occurs on the page and every number in the answer occurs
+  in the quote (checked in code), and if a claim checker finds the answer supported by the quote.
+* **myscheme.gov.in was not used.** Its Terms of Use forbid copying platform pages (quoted below).
+* robots.txt was obeyed, with at most 8 pages per site at 1 request per second. Sites that did not
+  answer or served only a script-rendered page were skipped, as listed below.
+
+| Scheme | Official site | Result | Fact rows (en + hi) |
+|---|---|---|---|
+| `pm_kisan` | https://pmkisan.gov.in | 1 pages read | 6 |
+| `pmjay` | https://pmjay.gov.in | skipped: portal did not answer or is disallowed | 0 |
+| `pmay` | https://pmayg.nic.in | skipped: portal did not answer or is disallowed | 0 |
+| `ujjwala` | https://pmuy.gov.in | 4 pages read | 14 |
+| `jan_dhan` | https://pmjdy.gov.in | 3 pages read | 16 |
+| `mgnrega` | https://nrega.nic.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `apy` | https://npscra.nsdl.co.in/scheme-details.php | skipped: portal did not answer or is disallowed | 0 |
+| `pmjjby` | https://jansuraksha.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `pmsby` | https://jansuraksha.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `sukanya` | https://www.indiapost.gov.in | 8 pages read | 0 |
+| `pmfby` | https://pmfby.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `mudra` | https://www.mudra.org.in | 6 pages read | 20 |
+| `pmmvy` | https://pmmvy.wcd.gov.in | 3 pages read | 0 |
+| `nfsa` | https://nfsa.gov.in | 2 pages read | 4 |
+| `pmgkay` | https://dfpd.gov.in | 1 pages read | 0 |
+| `svanidhi` | https://pmsvanidhi.mohua.gov.in | 6 pages read | 6 |
+| `vishwakarma` | https://pmvishwakarma.gov.in | 5 pages read | 24 |
+| `standup` | https://www.standupmitra.in | 5 pages read | 16 |
+| `kcc` | https://www.myscheme.gov.in/schemes/kcc | skipped: myScheme Terms of Use forbid copying platform pages | 0 |
+| `soil_health` | https://soilhealth.dac.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `bbbp` | https://wcd.gov.in | 8 pages read | 0 |
+| `swachh` | https://swachhbharatmission.ddws.gov.in | 4 pages read | 2 |
+| `jal_jeevan` | https://jaljeevanmission.gov.in | 3 pages read | 2 |
+| `saubhagya` | https://powermin.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `pmsym` | https://maandhan.in | 3 pages read | 4 |
+| `nsap` | https://nsap.nic.in | skipped: portal did not answer or is disallowed | 0 |
+| `nrlm` | https://aajeevika.gov.in | skipped: portal did not answer or is disallowed | 0 |
+| `ddugky` | https://ddugky.gov.in | skipped: portal did not answer or is disallowed | 0 |
+| `pmkvy` | https://www.pmkvyofficial.org | skipped: portal did not answer or is disallowed | 0 |
+| `onorc` | https://nfsa.gov.in | 2 pages read | 0 |
+| `surya_ghar` | https://pmsuryaghar.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `pm_poshan` | https://pmposhan.education.gov.in | 1 pages read | 2 |
+| `icds` | https://wcd.gov.in | 8 pages read | 0 |
+| `indradhanush` | https://nhm.gov.in | 4 pages read | 0 |
+| `pmgsy` | https://pmgsy.nic.in | skipped: portal did not answer or is disallowed | 0 |
+| `nps` | https://www.npscra.nsdl.co.in | skipped: portal did not answer or is disallowed | 0 |
+| `pm_internship` | https://pminternship.mca.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+| `ab_hwc` | https://abdm.gov.in | skipped: only a script-rendered shell or near-empty pages | 0 |
+
+Total: 116 rows (58 facts) from 12 schemes, fetched 2026-11-29.
+
+## Every answer ends with the official URL
+
+In `data/final_verified.jsonl` (and FINAL v2), every answer ends with the scheme's
+**official website** (`स्रोत:` / `Source:`). Where the fact came from is kept separately in
+`fact_source`: the exact Wikipedia revision, or the official page.
+
+## Licence of the published datasets
+
+Rows whose wording derives from Wikipedia text make the dataset an adaptation of
+CC BY-SA 4.0 material, so **the whole dataset (`data/final_verified.jsonl`, `data/final_v2.jsonl`,
+the seed and the test sets) is released under CC BY-SA 4.0**:
+* **Attribution:** "Yojana Sahayak dataset by Samkit Jain, built from Wikipedia articles
+  (CC BY-SA 4.0; revisions listed above) and facts from official Government of India
+  scheme websites (linked per row)". Keep each row's `fact_source` link.
+* **Share-alike:** adaptations must be shared under CC BY-SA 4.0 or a compatible licence.
+* Indicate if changes were made.

@@ -1,0 +1,919 @@
+[
+  {
+    "scheme_id": "pm_kisan",
+    "portal": "https://pmkisan.gov.in",
+    "pages": [
+      {
+        "url": "https://pmkisan.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/à¤ªà¥à¤°à¤§à¤¾à¤¨à¤®à¤‚à¤¤à¥à¤°à¥€ à¤•à¤¿à¤¸à¤¾à¤¨ à¤¸à¤®à¥à¤®à¤¾à¤¨ à¤¨à¤¿à¤§à¤¿.pdf",
+        "status": 400
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/PMKisanSamanNidhi.PDF",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/FAQPMKISAN.PDF",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/ADDITIONAL-FAQ-IN-RESPECTIVE-OF-THE-PM2.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/Documents/Operational Guidelines of Financing Facility under Agriculture Infrastructure Fund.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmkisan.gov.in/TermsandConditions.aspx",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 1,
+    "copyright_url": "https://pmkisan.gov.in/TermsandConditions.aspx",
+    "policy": " linked pages at all times.\nDepartment of Agriculture & Farmers Welfare cannot authorise the use of copyrighted materials contained in linked websites. Users are advised to request such authorisation from the owner of the linked website.\nDepartment of Agriculture & Farmers Welfare does not guarantee that linked websites comply with Indian Government Web Guidelines.\nDisclaimer\nTerms and Conditions\n"
+  },
+  {
+    "scheme_id": "pmjay",
+    "portal": "https://pmjay.gov.in",
+    "pages": [
+      {
+        "url": "https://pmjay.gov.in",
+        "status": "error ConnectTimeout"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "pmay",
+    "portal": "https://pmayg.nic.in",
+    "pages": [
+      {
+        "url": "https://pmayg.nic.in",
+        "status": "error ConnectError"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "ujjwala",
+    "portal": "https://pmuy.gov.in",
+    "pages": [
+      {
+        "url": "https://pmuy.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/about.html",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/ujjwala2.html",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/faq.html",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/documents/Brief%20on%20Insurance%20Policy%20for%20LPG.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/documents/KYC.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/documents/unified_form-DBTL.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmuy.gov.in/documents/Form5_GiveUpLPG_Eng.pdf",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 4,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "jan_dhan",
+    "portal": "https://pmjdy.gov.in",
+    "pages": [
+      {
+        "url": "https://pmjdy.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmjdy.gov.in/about",
+        "status": 200
+      },
+      {
+        "url": "https://pmjdy.gov.in/scheme",
+        "status": 200
+      },
+      {
+        "url": "https://pmjdy.gov.in/files/E-Documents/Continuation_of_PMJDY.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmjdy.gov.in/files/E-Documents/PMJDY_BROCHURE_ENG.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmjdy.gov.in/terms",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 3,
+    "copyright_url": "https://pmjdy.gov.in/terms",
+    "policy": "ity of such linked pages at all times.\nDepartment of Financial Services cannot authorise the use of copyrighted material contained in linked websites. Users are advised to request such authorisation from the owner of the linked website.\nepartment of Financial Services does not guarantee that linked websites comply with Indian Government Web Guidelines.\nNational Toll Free:-\n1800 11 0001\n1800 180 11"
+  },
+  {
+    "scheme_id": "mgnrega",
+    "portal": "https://nrega.nic.in",
+    "pages": [
+      {
+        "url": "https://nrega.nic.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "apy",
+    "portal": "https://npscra.nsdl.co.in/scheme-details.php",
+    "pages": [
+      {
+        "url": "https://npscra.nsdl.co.in/scheme-details.php",
+        "status": "error ConnectError"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "pmjjby",
+    "portal": "https://jansuraksha.gov.in",
+    "pages": [
+      {
+        "url": "https://jansuraksha.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://jansuraksha.gov.in/FAQ.aspx",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "pmsby",
+    "portal": "https://jansuraksha.gov.in",
+    "pages": [
+      {
+        "url": "https://jansuraksha.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://jansuraksha.gov.in/FAQ.aspx",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "sukanya",
+    "portal": "https://www.indiapost.gov.in",
+    "pages": [
+      {
+        "url": "https://www.indiapost.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/ministry/aboutus",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/documents/actsandpolicies",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/documents/reports/annual-reports",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/documents/reports/customs-declaration",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/documents/reports/ddfg",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/documents/ebooks",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/documents/employee-corner",
+        "status": 200
+      },
+      {
+        "url": "https://www.indiapost.gov.in/website-policy?tab=terms",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 8,
+    "copyright_url": "https://www.indiapost.gov.in/website-policy?tab=terms",
+    "policy": "ap\nThis website belongs to Department of Posts, Ministry of Communications, GoI. Developed by CEPT, Copyright Department of Posts.\nSubscribe for Updates\nLast Updated On: 23.11.2026"
+  },
+  {
+    "scheme_id": "pmfby",
+    "portal": "https://pmfby.gov.in",
+    "pages": [
+      {
+        "url": "https://pmfby.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "mudra",
+    "portal": "https://www.mudra.org.in",
+    "pages": [
+      {
+        "url": "https://www.mudra.org.in",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/AboutUs/Vision",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/AboutUs/Genesis",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/AboutUs/BoardOfDirectors",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/AboutUs/ManagementTeam",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/FAQ",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/DocumentRepository/Integrity_Pledge_in_English_08_10_2025.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://www.mudra.org.in/DocumentRepository/Integrity_Pledge_in_Hindi_08_10_2025.pdf",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 6,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "pmmvy",
+    "portal": "https://pmmvy.wcd.gov.in",
+    "pages": [
+      {
+        "url": "https://pmmvy.wcd.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmmvy.wcd.gov.in/Content/assets/PDF/MissionShaktiGuidelines.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmmvy.wcd.gov.in/ManageTrackBeneficiary/TrackBeneficiary",
+        "status": 200
+      },
+      {
+        "url": "https://pmmvy.wcd.gov.in/ManageCitizenGrievance/RegisterGrievance",
+        "status": 200
+      },
+      {
+        "url": "https://pmmvy.wcd.gov.in/WebsiteContent/assets/pdf/Mission%20Shakti%20Guidelines%202021-22%20to%202025-26.pdf",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 3,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "nfsa",
+    "portal": "https://nfsa.gov.in",
+    "pages": [
+      {
+        "url": "https://nfsa.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://nfsa.gov.in/portal/AboutUs",
+        "status": 200
+      },
+      {
+        "url": "https://nfsa.gov.in/doc/FAQ_for_Mera_Ration_2.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://nfsa.gov.in/portal/TermsOfUse.aspx",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 2,
+    "copyright_url": "https://nfsa.gov.in/portal/TermsOfUse.aspx",
+    "policy": "jurisdiction of the courts of India.\nTerms of Use\nAccessibility Statement\nDisclaimer\nPrivacy Policy\nCopyright Policy\nRelated Link\nHelp\nHyper Linking Policy\nContact Us\nNational Portal of India\nSite Map\nCENTRAL MINISTRY\nAndaman and Nicobar Island\nAndhra Pradesh\nArunachal Pradesh\nAssam\nBihar\nChandigarh\nChhatisgarh\nDadra and Nagar Haveli and Daman and Diu\nDelhi\nGoa\nGujarat\nHaryana\nHimachal Pradesh\nJam"
+  },
+  {
+    "scheme_id": "pmgkay",
+    "portal": "https://dfpd.gov.in",
+    "pages": [
+      {
+        "url": "https://dfpd.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 1,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "svanidhi",
+    "portal": "https://pmsvanidhi.mohua.gov.in",
+    "pages": [
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQHindi.pdf&path=MiscFiles",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/Login/DSCLogin",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/Login",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/LoginSecondLoanTerm",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/LoginThirdLoanTerm",
+        "status": 200
+      },
+      {
+        "url": "https://pmsvanidhi.mohua.gov.in/Login?flag=ApplicantLogin",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 6,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "vishwakarma",
+    "portal": "https://pmvishwakarma.gov.in",
+    "pages": [
+      {
+        "url": "https://pmvishwakarma.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://pmvishwakarma.gov.in/Home/FAQ",
+        "status": 200
+      },
+      {
+        "url": "https://pmvishwakarma.gov.in/Home/HowToRegister",
+        "status": 200
+      },
+      {
+        "url": "https://pmvishwakarma.gov.in/Login/CSCLogin?cscLoginRedirection=RegisterGramPanchayatPradhan",
+        "status": 200
+      },
+      {
+        "url": "https://pmvishwakarma.gov.in/Login/CSCLogin?cscLoginRedirection=RegisterArtisans",
+        "status": 200
+      },
+      {
+        "url": "https://pmvishwakarma.gov.in/Home/TermsandConditions",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 5,
+    "copyright_url": "https://pmvishwakarma.gov.in/Home/TermsandConditions",
+    "policy": "ata/content for its usage.\n5) This Portal does not grant permission to reproduce any material being copyright of a third party. Authorization to reproduce such material must be obtained from MoMSME.\n6) Users are hereby made aware that there may be risks of dealing with people acting under false pretenses. Portal cannot and does not confirm each User's purported identity (including, without limitat"
+  },
+  {
+    "scheme_id": "standup",
+    "portal": "https://www.standupmitra.in",
+    "pages": [
+      {
+        "url": "https://www.standupmitra.in",
+        "status": 200
+      },
+      {
+        "url": "https://www.standupmitra.in/Login/IndexNewAbousus",
+        "status": 200
+      },
+      {
+        "url": "https://www.standupmitra.in/Home/SchemeGuidelines",
+        "status": 200
+      },
+      {
+        "url": "https://www.standupmitra.in/Home/FAQs",
+        "status": 200
+      },
+      {
+        "url": "https://www.standupmitra.in/Home/BankersFAQs",
+        "status": 200
+      },
+      {
+        "url": "https://www.standupmitra.in/Home/TermsandCondition",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 5,
+    "copyright_url": "https://www.standupmitra.in/Home/TermsandCondition",
+    "policy": "grant an irrevocable, perpetual, worldwide, royalty-free, license to display, transmit,\ndistribute, reproduce, publish, duplicate, adapt, modify, translate, create derivative works,\nand otherwise use any or all of the User Content in any form, media, or technology in any manner\nand for any purpose which may be beneficial to the operation of the services/ Portal and/or the\nbusiness of the User. You"
+  },
+  {
+    "scheme_id": "kcc",
+    "portal": "https://www.myscheme.gov.in/schemes/kcc",
+    "pages": [],
+    "skipped": "myScheme Terms of Use forbid copying platform pages"
+  },
+  {
+    "scheme_id": "soil_health",
+    "portal": "https://soilhealth.dac.gov.in",
+    "pages": [
+      {
+        "url": "https://soilhealth.dac.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "bbbp",
+    "portal": "https://wcd.gov.in",
+    "pages": [
+      {
+        "url": "https://wcd.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/ministry/about-us",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/offerings/mission-guidelines",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/report",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/legislations",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/orders-and-notices",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/publications",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/budget",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/images/uploaded/1795167173_5v8cHSu3xQ.pdf",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 8,
+    "copyright_url": "https://wcd.gov.in/images/uploaded/1795167173_5v8cHSu3xQ.pdf",
+    "policy": ""
+  },
+  {
+    "scheme_id": "swachh",
+    "portal": "https://swachhbharatmission.ddws.gov.in",
+    "pages": [
+      {
+        "url": "https://swachhbharatmission.ddws.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://swachhbharatmission.ddws.gov.in/about_sbm",
+        "status": 200
+      },
+      {
+        "url": "https://swachhbharatmission.ddws.gov.in/guidelines",
+        "status": 200
+      },
+      {
+        "url": "https://swachhbharatmission.ddws.gov.in/faq",
+        "status": 200
+      },
+      {
+        "url": "https://swachhbharatmission.ddws.gov.in/sites/default/files/home-header-attachment/Guide_Line_Sanitation_CSR.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://swachhbharatmission.ddws.gov.in/terms-conditions",
+        "status": 403
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 4,
+    "copyright_url": "https://swachhbharatmission.ddws.gov.in/terms-conditions",
+    "policy": ""
+  },
+  {
+    "scheme_id": "jal_jeevan",
+    "portal": "https://jaljeevanmission.gov.in",
+    "pages": [
+      {
+        "url": "https://jaljeevanmission.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/about_jjm",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/guidelines",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/sites/default/files/manual_document/JJM-Reform-Document-English.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/sites/default/files/manual_document/WQMS-Framework.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/sites/default/files/manual_document/JJM_booklet_en.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/sites/default/files/manual_document/FFC_22-10-21_English.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://jaljeevanmission.gov.in/sites/default/files/manual_document/technical-expert-committee-report-on-measuring-and-monitoring_0.pdf",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 3,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "saubhagya",
+    "portal": "https://powermin.gov.in",
+    "pages": [
+      {
+        "url": "https://powermin.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "pmsym",
+    "portal": "https://maandhan.in",
+    "pages": [
+      {
+        "url": "https://maandhan.in",
+        "status": 200
+      },
+      {
+        "url": "https://maandhan.in/show_content.php?lang=1&amp;level=1&amp;ls_id=79&amp;lid=63&page=74",
+        "status": 200
+      },
+      {
+        "url": "https://maandhan.in/show_content.php?lang=1&amp;level=1&amp;ls_id=78&amp;lid=64&page=74",
+        "status": 200
+      },
+      {
+        "url": "https://maandhan.in/show_content.php?lang=1&amp;level=0&amp;ls_id=14&amp;lid=17",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 3,
+    "copyright_url": "https://maandhan.in/show_content.php?lang=1&amp;level=0&amp;ls_id=14&amp;lid=17",
+    "policy": "SC Website\n-->\n© 2022. MAANDHAN - Ministry of Agriculture & Farmers Welfare\nAccessibility Options\n|\nCopyright Policy\n|\nDisclaimer\n|\nWebsite Policies\n|\nMinistry of Labour & Employment | Contact for technical issues\nWebsite Content owned and managed by Ministry of Labour & Employment\nDesigned and Developed by CSC eGovernance Services India Limited (CSC SPV)\n©2026 Ministry of Labour & Employment. All"
+  },
+  {
+    "scheme_id": "nsap",
+    "portal": "https://nsap.nic.in",
+    "pages": [
+      {
+        "url": "https://nsap.nic.in",
+        "status": "error ConnectError"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "nrlm",
+    "portal": "https://aajeevika.gov.in",
+    "pages": [
+      {
+        "url": "https://aajeevika.gov.in",
+        "status": "error ConnectTimeout"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "ddugky",
+    "portal": "https://ddugky.gov.in",
+    "pages": [
+      {
+        "url": "https://ddugky.gov.in",
+        "status": "error ConnectError"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "pmkvy",
+    "portal": "https://www.pmkvyofficial.org",
+    "pages": [
+      {
+        "url": "https://www.pmkvyofficial.org",
+        "status": "error ConnectError"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "onorc",
+    "portal": "https://nfsa.gov.in",
+    "pages": [
+      {
+        "url": "https://nfsa.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://nfsa.gov.in/portal/AboutUs",
+        "status": 200
+      },
+      {
+        "url": "https://nfsa.gov.in/doc/FAQ_for_Mera_Ration_2.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://nfsa.gov.in/portal/TermsOfUse.aspx",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 2,
+    "copyright_url": "https://nfsa.gov.in/portal/TermsOfUse.aspx",
+    "policy": "jurisdiction of the courts of India.\nTerms of Use\nAccessibility Statement\nDisclaimer\nPrivacy Policy\nCopyright Policy\nRelated Link\nHelp\nHyper Linking Policy\nContact Us\nNational Portal of India\nSite Map\nCENTRAL MINISTRY\nAndaman and Nicobar Island\nAndhra Pradesh\nArunachal Pradesh\nAssam\nBihar\nChandigarh\nChhatisgarh\nDadra and Nagar Haveli and Daman and Diu\nDelhi\nGoa\nGujarat\nHaryana\nHimachal Pradesh\nJam"
+  },
+  {
+    "scheme_id": "surya_ghar",
+    "portal": "https://pmsuryaghar.gov.in",
+    "pages": [
+      {
+        "url": "https://pmsuryaghar.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "pm_poshan",
+    "portal": "https://pmposhan.education.gov.in",
+    "pages": [
+      {
+        "url": "https://pmposhan.education.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://pmposhan.education.gov.in/aboutus.html",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 1,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "icds",
+    "portal": "https://wcd.gov.in",
+    "pages": [
+      {
+        "url": "https://wcd.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/ministry/about-us",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/offerings/mission-guidelines",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/report",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/legislations",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/orders-and-notices",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/publications",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/documents/budget",
+        "status": 200
+      },
+      {
+        "url": "https://wcd.gov.in/images/uploaded/1795167173_5v8cHSu3xQ.pdf",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 8,
+    "copyright_url": "https://wcd.gov.in/images/uploaded/1795167173_5v8cHSu3xQ.pdf",
+    "policy": ""
+  },
+  {
+    "scheme_id": "indradhanush",
+    "portal": "https://nhm.gov.in",
+    "pages": [
+      {
+        "url": "https://nhm.gov.in",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=555&amp;lid=862",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/index1.php?lang=1&amp;level=1&amp;sublinkid=150&amp;lid=226",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/index1.php?lang=1&amp;level=1&amp;sublinkid=197&amp;lid=136",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/New-Update-2025-26/NAS-Guidline/NAS-guidline-June-2026.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/New-Update-2025-26/Guidelines/SSBSK/SSBSK_Operational%20Guidline_Final_06-08-2026.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/images/pdf/programmes/RBSK/RBSK%202.0_Operational_Guidelines_2026_English.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/images/pdf/programmes/RBSK/Guidance-Document-on-Diabetes-Mellitus-in-Children-2026_English.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://nhm.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=8&amp;lid=13",
+        "status": 200
+      }
+    ],
+    "skipped": null,
+    "kept_pages": 4,
+    "copyright_url": "https://nhm.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=8&amp;lid=13",
+    "policy": "Index4 :: National Health Mission\nSkip Navigation\nSitemap\nहिंदी\n-->\nA+\nA-\n🌙\n⚡\nReset\n﻿\nHome\nAbout Us\nInstitutional Mechanism\nEmpowered Programme Committee\nMission Steering Group\nNHM Components\nRMNCAH+N\nHealth Systems Strengthening\nNon Communicable Disease Control Programmes\nCommunicable Disease Control Programme\nInfrastructure Maintenance\nState Annual Plan\nState NHM PIPs & ROPs\nECRP-II\nXV- FC Grant"
+  },
+  {
+    "scheme_id": "pmgsy",
+    "portal": "https://pmgsy.nic.in",
+    "pages": [
+      {
+        "url": "https://pmgsy.nic.in",
+        "status": "error ConnectTimeout"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "nps",
+    "portal": "https://www.npscra.nsdl.co.in",
+    "pages": [
+      {
+        "url": "https://www.npscra.nsdl.co.in",
+        "status": "error ConnectError"
+      }
+    ],
+    "skipped": "portal did not answer or is disallowed"
+  },
+  {
+    "scheme_id": "pm_internship",
+    "portal": "https://pminternship.mca.gov.in",
+    "pages": [
+      {
+        "url": "https://pminternship.mca.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  },
+  {
+    "scheme_id": "ab_hwc",
+    "portal": "https://abdm.gov.in",
+    "pages": [
+      {
+        "url": "https://abdm.gov.in",
+        "status": 200
+      }
+    ],
+    "skipped": "only a script-rendered shell or near-empty pages",
+    "kept_pages": 0,
+    "copyright_url": null,
+    "policy": ""
+  }
+]

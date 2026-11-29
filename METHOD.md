@@ -241,3 +241,91 @@ complete, helpful answer from the scheme facts, without inventing amounts, ages 
 One 12-row English pilot of B (1 credit) runs. The four jobs use B only if it shows a
 positive gain with prompts under 50 words (owner's condition); otherwise the owner decides.
 The Adaption score is used only for choosing the blueprint, never on test_v2.
+
+P1-5. **Sampling rule for the verified dataset** (owner, 2026-11-29; fixed before the build).
+* Always kept: all 321 seed rows, all FINAL rows (Adaption run 1 after the gates), and all
+  official-fact rows (P1-6).
+* Gated Adaption candidates are then sampled to reach **T = 1,500 rows** at about **60% Hindi,
+  15% Hinglish, 25% English**, with colloquial/misspelled rows making up at least ⅓ of the
+  Hindi rows. Target counts per language: Hindi 900 (of which colloquial ≥ 300),
+  Hinglish 225, English 375. The fixed rows count toward these targets first.
+* Pools: Hindi = colloquial + Hindi scenario candidates (colloquial first, up to its
+  quota); Hinglish = hinglish candidates; English = english + English scenario
+  candidates. Within each pool, candidates from schemes that still have < 30 rows come
+  first, in random order, then the rest, in random order. Uses `random.Random(0)`.
+* If the fixed rows already exceed a language's target, no candidates of that language
+  are added. If a pool runs out, T shrinks (never below 1,200 without saying so).
+* The actual mix is recorded in `results/verified_report.json` and `TARGETS.md`.
+
+P1-6. **Official facts (documents, how to apply)** (owner, 2026-11-29).
+* Sources: each scheme's own official site (the `official_portal` in the seed) and
+  data.gov.in (GODL-India). **myscheme.gov.in is skipped**: its Terms of Use say "to
+  access, monitor, or copy the platform pages is prohibited unless expressly authorized"
+  (see DATA_LICENCE.md). A site is also skipped, and recorded, if its robots.txt disallows
+  the page, if it does not answer, or if it serves only a script-rendered shell.
+* Fetching: `scripts/fetch_official.py`, at most 8 pages per site (the portal page plus
+  same-site links whose text or address mentions documents, apply, eligibility, FAQ,
+  guidelines, आवेदन, दस्तावेज, पात्रता), 1 request per second, robots.txt obeyed. The
+  text of each page and its copyright/terms page, if linked, is saved with the fetch date.
+* Extraction: `qwen3.5-397b` reads one page and proposes short one-fact rows (aspects:
+  documents, apply, eligibility, benefit), each in Hindi and English. Each row must quote
+  the exact supporting sentence from the page.
+* **Verification (in code, no model):** the quote must occur in the page text (whitespace
+  and case normalised), and every number in the answer must occur in the quote. Otherwise
+  the row is dropped and logged (`results/official_facts_log.jsonl`).
+* Text is not copied: answers restate the fact in simple words. Rows carry
+  `fact_source` = the official page address and `fact_licence` = the site's stated policy.
+  The official facts are also added to that scheme's evidence for the number and claim
+  gates.
+* **Every answer in the verified dataset ends with the scheme's official URL**, and every
+  row keeps where its facts came from in a separate `fact_source` field (the Wikipedia
+  revision link, or the official page).
+
+P1-7. **The four blueprint-B jobs** (job → Adaption score): scenario 5.0 → 5.2 (+4.0%),
+hinglish 6.0 → 5.9 (−1.7%), english 6.0 → 5.5 (−8.3%), colloquial 6.0 → 5.1 (−15.0%); all
+grade C. Gated against seed + Wikipedia evidence, as pre-registered. The official facts
+were not ready yet, and these answers were written from seed facts only.
+
+---
+
+# Phase 1b: FINAL v2, maximising Adaption's own score (owner, 2026-11-29)
+
+Written before any of it runs. Goal set by the owner: Adaption gain ≥ +25%, grade B
+(≈ 7/10), no grade D, without breaking our gates. Credit cap for Phase 1b: 40.
+
+**Pilot sweep** (tuning here is allowed; the pilots never touch test_v2).
+* Sample: 30 rows of `data/final_verified.jsonl`, stratified by language in proportion to
+  the dataset (`random.Random(0)`). Columns uploaded: `instruction`, `response`,
+  `scheme_facts` (all verified facts of the scheme: seed rows plus official facts),
+  `official_portal`. Each run gets its own upload of the same 30 rows.
+* Configs (recipes: deduplication on in all):
+  * C1: run-2 settings, length `detailed`, no blueprint, prompt rephrase off, reasoning traces off.
+  * C2: C1 + reasoning traces.
+  * C3: C1 + structured-answer blueprint (question's language; short sections
+    पात्रता/Eligibility, लाभ/Benefits, दस्तावेज़/Documents, आवेदन कैसे करें/How to apply;
+    plain words; no fact-restriction clause; no forced source line).
+  * C4: C3 + `context` mapping (`scheme_facts`, `official_portal`); prompt = question only.
+  * C5: C4 + prompt rephrase on.
+* Each config runs **twice** (noise check), 10 runs in all. Estimate first.
+* Every pilot output goes through our gates: number gate, claim gate, language gate (the
+  target is the row's language), official URL line. Evidence = seed rows + Wikipedia +
+  official facts of the scheme.
+* **Choice rule:** a config qualifies only if its median prompt length is < 50 words. Among
+  qualifying configs, take those whose mean post-gate drop rate is within 10 points of the
+  lowest; pick the highest mean Adaption gain; ties go to the lower drop rate.
+
+**Full run.** The winning config runs once on all of `data/final_verified.jsonl` (estimate
+first; Phase 1b stays under 40 credits). Its output goes through the same gates. A row
+whose adapted version fails a gate **keeps its pre-Adaption verified version**, so FINAL v2
+has the same rows, groups and split. Reported: Adaption before/after/gain/grade/percentile
+(this is Adaption's score of its own raw output, *before* our gates; said so wherever
+quoted), % of rows whose adapted version passed the gates (target ≥ 90%), unsupported
+numbers (target 0%), unsupported sentences (target ≤ 5%), language match, URL line.
+Output: `data/final_v2.jsonl`.
+
+**test_v2, once, for FINAL v2.** The protocol is the same as the pre-registered evaluation
+(retrieval top 3, answer model, judge, metrics, paired bootstrap), with FINAL v2 as the
+knowledge base, compared with the stored seed and FINAL results. This is the **third** use of
+test_v2 (28 Nov evaluation; this; the Phase 2 comparison still to come). It is a secondary
+comparison, not a pre-registered hypothesis, and is labelled that way. Nothing is changed
+after seeing it.
