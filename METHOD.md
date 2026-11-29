@@ -329,3 +329,29 @@ knowledge base, compared with the stored seed and FINAL results. This is the **t
 test_v2 (28 Nov evaluation; this; the Phase 2 comparison still to come). It is a secondary
 comparison, not a pre-registered hypothesis, and is labelled that way. Nothing is changed
 after seeing it.
+
+P1-8. **Rebuild of the verified dataset** (owner, 2026-11-29; written before the rebuild runs).
+Replaces the P1-5 assembly. `data/seed.jsonl` stays unchanged as the "before" set.
+* **Formatting fixes to FINAL rows (run 1), formatting only:** empty list markers (a
+  `1.`/`2)` followed only by another marker or the end of the text) are removed. Rows whose
+  answer is Hinglish by `lang3` but labelled `en` are relabelled `hinglish` (2 rows:
+  `svanidhi`, `ujjwala`). No words are changed.
+* **Number checker:** list markers are not numbers. A `N.` or `N)` followed by a space is a
+  marker if it starts a line or a sentence (after `.`, `।`, `!`, `?`), or if `1.` … `N-1.`
+  also occur as markers in the same answer (inline lists). Official-fact numbers (quote and
+  answer) count as supported for their scheme (P1-6) in the report's number check too.
+  Target: 0% rows with unsupported numbers, all rows included.
+* **One answer per question:** questions are compared exactly after lower-casing and
+  removing punctuation and extra spaces. For a seed question with a FINAL rewrite, the
+  FINAL row is kept and the seed row left out; a seed row whose FINAL version was dropped by
+  the gates stays. Official-fact rows and candidates whose question already occurs are left
+  out. Near-duplicates (word Jaccard ≥ 0.9 within a scheme) are still removed from candidates.
+* **Refill to T = 1,500** from the unused gated candidates, same mix as P1-5 (Hindi 900 of
+  which colloquial ≥ 300, Hinglish 225, English 375); the fixed rows count first. Hindi:
+  colloquial up to 300, then Hindi scenario, then more colloquial if scenario runs out.
+* **Priority within each pool**, re-evaluated after every pick: (1) candidates from schemes
+  that still have < 30 rows, (2) then candidates whose fact type is `documents` or `apply`,
+  (3) then the rest; ties in a fixed random order (`random.Random(0)` shuffle). A candidate's
+  fact type is that of its seed row.
+* Target: < 2% duplicate questions by exact question. If a pool runs out, T shrinks (never
+  below 1,200 without saying so). Validation split as before (grouped 10%, `random.Random(0)`).
