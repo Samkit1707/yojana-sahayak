@@ -1,0 +1,66 @@
+{
+  "colloquial_B": {
+    "candidates": 305,
+    "kept_unchanged": 134,
+    "repaired": 171,
+    "dropped": 0,
+    "dropped_why": {},
+    "pct_rows_unsupported_numbers_before": 6.9,
+    "pct_rows_unsupported_numbers_after": 0.0,
+    "pct_sentences_unsupported_before": 11.9,
+    "pct_sentences_unsupported_after": 1.8,
+    "pct_language_match_before": 100.0,
+    "pct_language_match_after": 100.0,
+    "pct_answers_60_110_words_before": 96.1,
+    "pct_answers_60_110_words_after": 90.8
+  },
+  "hinglish_B": {
+    "candidates": 316,
+    "kept_unchanged": 143,
+    "repaired": 173,
+    "dropped": 0,
+    "dropped_why": {},
+    "pct_rows_unsupported_numbers_before": 0.6,
+    "pct_rows_unsupported_numbers_after": 0.0,
+    "pct_sentences_unsupported_before": 11.3,
+    "pct_sentences_unsupported_after": 2.0,
+    "pct_language_match_before": 100.0,
+    "pct_language_match_after": 100.0,
+    "pct_answers_60_110_words_before": 97.5,
+    "pct_answers_60_110_words_after": 94.6
+  },
+  "scenario_B": {
+    "candidates": 314,
+    "kept_unchanged": 94,
+    "repaired": 111,
+    "dropped": 109,
+    "dropped_why": {
+      "language/style mismatch": 107,
+      "claim checker error": 1,
+      "claim gate: too little supported text": 1
+    },
+    "pct_rows_unsupported_numbers_before": 5.1,
+    "pct_rows_unsupported_numbers_after": 0.0,
+    "pct_sentences_unsupported_before": 10.7,
+    "pct_sentences_unsupported_after": 2.4,
+    "pct_language_match_before": 65.9,
+    "pct_language_match_after": 100.0,
+    "pct_answers_60_110_words_before": 97.1,
+    "pct_answers_60_110_words_after": 95.6
+  },
+  "english_B": {
+    "candidates": 270,
+    "kept_unchanged": 108,
+    "repaired": 162,
+    "dropped": 0,
+    "dropped_why": {},
+    "pct_rows_unsupported_numbers_before": 7.4,
+    "pct_rows_unsupported_numbers_after": 0.0,
+    "pct_sentences_unsupported_before": 13.7,
+    "pct_sentences_unsupported_after": 3.4,
+    "pct_language_match_before": 100.0,
+    "pct_language_match_after": 100.0,
+    "pct_answers_60_110_words_before": 95.2,
+    "pct_answers_60_110_words_after": 88.1
+  }
+}
