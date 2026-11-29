@@ -25,7 +25,8 @@ run() {  # run <label> <model> <template> [lora]
   echo "== $LABEL done $(date '+%H:%M')"
 }
 
-for m in ${@:-ft it pt}; do
+models=("$@"); (( $#models )) || models=(ft it pt)
+for m in $models; do
   case $m in
     ft) run ft gguf/gemma-3-4b-pt-Q8_0.gguf ft_chat_template.jinja gguf/yojana-ft-lora-f16.gguf ;;
     it) run it gguf/gemma-3-4b-it-Q8_0.gguf gemma3_chat_template.jinja ;;
