@@ -1,0 +1,44 @@
+{
+  "answer_model": "ft_dev_smoke",
+  "answer_backend": "llama:http://127.0.0.1:8080",
+  "judge_model": "deepseek-v4-flash",
+  "retriever": "TF-IDF char 2-4 grams, top 3",
+  "test_questions": 2,
+  "kb_rows": {},
+  "kb_files": {},
+  "summary": {
+    "none": {
+      "n": 2,
+      "judged": 2,
+      "fact_match": 0.5,
+      "all_facts_found": 0.0,
+      "judge_correct_0_2": 1,
+      "judge_complete_0_2": 1.5,
+      "judge_useful_0_2": 1.5,
+      "judge_simple_0_2": 2,
+      "language_match": 1,
+      "hallucination_rate": 0.5,
+      "has_source_link": 1.0,
+      "overall_0_1": 0.75
+    }
+  },
+  "by_kind": {
+    "none": {
+      "multi": {
+        "n": 2,
+        "judged": 2,
+        "fact_match": 0.5,
+        "all_facts_found": 0.0,
+        "judge_correct_0_2": 1,
+        "judge_complete_0_2": 1.5,
+        "judge_useful_0_2": 1.5,
+        "judge_simple_0_2": 2,
+        "language_match": 1,
+        "hallucination_rate": 0.5,
+        "has_source_link": 1.0,
+        "overall_0_1": 0.75
+      }
+    }
+  },
+  "comparisons": {}
+}

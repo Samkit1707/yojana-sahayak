@@ -419,3 +419,23 @@ re-join had moved from a line start to after a colon or a `---` line (e.g. "ह�
 Rather than change the number rule after seeing data, these 19 rows were treated as failing
 the number gate, so they keep their pre-Adaption verified version (the pre-registered fallback).
 Effect: adapted-version keep rate 83.5% -> 82.2%; FINAL v2 unsupported numbers 1.3% -> 0%.
+
+Serving record (2026-11-29, Phase 2, written after training and before any test_v2 run).
+* **Trained model.** AutoScientist run `e869f5f3`, succeeded after 2 iterations, best win rate
+  0.7926 (target 0.7); best iteration LoRA r 32 / α 64, 5 epochs, lr 1e-4, cosine, all 7
+  projection modules, `train_on_inputs = false` (`results/autoscientist_final.json`). The
+  platform searched these itself; we overrode nothing. Downloaded artifact: PEFT LoRA,
+  sha256 d1819ba1…c8dc; trained on `togethercomputer/gemma-3-4b-pt` (text-only copy of the
+  Gemma 3 4B PT weights); we apply it to `google/gemma-3-4b-pt`, assumed identical text weights.
+* **Route (all three):** llama.cpp b12427 `llama-server` on this laptop's CPU, Q8_0 base,
+  greedy, seed 7, 400-token cap, `--kbs none`; the fine-tune is PT Q8_0 + the LoRA (f16 GGUF
+  from `convert_lora_to_gguf.py`) applied at runtime, scale 1.0.
+* **Prompt format (deviation from the plan to use the Gemma template for all three).** The
+  artifact ships the template it was trained with, a Llama-2 style `[INST] <<SYS>> … [/INST]`
+  format, not Gemma's `<start_of_turn>` format. Prompting the fine-tune in a format it never
+  saw would measure the mismatch, not the fine-tune. So: **IT** uses its own Gemma 3 template;
+  **fine-tune** uses its shipped training template; **PT** (no template of its own) uses the
+  same training template as the fine-tune, so fine-tune vs PT differ only by the LoRA weights.
+  Same messages (system + user) for all three.
+* Checked on 2 dev questions only (`data/test.jsonl`, `results/*phase2_ft_dev_smoke*`):
+  Hindi answers with the source line, clean stop, ~21 s per answer.
