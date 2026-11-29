@@ -80,7 +80,7 @@ def cmd_launch(flags: list[str]) -> None:
 def cmd_status() -> None:
     r = dump(Adaption().autoscientist.get(state()["run_id"]))
     print(json.dumps({k: r.get(k) for k in ("status", "iterations_completed", "max_iterations", "best_win_rate",
-                                            "target_win_rate", "model", "created_at", "completed_at")}, default=str))
+                                            "target_win_rate", "error", "download_available", "model", "created_at", "completed_at")}, default=str))
 
 
 def cmd_cancel() -> None:
