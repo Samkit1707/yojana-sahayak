@@ -1,0 +1,46 @@
+{
+  "config": "C1",
+  "adaption": {
+    "grade_before": "C",
+    "grade_after": "B",
+    "score_before": 6.0,
+    "score_after": 7.0,
+    "percentile_after": 10.8,
+    "improvement_percent": 16.7
+  },
+  "note": "Adaption's score is of its own raw output, before our gates.",
+  "rows": 1433,
+  "kept_unchanged": 563,
+  "repaired": 615,
+  "dropped": 255,
+  "pct_dropped": 17.8,
+  "dropped_why": {
+    "unsupported numbers after re-join (final check)": 19,
+    "language mismatch": 229,
+    "claim checker error": 5,
+    "claim gate: too little supported text": 2
+  },
+  "pct_rows_unsupported_numbers_before": 19.9,
+  "pct_rows_unsupported_numbers_after": 0.0,
+  "pct_sentences_unsupported_before": 8.8,
+  "pct_sentences_unsupported_after": 1.1,
+  "pct_language_match_before": 84.0,
+  "answer_words_median_before": 146,
+  "answer_words_median_after": 123,
+  "pct_rows_adapted_version_kept": 82.2,
+  "final_v2_rows": 1433,
+  "pct_adapted_kept_by_lang": {
+    "hi": 97.4,
+    "en": 97.9,
+    "hinglish": 0.0
+  },
+  "rows_by_lang": {
+    "hi": 833,
+    "en": 375,
+    "hinglish": 225
+  },
+  "final_v2_pct_rows_unsupported_numbers": 0.0,
+  "final_v2_pct_language_match": 100.0,
+  "final_v2_pct_url_line": 100.0,
+  "final_v2_answer_words_median": 103
+}

@@ -412,3 +412,10 @@ and recorded before the evaluation runs; all three use the same route where poss
 * Targets (TARGETS.md): F1 AutoScientist win rate ≥ 60% (the platform's own measure, from
   its JSON); F2 fine-tuned key facts without retrieval ≥ 65%.
 * This is the last planned use of test_v2. Nothing is tuned on it.
+
+Deviation (2026-11-29, Phase 1b full run, before test_v2). After the claim gate, 19 adapted
+answers still showed "unsupported" numbers in the final text. All were list markers that the claim gate's
+re-join had moved from a line start to after a colon or a `---` line (e.g. "हैं: 1. लाभार्थी").
+Rather than change the number rule after seeing data, these 19 rows were treated as failing
+the number gate, so they keep their pre-Adaption verified version (the pre-registered fallback).
+Effect: adapted-version keep rate 83.5% -> 82.2%; FINAL v2 unsupported numbers 1.3% -> 0%.

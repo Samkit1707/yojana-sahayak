@@ -343,6 +343,13 @@ def cmd_full_collect(cfg: str) -> None:
                    kept=lambda v: v[0].get("final_v2") != "kept_verified_original")
     rows = [r for r, _ in res]
     logs = [l for _, l in res]
+    # Deviation (METHOD.md): unsupported numbers in the FINAL text count as a failed gate, so the row
+    # keeps its pre-Adaption verified version (the claim gate's re-join can move list markers mid-line).
+    vby = {v["id"]: v for v in verified}
+    for i, (r, l) in enumerate(zip(rows, logs)):
+        if r.get("final_v2") in ("kept", "repaired") and g.sup.unsupported(r["scheme_id"], clean(r["response"])):
+            rows[i] = {**vby[r["id"]], "final_v2": "kept_verified_original"}
+            logs[i] = {**l, "status": "dropped", "why": "unsupported numbers after re-join (final check)"}
     (ROOT / "data" / "final_v2.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     (ROOT / "results" / "final_v2_gate_log.jsonl").write_text(
         "".join(json.dumps(l, ensure_ascii=False) + "\n" for l in logs))
@@ -353,6 +360,9 @@ def cmd_full_collect(cfg: str) -> None:
               **gate_table(logs),
               "pct_rows_adapted_version_kept": pct(sum(r.get("final_v2") in ("kept", "repaired") for r in rows), n),
               "final_v2_rows": n,
+              "pct_adapted_kept_by_lang": {lg: pct(sum(r.get("final_v2") in ("kept", "repaired") for r in rows if r["lang"] == lg),
+                                                   sum(r["lang"] == lg for r in rows)) for lg in ("hi", "en", "hinglish")},
+              "rows_by_lang": dict(Counter(r["lang"] for r in rows)),
               "final_v2_pct_rows_unsupported_numbers": pct(sum(bool(sup.unsupported(r["scheme_id"], clean(r["response"])))
                                                                for r in rows), n),
               "final_v2_pct_language_match": pct(sum(lang3(r["response"]) == r["lang"] for r in rows), n),
