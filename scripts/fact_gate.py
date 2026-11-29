@@ -43,6 +43,27 @@ from evaluate import ANSWER_MODEL, chat, detect_lang  # noqa: E402  (loads .env)
 from adaption import Adaption  # noqa: E402
 
 LIST_MARKER = re.compile(r"(?m)^\s*(?:\d+[.)]|[-*•])\s+")
+BULLET = re.compile(r"(?m)^\s*[-*•]\s+")
+MARKER_CAND = re.compile(r"(?<!\S)(\d{1,2})[.)](?=\s|$)")
+SENT_START = re.compile(r"(?:^|[.।!?])\s*$")
+
+
+def strip_markers(text: str) -> str:
+    """Blank out list markers so they are not read as numbers (METHOD.md P1-8). A 'N.'/'N)' before
+    a space is a marker if it starts a line or a sentence, or if 1..N-1 also occur as markers."""
+    text = BULLET.sub(" ", text)
+    cands = list(MARKER_CAND.finditer(text))
+    seen: set[int] = set()
+    spans = []
+    for m in cands:
+        n = int(m.group(1))
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        if SENT_START.search(text[line_start:m.start()]) or (n > 1 and all(k in seen for k in range(1, n))):
+            spans.append(m.span())
+        seen.add(n)
+    for a, b in reversed(spans):
+        text = text[:a] + " " + text[b:]
+    return text
 SOURCE_LINE = re.compile(r"(?im)^\s*\**\s*(?:स्रोत|source|sources|स्रोत्र)\s*\**\s*[:：].*$")
 SENT_SPLIT = re.compile(r"(?<=[.।!?])\s+|\n+")
 MD = re.compile(r"\*\*|__|^#+\s*", re.M)
@@ -130,7 +151,7 @@ class Support:
             self.pool[sid] = p
 
     def unsupported(self, sid: str, text: str) -> list[str]:
-        return sorted(numbers(LIST_MARKER.sub(" ", text)) - self.pool.get(sid, set()))
+        return sorted(numbers(strip_markers(text)) - self.pool.get(sid, set()))
 
 
 def clean(text: str) -> str:

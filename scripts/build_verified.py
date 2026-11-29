@@ -28,6 +28,7 @@ from evaluate import detect_lang  # noqa: E402  (loads .env)
 from fact_gate import Support, clean, number_gate, with_source  # noqa: E402
 from jobs import run_rows  # noqa: E402
 from leak_check import load_tests, row_leaks, words, jac  # noqa: E402
+from build_seed import norm_q, numbers  # noqa: E402
 
 from adaption import Adaption  # noqa: E402
 
@@ -191,51 +192,100 @@ def cmd_gate(only: list[str], dry: bool) -> None:
 TARGET_T, MIX = 1500, {"hi": 0.60, "hinglish": 0.15, "en": 0.25}
 
 
+EMPTY_MARKER = re.compile(r"(?m)(?<!\S)\d{1,2}[.)](?:[ \t]+(?=\d{1,2}[.)](?:\s|$))|[ \t]*$)")
+
+
+def fix_format(text: str) -> str:
+    """P1-8: remove empty list markers (a marker followed only by another marker or the line end).
+    Only the markers (and the spaces right after them) are removed; nothing else changes."""
+    prev = None
+    while prev != text:
+        prev, text = text, EMPTY_MARKER.sub("", text)
+    return text
+
+
 def cmd_assemble() -> None:
     seed = [json.loads(l) for l in (ROOT / "data" / "seed.jsonl").open()]
+    seed_by_id = {r["id"]: r for r in seed}
     raw = {r["scheme_id"]: r for r in map(json.loads, (ROOT / "data" / "raw" / "wikipedia.jsonl").open())}
-    rows = base_rows(seed, raw)
-    # near-duplicate filter: candidates against fixed rows and against each other
+    base = base_rows(seed, raw)
+    fixes = {"empty_markers_removed": [], "relabelled_hinglish": []}
+    for r in base:
+        r.setdefault("fact_type", seed_by_id.get(r["group"], {}).get("fact_type"))
+        if r["origin"] != "adaption_run1_gated":
+            continue
+        new = fix_format(r["response"])
+        if new != r["response"]:
+            fixes["empty_markers_removed"].append(r["id"])
+            r["response"] = new
+        if r["lang"] == "en" and lang3(r["response"]) == "hinglish":
+            fixes["relabelled_hinglish"].append(r["id"])
+            r["lang"] = "hinglish"
+    # P1-8: one answer per question. FINAL first, then seed (only where no FINAL), then official facts.
+    order = {"adaption_run1_gated": 0, "seed": 1, "official_fact": 2}
+    rows, qseen, skipped = [], set(), Counter()
+    for r in sorted(base, key=lambda r: order[r["origin"]]):
+        q = norm_q(r["instruction"])
+        if q in qseen:
+            skipped[r["origin"]] += 1
+            continue
+        qseen.add(q)
+        rows.append(r)
+    # candidate pools: exact-question and near-duplicate filters
     seen: dict[str, list[set]] = {}
     for r in rows:
         seen.setdefault(r["scheme_id"], []).append(words(r["instruction"]))
     pools = {"colloquial": [], "hi_scenario": [], "hinglish": [], "en": []}
-    dups = 0
+    dups = exact = 0
+    leaked: list[str] = []
+    tests = load_tests()
     for style in STYLES:
         for r in map(json.loads, (ROOT / "data" / "grow" / f"gated_{style}.jsonl").open()):
+            q = norm_q(r["instruction"])
+            if q in qseen:
+                exact += 1
+                continue
             w = words(r["instruction"])
             if any(jac(w, x) >= 0.9 for x in seen.get(r["scheme_id"], [])):
                 dups += 1
                 continue
+            r["fact_type"] = seed_by_id.get(r["group"], {}).get("fact_type")
+            if row_leaks(r, tests)[0]:  # leak filter again, now that the row carries its fact type
+                leaked.append(r["id"])
+                continue
+            qseen.add(q)
             seen.setdefault(r["scheme_id"], []).append(w)
             key = ("colloquial" if style == "colloquial" else "hinglish" if style == "hinglish"
                    else "hi_scenario" if r["lang"] == "hi" else "en")
             pools[key].append(r)
-    # P1-5 sampling
+    # P1-8 refill with dynamic priority
     rng = random.Random(0)
+    for k in sorted(pools):
+        rng.shuffle(pools[k])
     want = {k: round(TARGET_T * v) for k, v in MIX.items()}          # hi 900, hinglish 225, en 375
     have = Counter(r["lang"] for r in rows)
     per_scheme = Counter(r["scheme_id"] for r in rows)
 
     def take(pool: list[dict], n: int) -> list[dict]:
-        pool = pool[:]
-        rng.shuffle(pool)
-        pool.sort(key=lambda r: per_scheme[r["scheme_id"]] >= 30)    # schemes under 30 rows first (stable)
         out = []
-        for r in pool:
-            if len(out) >= n:
-                break
+        while pool and len(out) < n:
+            i = min(range(len(pool)), key=lambda j: (per_scheme[pool[j]["scheme_id"]] >= 30,
+                                                     pool[j]["fact_type"] not in ("documents", "apply"), j))
+            r = pool.pop(i)
             out.append(r)
             per_scheme[r["scheme_id"]] += 1
         return out
 
     need_hi = max(0, want["hi"] - have["hi"])
-    colloq = take(pools["colloquial"], min(len(pools["colloquial"]), max(round(want["hi"] / 3), 0), need_hi))
-    hi_rest = take(pools["hi_scenario"], max(0, need_hi - len(colloq)))
+    colloq = take(pools["colloquial"], min(round(want["hi"] / 3), need_hi))
+    hi_rest = take(pools["hi_scenario"], need_hi - len(colloq))
+    colloq += take(pools["colloquial"], need_hi - len(colloq) - len(hi_rest))
     hing = take(pools["hinglish"], max(0, want["hinglish"] - have["hinglish"]))
     en = take(pools["en"], max(0, want["en"] - have["en"]))
     sampled = colloq + hi_rest + hing + en
     rows += sampled
+    if len(rows) < 1200:
+        print(f"WARNING: only {len(rows)} rows (< 1,200)", flush=True)
     # grouped validation split (Phase 0)
     groups = sorted({r["group"] for r in rows})
     val = set(random.Random(0).sample(groups, round(0.10 * len(groups))))
@@ -254,8 +304,10 @@ def cmd_assemble() -> None:
         if r.get("fact_type"):
             asp.setdefault(r["scheme_id"], set()).add(r["fact_type"])
     five = {"eligibility", "benefit", "documents", "apply", "about"}
-    exact_dup = n - len({(r["scheme_id"], " ".join(sorted(words(r["instruction"])))) for r in rows})
+    exact_dup = n - len({norm_q(r["instruction"]) for r in rows})
     sup = Support()
+    for r in map(json.loads, (ROOT / "data" / "official_facts.jsonl").open()):  # P1-6/P1-8
+        sup.pool.setdefault(r["scheme_id"], set()).update(numbers(r["fact_quote"]) | numbers(r["response"]))
     report = {
         "rows": n, "by_origin": dict(Counter(r["origin"] for r in rows)),
         "by_style": dict(Counter(r["style"] for r in rows)),
@@ -264,6 +316,11 @@ def cmd_assemble() -> None:
         "pool_sizes_after_dedup": {k: len(v) for k, v in pools.items()},
         "sampled": {"colloquial": len(colloq), "hi_scenario": len(hi_rest), "hinglish": len(hing), "en": len(en)},
         "near_duplicates_removed_before_sampling": dups,
+        "exact_question_duplicates_removed": {**dict(skipped), "candidates": exact},
+        "candidates_dropped_as_leaks": leaked,
+        "format_fixes": {k: len(v) for k, v in fixes.items()}, "format_fix_ids": fixes,
+        "schemes_with_documents_rows": sum(1 for v in asp.values() if "documents" in v),
+        "rows_by_fact_type": dict(Counter(r.get("fact_type") for r in rows)),
         "pct_duplicate_questions": pct(exact_dup, n),
         "schemes": len(per), "rows_per_scheme_min": min(per.values()), "rows_per_scheme_median": sorted(per.values())[len(per) // 2],
         "schemes_with_30_plus_rows": sum(v >= 30 for v in per.values()),
@@ -273,9 +330,8 @@ def cmd_assemble() -> None:
         "pct_answers_60_110_words": pct(sum(60 <= w <= 110 for w in aw), n),
         "pct_answers_end_with_official_url": pct(sum(r["response"].rstrip().endswith(r["official_portal"]) for r in rows), n),
         "pct_language_match": pct(sum(lang3(r["response"]) == r["lang"] for r in rows), n),
-        "pct_rows_unsupported_numbers": pct(sum(bool(sup.unsupported(r["scheme_id"], clean(r["response"])))
-                                                for r in rows if r["origin"] != "official_fact"),
-                                            sum(r["origin"] != "official_fact" for r in rows)),
+        "pct_rows_unsupported_numbers": pct(sum(bool(sup.unsupported(r["scheme_id"], clean(r["response"]))) for r in rows), n),
+        "rows_unsupported_numbers": [r["id"] for r in rows if sup.unsupported(r["scheme_id"], clean(r["response"]))],
         "split": dict(Counter(r["split"] for r in rows)), "validation_groups": len(val),
     }
     (ROOT / "results" / "verified_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

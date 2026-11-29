@@ -1,57 +1,116 @@
 {
-  "rows": 1500,
+  "rows": 1433,
   "by_origin": {
-    "seed": 321,
     "adaption_run1_gated": 378,
-    "official_fact": 116,
-    "adaption_grow_colloquial": 300,
-    "adaption_grow_scenario": 59,
-    "adaption_grow_hinglish": 225,
-    "adaption_grow_english": 101
+    "official_fact": 111,
+    "adaption_grow_colloquial": 304,
+    "adaption_grow_scenario": 204,
+    "adaption_grow_hinglish": 223,
+    "adaption_grow_english": 213
   },
   "by_style": {
-    "seed": 321,
     "run1": 378,
-    "official": 116,
-    "colloquial": 300,
-    "scenario": 59,
-    "hinglish": 225,
-    "english": 101
+    "official": 111,
+    "colloquial": 304,
+    "scenario": 204,
+    "hinglish": 223,
+    "english": 213
   },
   "language_mix_pct": {
-    "hi": 60.0,
-    "en": 25.0,
-    "hinglish": 15.0
+    "hi": 58.1,
+    "en": 26.2,
+    "hinglish": 15.7
   },
-  "colloquial_share_of_hindi_pct": 33.3,
+  "colloquial_share_of_hindi_pct": 36.5,
   "pool_sizes_after_dedup": {
-    "colloquial": 304,
-    "hi_scenario": 204,
-    "hinglish": 312,
-    "en": 268
+    "colloquial": 0,
+    "hi_scenario": 0,
+    "hinglish": 89,
+    "en": 54
   },
   "sampled": {
-    "colloquial": 300,
-    "hi_scenario": 59,
-    "hinglish": 225,
-    "en": 101
+    "colloquial": 304,
+    "hi_scenario": 203,
+    "hinglish": 223,
+    "en": 214
   },
-  "near_duplicates_removed_before_sampling": 8,
-  "pct_duplicate_questions": 21.7,
+  "near_duplicates_removed_before_sampling": 1,
+  "exact_question_duplicates_removed": {
+    "seed": 321,
+    "official_fact": 5,
+    "candidates": 7
+  },
+  "candidates_dropped_as_leaks": [
+    "mgnrega-05~scenario"
+  ],
+  "format_fixes": {
+    "empty_markers_removed": 26,
+    "relabelled_hinglish": 2
+  },
+  "format_fix_ids": {
+    "empty_markers_removed": [
+      "f:pm_kisan-12",
+      "f:svanidhi-01",
+      "f:sukanya-08",
+      "f:pmjjby-01",
+      "f:nsap-02",
+      "f:sukanya-15",
+      "f:vishwakarma-05",
+      "f:swachh-03",
+      "f:exp-svanidhi-710030",
+      "f:exp-pmjay-040208",
+      "f:pmmvy-01",
+      "f:soil_health-01",
+      "f:mgnrega-13",
+      "f:mgnrega-08",
+      "f:pmmvy-07",
+      "f:pmjjby-07",
+      "f:kcc-03",
+      "f:kcc-01",
+      "f:mgnrega-16",
+      "f:icds-02",
+      "f:pmgkay-04",
+      "f:jan_dhan-03",
+      "f:ujjwala-06",
+      "f:pmay-05",
+      "f:mgnrega-07",
+      "f:mgnrega-05"
+    ],
+    "relabelled_hinglish": [
+      "f:svanidhi-08",
+      "f:ujjwala-12"
+    ]
+  },
+  "schemes_with_documents_rows": 10,
+  "rows_by_fact_type": {
+    "other": 133,
+    "about": 303,
+    "benefit": 405,
+    "documents": 89,
+    "apply": 184,
+    "null": 57,
+    "eligibility": 262
+  },
+  "pct_duplicate_questions": 0.0,
   "schemes": 38,
-  "rows_per_scheme_min": 15,
-  "rows_per_scheme_median": 38,
-  "schemes_with_30_plus_rows": 28,
+  "rows_per_scheme_min": 12,
+  "rows_per_scheme_median": 34,
+  "schemes_with_30_plus_rows": 21,
   "schemes_with_all_5_aspects": 7,
   "schemes_with_documents_fact": 10,
-  "pct_questions_8_40_words": 74.5,
-  "pct_answers_60_110_words": 47.5,
+  "pct_questions_8_40_words": 79.2,
+  "pct_answers_60_110_words": 66.4,
   "pct_answers_end_with_official_url": 100.0,
-  "pct_language_match": 99.9,
-  "pct_rows_unsupported_numbers": 1.4,
+  "pct_language_match": 100.0,
+  "pct_rows_unsupported_numbers": 0.2,
+  "rows_unsupported_numbers": [
+    "f:svanidhi-01",
+    "f:exp-svanidhi-710030",
+    "f:soil_health-01"
+  ],
   "split": {
-    "train": 1357,
-    "validation": 143
+    "train": 1295,
+    "validation": 138
   },
   "validation_groups": 49
 }

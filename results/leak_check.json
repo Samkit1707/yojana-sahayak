@@ -175,7 +175,7 @@
     },
     {
       "file": "data/final_verified.jsonl",
-      "rows": 1500,
+      "rows": 1433,
       "leaks": 0,
       "by_check": {
         "exact": 0,
