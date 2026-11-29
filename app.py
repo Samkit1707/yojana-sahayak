@@ -3,13 +3,18 @@
   uv run python app.py            # http://127.0.0.1:7860
 
 Uses the same retriever, prompt and model as scripts/evaluate.py. Choose the knowledge
-base with KB=final (default: Adaption run 1 after the number, language and claim gates),
-KB=seed (hand-checked seed; the most accurate on the test set) or KB=combined.
+base with KB=final_v2 (default: the 1,433-row verified dataset after the C1 Adaption run and
+all gates; best on test_v2, README 6c), KB=final (the older 378-row FINAL), KB=seed or KB=combined.
+
+Source links always come from the retrieved scheme rows, never from the model's text: any
+URL or "स्रोत:/Source:" line the model writes is removed before the answer is shown (the
+fine-tune and the base models both invent plausible-looking but wrong URLs).
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -22,9 +27,12 @@ from retrieval import KnowledgeBase, load_combined, load_improved, load_seed  # 
 
 from adaption import Adaption  # noqa: E402
 
+FINAL_V2 = ROOT / "data" / "final_v2.jsonl"
 FINAL = ROOT / "data" / "final_claimgate.jsonl"
-KB_CHOICE = os.environ.get("KB", "final")
-if KB_CHOICE == "seed" or not FINAL.exists():
+KB_CHOICE = os.environ.get("KB", "final_v2")
+if KB_CHOICE == "final_v2" and FINAL_V2.exists():
+    KB_NAME, KB = "FINAL v2 (verified 1,433 rows + Adaption C1 + all gates)", KnowledgeBase(load_improved(FINAL_V2))
+elif KB_CHOICE == "seed" or not FINAL.exists():
     KB_NAME, KB = "seed", KnowledgeBase(load_seed())
 elif KB_CHOICE == "combined":
     KB_NAME, KB = "COMBINED (seed + FINAL)", KnowledgeBase(load_combined(FINAL), seed_anchor=True)
@@ -58,12 +66,25 @@ def sources(ids: list[str]) -> str:
     return "\n".join(lines) or "- कोई स्रोत नहीं मिला"
 
 
+SOURCE_LINE = re.compile(r"(?im)^\s*(?:\*\*)?(?:स्रोत|source|sources|link|लिंक)\s*(?:\*\*)?\s*[:：].*$")
+URL = re.compile(r"(?i)<?\b(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:gov|nic|org|com|in)(?:\.in)?(?:/\S*)?>?")
+
+
+def strip_model_sources(text: str) -> str:
+    """Drop every source line and URL the model wrote; links are added from the retrieved rows."""
+    text = SOURCE_LINE.sub("", text)
+    text = URL.sub("", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"[ \t]+([।.,!?])", r"\1", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def ask(question: str) -> tuple[str, str]:
     question = (question or "").strip()
     if not question:
         return "कृपया अपना सवाल लिखें।", ""
     text, ids = answer(CLIENT, KB, question)
-    return text, sources(ids)
+    return strip_model_sources(text), sources(ids)
 
 
 with gr.Blocks(title="योजना सहायक") as demo:
