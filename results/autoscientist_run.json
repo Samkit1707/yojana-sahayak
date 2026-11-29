@@ -1,0 +1,19 @@
+{
+  "id": "e869f5f3-cb20-442d-a834-19bb85cd6b9f",
+  "dataset_id": "4168c5c0-51ea-45c0-b96a-fe7e62a69605",
+  "model": "google/gemma-3-4b-pt",
+  "status": "running",
+  "created_at": "2026-11-29 14:55:07.546000+00:00",
+  "completed_at": null,
+  "iterations_completed": 0.0,
+  "max_iterations": 2.0,
+  "target_win_rate": 0.7,
+  "best_win_rate": null,
+  "training_method": "instruction",
+  "best_hyperparams": null,
+  "column_mapping": null,
+  "warm_start": null,
+  "download_available": false,
+  "error": null,
+  "alignment_dpo_fraction": null
+}
