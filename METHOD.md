@@ -439,3 +439,8 @@ Serving record (2026-11-29, Phase 2, written after training and before any test_
   Same messages (system + user) for all three.
 * Checked on 2 dev questions only (`data/test.jsonl`, `results/*phase2_ft_dev_smoke*`):
   Hindi answers with the source line, clean stop, ~21 s per answer.
+* Judge failures (added 21:40 IST, after the fine-tune run, before the IT and PT runs finish):
+  3 of 60 fine-tune rows (v008, v021, v047) got an empty judge reply, so they were not scored.
+  Rule for all three models: after the runs, every row whose judge call failed is judged again
+  (same answer, same judge prompt; up to 2 more tries). Answers are never regenerated. Rows still
+  failing are reported as unjudged.
