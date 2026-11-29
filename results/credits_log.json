@@ -66,6 +66,12 @@
       "source": "dashboard, read by the user",
       "balance_credits": 921.691,
       "context": "Phase 2 AutoScientist run e869f5f3 running (launched 20:25 IST); no spend visible yet"
+    },
+    {
+      "when": "2026-11-29T21:38+05:30",
+      "source": "dashboard, read by the user",
+      "balance_credits": 921.682,
+      "context": "after the Phase 2 AutoScientist run e869f5f3 succeeded (2 iterations) and the fine-tune test_v2 run; AutoScientist cost 0 credits, the 0.009 drop is judge calls"
     }
   ],
   "limits": {

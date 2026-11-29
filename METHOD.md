@@ -444,3 +444,14 @@ Serving record (2026-11-29, Phase 2, written after training and before any test_
   Rule for all three models: after the runs, every row whose judge call failed is judged again
   (same answer, same judge prompt; up to 2 more tries). Answers are never regenerated. Rows still
   failing are reported as unjudged.
+
+Extra Phase 2 condition (2026-11-29 21:45 IST), **added after FT-only results, before IT/PT
+results**. Requested by the owner after seeing the fine-tune's no-retrieval numbers above.
+* **FT + FINAL v2 retrieval:** the fine-tune (PT Q8_0 + LoRA, its own training template, same
+  local route) answers test_v2 with top-3 retrieval from `data/final_v2.jsonl`: the same
+  retriever (TF-IDF char 2-4 grams), answer prompt, judge and metrics as the 6c evaluation.
+* Run **once**, after the PT run. Condition name `ft_final_v2`.
+* Compared with the stored 6c FINAL v2 condition (`results/eval_items_test_v2_final_v2.jsonl`,
+  answered by gemma-4-26b-a4b-it through Adaption): paired bootstrap 95% intervals on the same
+  60 questions. Different answer model, so the comparison is **descriptive only**; no
+  hypothesis is tested with it.
