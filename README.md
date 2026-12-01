@@ -5,52 +5,33 @@ A Hindi-first assistant that explains Indian central government welfare schemes
 simple language, with the official website for every answer. Built for the
 Adaption Dataset Challenge.
 
-## Adaption + our two verification gates turn a raw welfare Q&A set into a safer, more robust dataset
+## Results at a glance
 
-* **Adaption quality score 5.0 → 6.0 (+20%)** for our dataset (run 1).
-* **Unsupported numbers 33% → 0%**: the fact gate repairs or drops every number that no
-  source supports.
-* **Unsupported sentences 30.1% → 5.7%**: the claim gate checks every other claim
-  against the scheme's sources.
-* **FINAL has the lowest hallucination rate on the frozen 60-question test: 18.3%**,
-  vs 20.3% for the seed and 30.5% for raw Adaption output. (FINAL vs seed is not
-  significant: −3.4 pts, 95% CI −17.0 to +10.2. The claim gate's own effect is:
-  −13.8 pts, CI −25.9 to −1.7.)
-* **Colloquial or misspelled Hindi: 85% vs 69% of key facts** for FINAL vs the seed
-  (85.1% vs 68.9%; *development set, not held out*).
+All numbers come from the JSON files in `results/`. Test set: `data/test_v2.jsonl`, 60 multi-part
+questions (Hindi and English), frozen and committed before it was first used.
 
-### The trade-off (pre-registered)
+* **FINAL v2 beats the seed on the frozen test.** `data/final_v2.jsonl` (1,433 verified rows,
+  38 schemes) used as the retrieval knowledge base vs the 321-row seed: **judge score 0.73 → 0.80**
+  (significant, +0.078 [+0.015, +0.144]), **key facts 71.9% → 76.0%** (not significant),
+  **all key facts 26.7% → 41.7%**. Adaption's own grade for that run: **C → B (6.0 → 7.0)**.
+  Sections 6c and 2.
+* **The gates.** Rows with unsupported numbers **33% → 0%**. Unsupported sentences **30.1%** in raw
+  Adaption output (run 1) → **1.1%** in FINAL v2 (8.8% → 1.1% for the FINAL v2 Adaption run itself).
+  **100%** language match, the **official URL on every answer**, **0 test leaks**
+  (`results/leak_check.json`). Sections 5 and 6c.
+* **AutoScientist fine-tune of Gemma 3 4B: win rate 0.793** (target 0.7). Without retrieval, vs the
+  base instruction model: **key facts +19.8 pts** (45.4% → 65.3%), **hallucination 85.0% → 35.6%**,
+  both significant. Section 6d.
+* **Honest limits:** FINAL v2 still hallucinates in 23.3% of answers (with retrieval); the earlier
+  378-row FINAL lost to the seed in the pre-registered test (section 6a); Hinglish was not adapted,
+  because Adaption answered every Hinglish question in Devanagari (section 8).
 
-On the fresh, frozen test set (`data/test_v2.jsonl`, method fixed in advance in
-[`METHOD.md`](METHOD.md)), **key-fact recall is lower than with the short, hand-checked
-seed**:
+![test_v2 headline results: FINAL v2 vs seed, and the fine-tune vs base Gemma 3 4B IT](results/hero_chart.png)
 
-| Paired vs seed, key facts found | Difference | 95% CI |
-|---|---|---|
-| FINAL (gated Adaption) | **−10.9 pts** | −17.3 to −4.4 |
-| COMBINED (seed + FINAL), the pre-registered primary test | **−6.9 pts** | −11.0 to −2.8 |
-
-Both differences are significant, so the primary hypothesis is not supported. Why we
-think this happens (from reading the logs, not tested, since that would mean tuning on
-the test set):
-
-1. **Long answers dilute top-3 retrieval.** Adaption's rows are longer and cover
-   several points each, so the three retrieved rows hold less of the exact fact a
-   question needs than three one-fact seed rows do.
-2. **The gates remove facts.** The claim gate deletes every sentence it cannot match
-   to a source, and it is strict, so some correct details go with the wrong ones.
-
-### What I would do next
-
-* **Shorter answers and per-fact chunking for retrieval:** split each gated answer into
-  one-fact chunks, so retrieval sees seed-sized units while answers keep Adaption's
-  fuller wording. To be judged on a new held-out set, not test_v2.
-* **Fine-tune with AutoScientist** (done, section 6d: win rate 0.793; without retrieval it
-  beats the base instruction model on key facts and hallucination, but it overfits). Next:
-  fewer epochs, and training prompts that include retrieved rows, judged on a new held-out set.
+**Demo video:** *coming soon* (`docs/demo.mp4`).
 
 The full, unedited results follow: every condition, every measure, and the negative
-results (sections 4–8).
+results (sections 3–8).
 
 ## 1. Problem, users and value
 
@@ -78,6 +59,15 @@ main metric**, ahead of fluency.
   English), one fact per row, no personal data. Drafted with AI assistance (Claude
   Code) and checked by `scripts/build_seed.py`: every number in a response must
   appear in the cited revision, or the build fails.
+* **Official government pages** (`data/official_facts.jsonl`): **116 fact rows (58 facts, Hindi +
+  English) from 12 schemes' official websites** (mostly .gov.in), fetched 2026-11-29, mainly for
+  documents needed and how to apply, which Wikipedia rarely covers. **No text is copied:** each row
+  restates one fact in simple words and keeps the exact sentence it rests on (`fact_quote`), the page
+  address (`fact_source`), the fetch date and the site's own stated policy (`fact_licence`). Most of
+  these sites state no open licence and some say content may not be reproduced, so we publish only
+  short restated facts (facts are not protected by copyright) with attribution; keep the
+  `fact_source` link when reusing. myscheme.gov.in was not used (its Terms of Use forbid copying).
+  Details in [`DATA_LICENCE.md`](DATA_LICENCE.md).
 * **All derived datasets are CC BY-SA 4.0** (share-alike).
 
 ## 3. How Adaption was used
@@ -85,7 +75,11 @@ main metric**, ahead of fluency.
 The Adaption Python SDK was used end to end: `datasets.upload_file`,
 `datasets.adapt` (always with `estimate=True` first), `get_status`,
 `get_evaluation`, `download`, and `chat.completions` (the answer, judge and claim-check models
-are all served through Adaption). Total spend: **about 17 of 1,000 credits**.
+are all served through Adaption). Total spend: **about 78 of 1,000 credits** (dashboard balance
+1,000 → 921.682, read by the owner and logged in `results/credits_log.json`; the dashboard is the
+only source, as the API has no balance endpoint). The three runs below cost about 14 of those;
+the rest went on the dataset growth jobs, the Phase 1b sweep and C1 run, and the answer, judge and
+claim-check chat calls. The AutoScientist fine-tune (6d) cost 0 credits.
 
 | Run | Settings | Credits | Adaption score | Rows | Outcome |
 |---|---|---|---|---|---|
@@ -205,6 +199,46 @@ Paired differences (95% CI; significant only if the interval excludes 0):
 
 ![test_v2 results](results/eval_chart_test_v2.png)
 
+#### The trade-off (pre-registered)
+
+On the fresh, frozen test set (`data/test_v2.jsonl`, method fixed in advance in
+[`METHOD.md`](METHOD.md)), **key-fact recall with the 378-row FINAL is lower than with the
+short, hand-checked seed** (FINAL v2 later reversed this; see 6c):
+
+| Paired vs seed, key facts found | Difference | 95% CI |
+|---|---|---|
+| FINAL (gated Adaption) | **−10.9 pts** | −17.3 to −4.4 |
+| COMBINED (seed + FINAL), the pre-registered primary test | **−6.9 pts** | −11.0 to −2.8 |
+
+Both differences are significant, so the primary hypothesis is not supported. Why we
+think this happens (from reading the logs, not tested, since that would mean tuning on
+the test set):
+
+1. **Long answers dilute top-3 retrieval.** Adaption's rows are longer and cover
+   several points each, so the three retrieved rows hold less of the exact fact a
+   question needs than three one-fact seed rows do.
+2. **The gates remove facts.** The claim gate deletes every sentence it cannot match
+   to a source, and it is strict, so some correct details go with the wrong ones.
+
+### 6b. Development set: used while designing the gates, not held out
+
+`data/test.jsonl`, 100 questions (99 multi-part). We used these results to design the
+fact gate, so they are **not** an unbiased estimate.
+
+| Metric | No retrieval | Seed | Run 1 raw | Run 2 raw | FINAL (number gate) |
+|---|---|---|---|---|---|
+| Key facts found | 51.6% | **75.2%** | 62.5% | 70.3% | 67.1% |
+| Judge: complete (0–2) | 1.25 | 1.39 | 1.26 | **1.47** | 1.34 |
+| Judge: useful (0–2) | 1.21 | 1.44 | 1.26 | **1.53** | 1.41 |
+| Hallucination rate | 24.0% | **13.3%** | 35.4% | 24.7% | 24.7% |
+| Overall judge score (0–1) | 0.68 | 0.77 | 0.70 | **0.79** | 0.74 |
+
+Dev-set paired differences: run 1 raw vs seed −12.7 pts key facts [−20.0, −5.6]; the
+fact gate on run 1 cut hallucinations by 10.7 points [−20.4, −1.1]; on
+colloquial or misspelled questions, FINAL found 85.1% of key facts vs the seed's 68.9%.
+
+![development set results](results/eval_chart.png)
+
 ### 6c. FINAL v2 (Phase 1b): secondary comparison on test_v2
 
 Not a pre-registered hypothesis; written into [`METHOD.md`](METHOD.md) (Phase 1b) before it ran
@@ -317,25 +351,6 @@ lowers key facts from 65.3% to 59.0%, mainly on Hindi questions (63.7% → 46.2%
 prompt with three retrieved rows is unlike anything it saw in training. The 4B fine-tune is
 well behind the 26B model with the same retrieval.
 
-### 6b. Development set: used while designing the gates, not held out
-
-`data/test.jsonl`, 100 questions (99 multi-part). We used these results to design the
-fact gate, so they are **not** an unbiased estimate.
-
-| Metric | No retrieval | Seed | Run 1 raw | Run 2 raw | FINAL (number gate) |
-|---|---|---|---|---|---|
-| Key facts found | 51.6% | **75.2%** | 62.5% | 70.3% | 67.1% |
-| Judge: complete (0–2) | 1.25 | 1.39 | 1.26 | **1.47** | 1.34 |
-| Judge: useful (0–2) | 1.21 | 1.44 | 1.26 | **1.53** | 1.41 |
-| Hallucination rate | 24.0% | **13.3%** | 35.4% | 24.7% | 24.7% |
-| Overall judge score (0–1) | 0.68 | 0.77 | 0.70 | **0.79** | 0.74 |
-
-Dev-set paired differences: run 1 raw vs seed −12.7 pts key facts [−20.0, −5.6]; the
-fact gate on run 1 cut hallucinations by 10.7 points [−20.4, −1.1]; on
-colloquial or misspelled questions, FINAL found 85.1% of key facts vs the seed's 68.9%.
-
-![development set results](results/eval_chart.png)
-
 ## 7. What we conclude
 
 1. **Retrieval over verified data is what makes the assistant useful:** +19 to +24
@@ -345,17 +360,32 @@ colloquial or misspelled questions, FINAL found 85.1% of key facts vs the seed's
    rose by 18–20%. But for a facts-first audience it also added unsupported numbers
    and claims, in about a third of rows.
 3. **The gates recover much of that.** Unsupported numbers went from 33% to 0%,
-   unsupported sentences from 30.1% to 5.7%, and hallucinations on the fresh test
+   unsupported sentences from 30.1% to 5.7% (1.1% in FINAL v2), and hallucinations on the fresh test
    dropped by 13.8 points. Every change is logged, so a reviewer can audit each one.
-4. **They do not recover all of it.** The short, one-fact seed remained the most
-   accurate knowledge base, and adding gated Adaption rows to it made accuracy
+4. **Lesson learned: gates alone did not recover all of it.** With the first, 378-row FINAL,
+   the short, one-fact seed remained the most accurate knowledge base, and adding gated Adaption rows to it made accuracy
    worse (pre-registered primary result, −6.9 points). Our reading of the logs is
    that long rows crowd the top-3 retrieval with less exact text. We did not test
    this further, because that would mean tuning on the test set.
-5. **Recommendation:** for this use, adapted data should go through a source-checking
-   gate, and short verified fact rows should stay the primary retrieval source. The
-   gated dataset (`data/final_claimgate.jsonl`) is published as the Adaption-improved
-   dataset, together with the seed and all the measurements above.
+5. **More verified coverage fixed it.** FINAL v2 (`data/final_v2.jsonl`: 1,433 verified rows
+   across 38 schemes, including official-site facts, colloquial, scenario, Hinglish and English
+   questions, adapted by Adaption and gated again) is the first knowledge base to beat the seed:
+   judge score 0.80 vs 0.73 (significant), key facts 76.0% vs 71.9% (not significant). Its
+   hallucination rate (23.3%) is not lower than the seed's (20.3%; difference not significant).
+6. **Recommendation and published dataset:** for this use, adapted data should go through a
+   source-checking gate and keep a verified answer as the fallback. **FINAL v2
+   (`data/final_v2.jsonl`) is the published Adaption-improved dataset.** The seed, the 378-row
+   FINAL (`data/final_claimgate.jsonl`) and all the measurements above are kept, including the
+   negative result in 6a.
+
+### What I would do next
+
+* **Shorter answers and per-fact chunking for retrieval:** split each gated answer into
+  one-fact chunks, so retrieval sees seed-sized units while answers keep Adaption's
+  fuller wording. To be judged on a new held-out set, not test_v2.
+* **Fine-tune with AutoScientist** (done, section 6d: win rate 0.793; without retrieval it
+  beats the base instruction model on key facts and hallucination, but it overfits). Next:
+  fewer epochs, and training prompts that include retrieved rows, judged on a new held-out set.
 
 ## 8. Limitations
 
@@ -429,6 +459,7 @@ uv run python scripts/phase2_autoscientist.py prepare     # then: recommend, lau
 scripts/phase2_eval_local.sh ft it pt ft_rag              # needs ~/llm-local (Q8_0 GGUFs + LoRA GGUF)
 uv run python scripts/phase2_compare.py rejudge && uv run python scripts/phase2_compare.py report
 uv run python scripts/url_check.py results/eval_items_phase2_*.jsonl
+uv run python scripts/hero_chart.py                       # README hero chart
 ```
 Backup route on a free Colab T4: `notebooks/phase2_eval_colab.ipynb`.
 
@@ -437,8 +468,9 @@ Backup route on a free Colab T4: `notebooks/phase2_eval_colab.ipynb`.
 | `data/seed.jsonl` | 321 verified seed rows |
 | `data/improved_run1.jsonl`, `_run2`, `_pass2` | raw Adaption exports |
 | `data/final.jsonl` | run 1 after number + language gates (392) |
-| `data/final_claimgate.jsonl` | **FINAL dataset**, after all gates (378) |
-| `data/final_verified.jsonl` / `data/final_v2.jsonl` | 1,433 verified rows / **FINAL v2** (C1 Adaption run + all gates) |
+| `data/final_claimgate.jsonl` | first FINAL, after all gates (378; lost to the seed, 6a) |
+| `data/final_verified.jsonl` / `data/final_v2.jsonl` | 1,433 verified rows / **FINAL v2, the published dataset** (C1 Adaption run + all gates) |
+| `data/official_facts.jsonl` | 116 restated facts from 12 schemes' official sites |
 | `data/upload/phase2_train.jsonl` | the 1,295-row train split uploaded to AutoScientist (made by `prepare`; not committed) |
 | `data/test.jsonl` / `data/test_v2.jsonl` | development set / fresh frozen test set |
 | `results/phase2_eval.json`, `results/phase2_url_check.json` | Phase 2 test_v2 results (after judge retries) |
