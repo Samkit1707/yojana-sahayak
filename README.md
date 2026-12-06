@@ -28,7 +28,11 @@ questions (Hindi and English), frozen and committed before it was first used.
 
 ![test_v2 headline results: FINAL v2 vs seed, and the fine-tune vs base Gemma 3 4B IT](results/hero_chart.png)
 
-**Demo video:** *coming soon* (`docs/demo.mp4`).
+**Demo video:** [▶ docs/demo.mp4](docs/demo.mp4)
+
+42-second screen recording of the running app (KB = FINAL v2, 1,433 verified rows):\
+(1) a 72-year-old grandmother's Ayushman eligibility – yes, 70+; (2) a misspelled Hindi PM-KISAN question – ₹6,000/year in 3 instalments; (3) Atal Pension at 45 in English – not eligible (18–40).\
+Source links come from the verified rows, never from the model.
 
 The full, unedited results follow: every condition, every measure, and the negative
 results (sections 3–8).
